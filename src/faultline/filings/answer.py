@@ -12,7 +12,7 @@ from faultline.llm.gateway import Gateway, Result
 from faultline.retrieval.retrieve import Hit
 
 PROMPT_FILE = ROOT / "prompts/filing_answer.md"
-PROMPT_VERSION = "filing_answer@1"
+PROMPT_VERSION = "filing_answer@2"
 NAIVE_FILE = ROOT / "prompts/filing_naive.md"
 NAIVE_VERSION = "filing_naive@1"
 
@@ -49,7 +49,7 @@ class FilingAnswer(BaseModel):
 
 # Field order matters: the grammar makes the model copy evidence, then write arithmetic, then answer.
 SCHEMA = {"type": "object", "properties": {
-    "quotes": {"type": "array", "maxItems": 4, "items": {"type": "object", "properties": {
+    "quotes": {"type": "array", "maxItems": 6, "items": {"type": "object", "properties": {
         "passage": {"type": "integer"}, "text": {"type": "string"}}, "required": ["passage", "text"]}},
     "calculation": {"type": "string"},
     "answer": {"type": "string"},

@@ -1,0 +1,17 @@
+sheet_id,question,gold_answer,gold_justification,system_answer,correct
+664c05-1,"What drove operating margin change as of FY2022 for 3M? If operating margin is not a useful metric for a company like this, then please state that and explain why.","Operating Margin for 3M in FY2022 has decreased by 1.7% primarily due to: 
+-Decrease in gross Margin
+-mostly one-off charges including Combat Arms Earplugs litigation, impairment related to exiting PFAS manufacturing, costs related to exiting Russia and divestiture-related restructuring
+charges",,"The change in operating margin was driven by a combination of lower net sales and increased operating expenses, including significant litigation costs and a pre-tax charge related to PFAS manufacturing exit plans. However, the operating margin is not a useful metric for 3M because the company's financial results are heavily impacted by non-recurring items such as litigation charges, divestitures, and gains, which distort consistent performance trends. These special items make it difficult to assess ongoing operational efficiency.
+Computed value: -1.739 = margin(6539, 34229) - margin(7369, 35355)
+“Operating income | 6,539 | 7,369 | 7,161” [3M_2022_10K p47]
+“Net sales | 34,229 | 35,355 | 32,184” [3M_2022_10K p47]
+“Total operating expenses | 27,690 | 27,986 | 25,023” [3M_2022_10K p47]
+“In 2022, 3M's costs for significant litigation (see Certain amounts adjusted for special items - (non-GAAP measures section below) totaled approximately $2.3 billion pre-tax and included, among things, pre-tax charges associated with steps toward resolving Combat Arms Earplugs litigation and associated with additional commitments to address PFAS-related matters at its Zwijndrecht, Belgium site (approximately $1.3 billion and $355 million, respectively, in 2022). These matters are further discussed in Note 16. In 2022, 3M also completed the split-off of its Food Safety Division business resulting in a pre-tax gain of $2.7 billion and committed to a plan to exit PFAS manufacturing by the end of 2025 resulting in a 2022 pre-tax charge of $0.8 billion related to” [3M_2022_10K p18]",
+953e6e-2,Which debt securities are registered to trade on a national securities exchange under 3M's name as of Q2 of 2023?,"Following debt securities registered under 3M's name are listed to trade on the New York Stock Exchange:
+-1.500% Notes due 2026 (Trading Symbol: MMM26)
+-1.750% Notes due 2030 (Trading Symbol: MMM30)
+-1.500% Notes due 2031 (Trading Symbol: MMM31)",,"1.500% Notes due 2026, 1.750% Notes due 2030, and 1.500% Notes due 2031
+“1.500% Notes due 2026 | MMM26 | New York Stock Exchange
+1.750% Notes due 2030 | MMM30 | New York Stock Exchange
+1.500% Notes due 2031 | MMM31 | New York Stock Exchange” [3M_2023Q2_10Q p0]",
