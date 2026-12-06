@@ -1,60 +1,59 @@
 #!/usr/bin/env python3
-"""Fetch the public-domain corpus for WO-2026-001 at a pinned date, and write a manifest with hashes.
+"""Fetch the public corpus for WO-2026-001 and write a manifest with hashes.
 
-  python scripts/fetch_corpus.py [--date YYYY-MM-DD]
+  python scripts/fetch_corpus.py
 
-Raw files go to data/raw/ (not committed; reproducible from the pinned date).
-The manifest goes to knowledge/corpus/WO-2026-001-manifest.csv (committed).
+Sources: knowledge/corpus/WO-2026-001-sources.json (RBI Directions for Commercial Banks, by page id).
+Raw files go to data/raw/rbi/<fetch date>/ (not committed). The manifest is committed:
+knowledge/corpus/WO-2026-001-manifest.csv. RBI pages change in place ("Updated as on ..."), so the
+manifest records the version string and hash of what was fetched; re-fetching may give newer text.
 """
 from __future__ import annotations
 
-import argparse
 import csv
-import gzip
+import datetime as dt
 import hashlib
 import json
+import re
+import time
 import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-RAW = ROOT / "data" / "raw" / "ecfr"
+SOURCES = ROOT / "knowledge" / "corpus" / "WO-2026-001-sources.json"
 MANIFEST = ROOT / "knowledge" / "corpus" / "WO-2026-001-manifest.csv"
-API = "https://www.ecfr.gov/api/versioner/v1"
-PARTS = {  # part: (regulation, title)
-    "1005": ("Regulation E", "Electronic Fund Transfers"),
-    "1026": ("Regulation Z", "Truth in Lending"),
-    "1030": ("Regulation DD", "Truth in Savings"),
-    "229": ("Regulation CC", "Availability of Funds and Collection of Checks"),
-}
+RBI_URL = "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id={id}"
+UA = "Mozilla/5.0 (X11; Linux x86_64) corpus-fetch/0.2"
 
 
 def get(url: str) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": "corpus-fetch/0.1", "Accept-Encoding": "gzip"})
-    with urllib.request.urlopen(req, timeout=300) as r:
-        data = r.read()
-        return gzip.decompress(data) if r.headers.get("Content-Encoding") == "gzip" else data
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        return r.read()
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--date", help="eCFR point-in-time date; default: title 12's latest up-to-date date")
-    date = ap.parse_args().date
-    if not date:
-        titles = json.loads(get(f"{API}/titles.json"))["titles"]
-        date = next(t["up_to_date_as_of"] for t in titles if t["number"] == 12)
-    out = RAW / date
+    today = dt.date.today().isoformat()
+    out = ROOT / "data" / "raw" / "rbi" / today
     out.mkdir(parents=True, exist_ok=True)
     rows = []
-    for part, (reg, title) in PARTS.items():
-        url = f"{API}/full/{date}/title-12.xml?part={part}"
+    for doc_id, src in json.loads(SOURCES.read_text())["rbi"].items():
+        url = RBI_URL.format(id=src["id"])
         data = get(url)
-        path = out / f"part-{part}.xml"
+        page = data.decode("utf-8", errors="ignore")
+        title = re.search(r"Reserve Bank of India \((Commercial Banks[^)]*)\) Directions, \d{4}[^<]*", page)
+        updated = re.search(r"Updated as on ([A-Za-z]+ \d{1,2}, \d{4})", title.group(0) if title else "")
+        path = out / f"{doc_id}.html"
         path.write_bytes(data)
-        rows.append({"doc_id": f"12CFR{part}", "regulation": reg, "title": title, "as_of": date,
-                     "url": url, "file": path.relative_to(ROOT).as_posix(), "bytes": len(data),
-                     "sha256": hashlib.sha256(data).hexdigest(), "licence": "US federal work: public domain",
-                     "access_groups": "all-staff", "synthetic": "false"})
-        print(f"{reg:15} part {part:5} {len(data):>10,} bytes")
+        rows.append({
+            "doc_id": doc_id, "title": " ".join(title.group(0).split()) if title else src["short"],
+            "version": updated.group(1) if updated else "as issued", "fetched": today, "url": url,
+            "file": path.relative_to(ROOT).as_posix(), "bytes": len(data),
+            "sha256": hashlib.sha256(data).hexdigest(),
+            "licence": "RBI website content; internal evaluation use only (check RBI terms before external use)",
+            "access_groups": "all-staff", "synthetic": "false"})
+        print(f"{doc_id:9} {len(data):>9,} bytes  {rows[-1]['version']}")
+        time.sleep(1)
     with MANIFEST.open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()

@@ -1,0 +1,13 @@
+{
+  "rbi": {
+    "RBI-RBC":  {"id": 13140, "short": "Responsible Business Conduct"},
+    "RBI-KYC":  {"id": 13141, "short": "Know Your Customer"},
+    "RBI-CARD": {"id": 13155, "short": "Credit Cards and Debit Cards: Issuance and Conduct"},
+    "RBI-DEP":  {"id": 13157, "short": "Interest Rate on Deposits"},
+    "RBI-ADV":  {"id": 13149, "short": "Interest Rates on Advances"},
+    "RBI-CF":   {"id": 13156, "short": "Credit Facilities"},
+    "RBI-IO":   {"id": 13271, "short": "Internal Ombudsman"},
+    "RBI-FRM":  {"id": 13641, "short": "Fraud Risk Management"},
+    "RBI-DPSC": {"id": 13642, "short": "Digital Payment Security Controls"}
+  }
+}
