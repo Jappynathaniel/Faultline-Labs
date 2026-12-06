@@ -1,0 +1,57 @@
+keyword,statements,source
+income statement,income,FinanceBench question wording; standard 10-K structure
+statement of income,income,standard
+statement of operations,income,standard
+p&l,income,standard
+revenue,income,standard
+net sales,income,standard
+gross margin,income,standard
+gross profit,income,standard
+operating margin,income,standard
+operating income,income,standard
+operating profit,income,standard
+cost of goods sold,income,standard
+cogs,income,standard
+net income,income,standard
+net profit,income,standard
+earnings per share,income,standard
+eps,income,standard
+ebit,income,standard
+ebitda,income;cashflow,EBITDA = operating income (IS) + D&A (CF)
+interest expense,income,standard
+effective tax rate,income,standard
+balance sheet,balance,standard
+financial position,balance,standard
+total assets,balance,standard
+current assets,balance,standard
+current liabilities,balance,standard
+working capital,balance,standard
+quick ratio,balance,standard
+current ratio,balance,standard
+inventory,balance,standard
+receivable,balance,standard
+payable,balance,standard
+total debt,balance,standard
+long-term debt,balance,standard
+shareholders' equity,balance,standard
+return on assets,income;balance,ROA = net income / average total assets
+roa,income;balance,standard
+return on equity,income;balance,standard
+roe,income;balance,standard
+days payable outstanding,income;balance,DPO uses COGS and accounts payable
+dpo,income;balance,standard
+days sales outstanding,income;balance,standard
+inventory turnover,income;balance,standard
+asset turnover,income;balance,fixed asset turnover = revenue / average PP&E
+cash flow statement,cashflow,standard
+statement of cash flows,cashflow,standard
+capital expenditure,cashflow,standard
+capex,cashflow,standard
+purchases of property,cashflow,standard
+depreciation and amortization,cashflow,standard
+free cash flow,cashflow,standard
+operating cash flow,cashflow,standard
+cash from operations,cashflow,standard
+dividends paid,cashflow,standard
+dividend payout,cashflow;income,payout = dividends (CF) / net income (IS)
+repurchase,cashflow,standard

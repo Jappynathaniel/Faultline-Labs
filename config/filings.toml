@@ -1,9 +1,10 @@
 # WO-2026-003 (P6 Filing analyst) configuration. Models pinned by file and sha256 (rule 4, ENG-10.1).
 [index]
-max_words = 350        # chosen by dev recall@5 (ENG-4.2 step 4); see runs/WO-2026-003/*retrieval-dev*
+max_words = 350        # dev BM25 chunk comparison: tie within noise; frozen default kept (ENG-4.2 step 4)
 overlap_words = 50
 final_k = 5            # pages given to the model
-rerank = true          # kept only if it improves dev recall (ENG-4.2 step 6)
+rerank = true          # dev recall@5 0.50 -> 0.60 (ENG-4.2 step 6)
+route = true           # CMP-010 statement router: dev recall@5 0.60 -> 0.87 (ENG-4.2 step 7)
 mode = "hybrid"
 
 [llm]

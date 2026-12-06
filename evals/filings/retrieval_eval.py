@@ -18,15 +18,12 @@ sys.path[:0] = [str(ROOT / "src"), str(ROOT / "evals/filings")]
 from common import GOLDEN, load_cases, wilson
 
 from faultline.filings.ingest import build_index, load_index
+from faultline.filings.pipeline import top_pages
 from faultline.retrieval.retrieve import Retriever
 
 
-def pages_ranked(r: Retriever, q: str, doc: str, k: int) -> list[int]:
-    out = []
-    for h in r.search(q, [doc], "9999-12-31", k=k * 4):
-        if h.chunk.n not in out:
-            out.append(h.chunk.n)
-    return out[:k]
+def pages_ranked(r: Retriever, q: str, doc: str, k: int, route: bool) -> list[int]:
+    return [h.chunk.n for h in top_pages(r, q, doc, k, route=route)]
 
 
 def main() -> None:
@@ -34,6 +31,7 @@ def main() -> None:
     ap.add_argument("--mode", default="hybrid", choices=["bm25", "dense", "hybrid"])
     ap.add_argument("--rerank", action="store_true")
     ap.add_argument("--max-words", type=int, default=350)
+    ap.add_argument("--route", action="store_true", help="CMP-010 statement router")
     ap.add_argument("--label", default="")
     ap.add_argument("--locked-run", action="store_true", help="G5 only, accountable person: score the locked test split once")
     a = ap.parse_args()
@@ -50,7 +48,7 @@ def main() -> None:
     r = Retriever(idx, rerank=a.rerank, mode=a.mode)
     rows, hit1, hit5, rr = [], 0, 0, 0.0
     for c in load_cases(split):
-        ranked = pages_ranked(r, c["question"], c["doc"], 5)
+        ranked = pages_ranked(r, c["question"], c["doc"], 5, a.route)
         gold = set(c["evidence_pages"])
         first = next((i for i, p in enumerate(ranked) if p in gold), None)
         hit1 += first == 0
@@ -60,11 +58,11 @@ def main() -> None:
     n = len(rows)
     by_type = {t: round(sum(x["rank"] is not None for x in rows if x["type"] == t)
                         / sum(x["type"] == t for x in rows), 3) for t in sorted({x["type"] for x in rows})}
-    rep = {"split": split, "mode": a.mode, "rerank": a.rerank, "max_words": a.max_words, "n": n,
+    rep = {"split": split, "mode": a.mode, "rerank": a.rerank, "route": a.route, "max_words": a.max_words, "n": n,
            "recall@1": round(hit1 / n, 3), "recall@5": round(hit5 / n, 3), "recall@5_ci": wilson(hit5, n),
            "mrr@5": round(rr / n, 3), "recall@5_by_type": by_type,
            "index": {k: v for k, v in idx.manifest.items() if k != "quarantined"}}
-    name = (f"{dt.date.today()}-retrieval-{split}-{a.mode}{'-rerank' if a.rerank else ''}-w{a.max_words}"
+    name = (f"{dt.date.today()}-retrieval-{split}-{a.mode}{'-rerank' if a.rerank else ''}{'-route' if a.route else ''}-w{a.max_words}"
             f"{('-' + a.label) if a.label else ''}")
     out = ROOT / "runs/WO-2026-003" / name
     out.mkdir(parents=True, exist_ok=True)

@@ -26,7 +26,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "evals/filings")]
-from common import GOLDEN, load_cases, wilson  # noqa: E402
+from common import GOLDEN, load_cases, wilson
 
 YEAR = re.compile(r"^(19|20)\d\d$")
 NUM = re.compile(r"-?\$?\(?\d[\d,]*\.?\d*")
@@ -59,14 +59,14 @@ def numeric_correct(pred: float | None, gold: float) -> bool:
 
 
 def git_rev() -> str:
-    return subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    return subprocess.run(["git", "rev-parse", "--short", "HEAD"], check=False, cwd=ROOT, capture_output=True, text=True).stdout.strip()
 
 
 def percentile(xs: list[float], q: float) -> float:
     if not xs:
         return 0.0
     xs = sorted(xs)
-    return round(xs[min(len(xs) - 1, int(math.ceil(q * len(xs))) - 1)], 1)
+    return round(xs[min(len(xs) - 1, math.ceil(q * len(xs)) - 1)], 1)
 
 
 def summarise(rows: list[dict]) -> dict:

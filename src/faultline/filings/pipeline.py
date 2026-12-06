@@ -7,12 +7,14 @@ from dataclasses import asdict, dataclass, field
 
 from faultline.filings.answer import answer, fcfg, naive_answer
 from faultline.filings.check import check
+from faultline.filings.route import pinned_pages
 from faultline.llm.gateway import Gateway
-from faultline.retrieval.index import Index
+from faultline.retrieval.index import Chunk, Index
 from faultline.retrieval.retrieve import Hit, Retriever
 
 ABSTAIN_TEXT = "I can't support an answer to this from the filing's pages I found. Please check the filing directly."
 AS_OF = "9999-12-31"
+OVERLAP = 50  # words shared by consecutive chunks of a page (config/filings.toml overlap_words)
 
 
 @dataclass
@@ -29,9 +31,25 @@ class Response:
     attempts: list[dict] = field(default_factory=list)
 
 
-def top_pages(r: Retriever, question: str, doc: str, k: int) -> list[Hit]:
-    """Best chunk per page, k pages."""
+def statement_hit(index: Index, doc: str, page: int) -> Hit | None:
+    """The whole statement page as one passage (CMP-010 pins it), built from the page's chunks in order."""
+    parts = [c for c in index.chunks if c.doc_id == doc and c.n == page]
+    if not parts:
+        return None
+    first = parts[0]
+    body = " ".join(c.body.split(" ", OVERLAP)[-1] if i else c.body for i, c in enumerate(parts))
+    return Hit(Chunk(**(first.__dict__ | {"cid": f"{doc}:p{page}#page", "body": body})), 99.0)
+
+
+def top_pages(r: Retriever, question: str, doc: str, k: int, route: bool = True) -> list[Hit]:
+    """CMP-010 pinned statement pages first (at most 2), then the best chunk per page from search, k pages."""
     out, seen = [], set()
+    if route:
+        for pg in pinned_pages(question, doc):
+            h = statement_hit(r.index, doc, pg)
+            if h and pg not in seen:
+                seen.add(pg)
+                out.append(h)
     for h in r.search(question, [doc], AS_OF, k=k * 4):
         if h.chunk.n not in seen:
             seen.add(h.chunk.n)

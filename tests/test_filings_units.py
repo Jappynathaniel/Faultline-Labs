@@ -141,3 +141,32 @@ def test_pipeline_malformed_output_abstains(monkeypatch):
 def test_thousands_comma_gets_teaching_error():
     with pytest.raises(CalcError, match="without thousands commas"):
         evaluate("1,577 - 1,373")
+
+
+# ---- CMP-010 statement router
+from faultline.filings.route import detect, needed_statements
+
+
+@pytest.mark.parametrize("q,want", [
+    ("What is the FY2018 capital expenditure amount? Use the cash flow statement.", ["cashflow"]),
+    ("What is the FY2020 days payable outstanding (DPO)?", ["income", "balance"]),
+    ("Does 3M have a healthy quick ratio?", ["balance"]),
+    ("What drove the change in operating margin?", ["income"]),
+    ("Who is the CEO of the company?", []),
+])
+def test_metric_statement_table(q, want):
+    assert sorted(needed_statements(q)) == sorted(want)
+
+
+def test_detect_statement_pages_not_prose_or_index():
+    table = " | ".join(["1,234"] * 20)
+    pages = [
+        {"doc": "D", "page": 2, "text": "Index to Financial Statements\nConsolidated Statements of Income | 50\nConsolidated Balance Sheets | 52\n" + table},
+        {"doc": "D", "page": 9, "text": "We discuss the statements of cash flows below.\n" + table},
+        {"doc": "D", "page": 50, "text": "Consolidated Statements of Income\n(In millions)\n" + table},
+        {"doc": "D", "page": 51, "text": "Consolidated Statements of Comprehensive Income\n" + table},
+        {"doc": "D", "page": 52, "text": "Consolidated Balance Sheets\n" + table},
+        {"doc": "D", "page": 53, "text": "Consolidated Statements of Cash Flows\n" + table},
+        {"doc": "D", "page": 90, "text": "Note 2 restated\nConsolidated Statements of Income\n" + table},
+    ]
+    assert detect(pages)["D"] == {"income": 50, "balance": 52, "cashflow": 53}
