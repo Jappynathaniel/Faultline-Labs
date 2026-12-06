@@ -1,0 +1,1 @@
+INVALID: B1 ran with the CMP-010 router on (pipeline default), contrary to the frozen B1 definition. Kept as a record; it is a stronger-than-defined baseline (router + BM25 + naive prompt). Superseded by 2026-12-06-answer-dev-naive-B1fix.

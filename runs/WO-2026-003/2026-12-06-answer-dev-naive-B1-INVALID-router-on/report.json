@@ -1,0 +1,60 @@
+{
+  "run_id": "2026-12-06-answer-dev-naive-B1",
+  "work_order": "WO-2026-003",
+  "system": "naive",
+  "split": "dev",
+  "date": "2026-12-06",
+  "git": "12c4584",
+  "prompt": "filing_naive@1",
+  "model": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "model_sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597",
+  "index": {
+    "corpus_sha256": "6a56e72c35154d8ea3c779d0d0ab8289070ae0a2b9f116e509324eb7330e5f2e",
+    "chunker": "filings-v1",
+    "max_words": 350,
+    "overlap_words": 50,
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "chunks": 24308
+  },
+  "limit": null,
+  "n": 30,
+  "graded": 10,
+  "ungraded_text": 20,
+  "M1_correct": 0.4,
+  "M1_ci": [
+    0.168,
+    0.687
+  ],
+  "M2_confident_wrong": 0.6,
+  "M2_ci": [
+    0.313,
+    0.832
+  ],
+  "abstain_rate": 0.0,
+  "M3_recall@5": 0.767,
+  "M3_ci": [
+    0.591,
+    0.882
+  ],
+  "latency_p50_s": 69.5,
+  "M5_latency_p95_s": 97.0,
+  "M4_traceability": null,
+  "slices": {
+    "type=metrics-generated": {
+      "n": 10,
+      "correct": 0.4,
+      "ci": [
+        0.168,
+        0.687
+      ]
+    },
+    "gold_class=numeric": {
+      "n": 10,
+      "correct": 0.4,
+      "ci": [
+        0.168,
+        0.687
+      ]
+    }
+  }
+}

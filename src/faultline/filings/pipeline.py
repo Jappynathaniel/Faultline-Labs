@@ -110,7 +110,7 @@ class NaiveQA:
 
     def ask(self, question: str, doc: str) -> Response:
         t0 = time.time()
-        hits = top_pages(self.r, question, doc, self.k)
+        hits = top_pages(self.r, question, doc, self.k, route=False)  # B1 as frozen: plain BM25, no router
         text, _ = naive_answer(self.gw, question, hits)
         return Response(not text.strip(), text, latency_s=time.time() - t0, model_calls=1,
                         retrieved_pages=[h.chunk.n for h in hits])

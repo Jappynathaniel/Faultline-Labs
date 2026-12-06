@@ -186,3 +186,16 @@ def test_truncated_model_json_abstains_not_crashes(monkeypatch):
     assert gw.complete_json("s", "u", {}, "t").data == {}
     r = _qa([{}], monkeypatch).ask("capex?", "D")
     assert r.abstained and r.reason == "invalid model output"
+
+
+def test_naive_baseline_never_uses_router(monkeypatch):
+    seen = {}
+
+    def fake_top(r, q, d, k, route=True):
+        seen["route"] = route
+        return [_hit(1, "x")]
+    monkeypatch.setattr(pl, "top_pages", fake_top)
+    nq = pl.NaiveQA.__new__(pl.NaiveQA)
+    nq.r, nq.gw, nq.k = None, FakeGW([{"answer": "a"}]), 5
+    nq.ask("q", "D")
+    assert seen["route"] is False
