@@ -17,7 +17,7 @@ candidates = 40        # per method, before fusion
 rrf_k = 60
 rerank_top = 30
 final_k = 5
-abstain_below = -4.0   # reranker score of the best passage; tuned on dev only
+abstain_below = -2.0   # reranker score of the best passage; set on dev (answerable min 0.2, unanswerable max -3.84)
 
 [llm]
 provider = "auto"      # "anthropic" if ANTHROPIC_API_KEY is set, else "local"

@@ -1,0 +1,26 @@
+{
+  "wo": "WO-2026-001",
+  "system": "retrieval",
+  "split": "dev",
+  "label": "",
+  "model": "none",
+  "index": {
+    "corpus_sha256": "f587ebd36ff518da15eff09fdade88facac0a2f6a455550a1b69906b0506a90a",
+    "chunker": "v1",
+    "max_words": 220,
+    "overlap_words": 40,
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "chunks": 1578,
+    "sections": 1370,
+    "quarantined": 1
+  },
+  "cases_sha256": "b2d5e604cfab5230d4c8115a3bd9885d1f9cf422c5e061ea1b69e4d9f0eee388",
+  "date": "2026-12-06T18:26:42",
+  "n": 27,
+  "r@5": 1.0,
+  "any@5": 1.0,
+  "r@20": 1.0,
+  "mrr": 0.837,
+  "top_score_answerable_min": 0.2,
+  "top_score_abstain_max": -3.84
+}

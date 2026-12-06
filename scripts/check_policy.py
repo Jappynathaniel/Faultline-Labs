@@ -141,6 +141,21 @@ def check_secrets() -> None:
                     fail(p, f"line {i}: possible {name}; move it to a secret store")
 
 
+MAX_BYTES = 5 * 1024 * 1024
+
+
+def check_large_files() -> None:
+    """Model weights, indexes and raw data never go into git (they are rebuilt; hashes live in config)."""
+    try:
+        out = subprocess.run(["git", "ls-files", "-s", "--cached"], cwd=ROOT, capture_output=True, text=True, check=True)
+    except (OSError, subprocess.CalledProcessError):
+        return
+    for line in out.stdout.splitlines():
+        path = ROOT / line.split("\t", 1)[1]
+        if path.is_file() and path.stat().st_size > MAX_BYTES:
+            fail(path, f"{path.stat().st_size // 1_000_000} MB tracked by git; keep large files out (add to .gitignore)")
+
+
 def main(argv: list[str]) -> int:
     if len(argv) == 3 and argv[1] == "--lock":
         d = Path(argv[2]).resolve()
@@ -164,7 +179,7 @@ def main(argv: list[str]) -> int:
         f.write_text(f"{freeze_hash(p)}  sha256 of the frozen headings of {p.name}\n")
         print(f"froze {p.name}")
         return 0
-    for check in (check_cards, check_work_orders, check_latest, check_locks, check_secrets):
+    for check in (check_cards, check_work_orders, check_latest, check_locks, check_secrets, check_large_files):
         check()
     if errors:
         print("Policy check FAILED:\n" + "\n".join(f"  - {e}" for e in errors))

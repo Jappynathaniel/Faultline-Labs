@@ -1,0 +1,21 @@
+{
+  "n_answerable_dev": 22,
+  "chunk150": {
+    "bm25": 0.864,
+    "dense": 0.909,
+    "hybrid": 0.955,
+    "hybrid+rerank": 1.0
+  },
+  "chunk220": {
+    "bm25": 0.818,
+    "dense": 0.909,
+    "hybrid": 0.955,
+    "hybrid+rerank": 1.0
+  },
+  "chunk350": {
+    "bm25": 0.864,
+    "dense": 0.955,
+    "hybrid": 0.955,
+    "hybrid+rerank": 1.0
+  }
+}
