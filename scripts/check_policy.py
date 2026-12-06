@@ -2,7 +2,7 @@
 """Policy checks for the Faultline Labs handbook. Run before every commit; CI runs it too.
 
   python scripts/check_policy.py                 run all checks (exit 1 on any failure)
-  python scripts/check_policy.py --lock DIR      write DIR/test.lock from DIR/test/ (ENG-9.2 step 6)
+  python scripts/check_policy.py --lock DIR [NAME]  write DIR/NAME.lock from DIR/NAME/ (default NAME=test; ENG-9.2 step 6)
   python scripts/check_policy.py --freeze WO     write work/WO.freeze: the hash of the frozen headings
 """
 from __future__ import annotations
@@ -123,8 +123,8 @@ def lock_digest(test_dir: Path) -> str:
 
 def check_locks() -> None:
     golden = ROOT / "evals" / "golden"
-    for test_dir in sorted(golden.glob("*/test")) if golden.exists() else []:
-        lock = test_dir.parent / "test.lock"
+    for test_dir in sorted(d for d in golden.glob("*/test*") if d.is_dir()) if golden.exists() else []:
+        lock = test_dir.parent / f"{test_dir.name}.lock"
         if not lock.exists():
             fail(test_dir, "locked test set has no test.lock; run --lock before building (ENG-9.2 step 6)")
         elif lock.read_text() != lock_digest(test_dir):
@@ -157,17 +157,18 @@ def check_large_files() -> None:
 
 
 def main(argv: list[str]) -> int:
-    if len(argv) == 3 and argv[1] == "--lock":
+    if len(argv) in (3, 4) and argv[1] == "--lock":
         d = Path(argv[2]).resolve()
-        test_dir = d / "test"
+        name = argv[3] if len(argv) == 4 else "test"
+        test_dir = d / name
         if not test_dir.is_dir() or not any(test_dir.rglob("*")):
             print(f"{test_dir}: missing or empty", file=sys.stderr)
             return 1
-        if (d / "test.lock").exists():
-            print(f"{d / 'test.lock'} already exists; a lock is never rewritten. Re-locking needs a decision record.",
+        if (d / f"{name}.lock").exists():
+            print(f"{d / (name + '.lock')} already exists; a lock is never rewritten. Re-locking needs a decision record.",
                   file=sys.stderr)
             return 1
-        (d / "test.lock").write_text(lock_digest(test_dir))
+        (d / f"{name}.lock").write_text(lock_digest(test_dir))
         print(f"locked {test_dir}")
         return 0
     if len(argv) == 3 and argv[1] == "--freeze":

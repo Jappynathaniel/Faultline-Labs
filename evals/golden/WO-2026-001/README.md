@@ -22,6 +22,12 @@ Status: **built and locked, 2026-12-06 (test run, DEC-002).**
 | S7 Adversarial | 6 | Injection in documents and in questions |
 | S8 Acronyms and jargon | 10 | Staff shorthand |
 
+**Set v2 (DEC-003):** `source/cases_v2.py`, 88 cases, split into `dev2` (30) and `test2` (58, locked).
+- Gold paragraphs are a seeded random sample.
+- Questions are in staff voice (scenario, shorthand, Hinglish, typos), with near-miss unanswerables.
+- Question-to-gold overlap: median 0.38 (v1: 0.50).
+- Per-case `style` and `overlap` fields allow slicing the results by difficulty.
+
 **Known limits:**
 - 95 cases is far below the 100-per-slice standard, so the confidence intervals are wide (about ±10 points overall at n≈65).
 - Claude wrote both the labels and the system.

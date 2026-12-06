@@ -5,6 +5,7 @@
   python evals/run_eval.py --system retrieval --split dev        # retrieval only: recall@k
   python evals/run_eval.py --system rag --split dev              # full pipeline on dev (iterate here)
   python evals/run_eval.py --system rag --split test --locked-run  # ONCE, at checkpoint 3 (rule 2)
+  python evals/run_eval.py --system rag --split test2 --locked-run # ONCE: golden set v2 (DEC-003)
 
 Every run appends to experiments/registry.jsonl and writes a report under runs/WO-2026-001/.
 """
@@ -32,7 +33,7 @@ TODAY = "2026-12-06"
 
 
 def load(split: str) -> list[dict]:
-    names = ["dev", "test"] if split == "all" else [split]
+    names = {"all": ["dev", "test"], "all2": ["dev2", "test2"]}.get(split, [split])
     return [json.loads(line) for n in names for line in (G / n / "cases.jsonl").open()]
 
 
@@ -68,15 +69,16 @@ def grade_answer(case: dict, abstained: bool, text: str, cited: list[str]) -> tu
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--system", choices=["baseline", "retrieval", "rag"], required=True)
-    ap.add_argument("--split", choices=["dev", "test", "all"], default="dev")
+    ap.add_argument("--split", choices=["dev", "test", "all", "dev2", "test2", "all2"], default="dev")
     ap.add_argument("--locked-run", action="store_true")
     ap.add_argument("--provider", default=None)
     ap.add_argument("--local-model", default=None, help="evaluate a candidate local model (dev only)")
     ap.add_argument("--label", default="")
     a = ap.parse_args()
 
-    marker = G / "test.ran"
-    if a.split in ("test", "all") and a.system == "rag":
+    locked = {"test": "test", "all": "test", "test2": "test2", "all2": "test2"}.get(a.split)
+    marker = G / f"{locked}.ran" if locked else None
+    if locked and a.system == "rag":
         if not a.locked_run:
             sys.exit("the locked test set is run once, at checkpoint 3: pass --locked-run (rule 2)")
         if marker.exists():
