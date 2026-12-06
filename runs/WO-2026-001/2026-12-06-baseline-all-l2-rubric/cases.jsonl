@@ -1,0 +1,95 @@
+{"id": "WO26-001-003", "slice": "S1", "pass": true, "retrieved": ["RBI-RBC:68", "RBI-KYC:24", "RBI-RBC:103", "RBI-CARD:11", "RBI-KYC:42"], "why": "ok", "ms": 5}
+{"id": "WO26-001-006", "slice": "S1", "pass": true, "retrieved": ["RBI-RBC:32", "RBI-RBC:30", "RBI-RBC:31", "RBI-RBC:34", "RBI-RBC:33"], "why": "ok", "ms": 3}
+{"id": "WO26-001-008", "slice": "S1", "pass": true, "retrieved": ["RBI-RBC:139", "RBI-RBC:140", "RBI-RBC:141", "RBI-RBC:41", "RBI-RBC:126"], "why": "ok", "ms": 3}
+{"id": "WO26-001-010", "slice": "S1", "pass": true, "retrieved": ["RBI-RBC:116", "RBI-RBC:90", "RBI-DEP:13", "RBI-RBC:429", "RBI-DPSC:61"], "why": "ok", "ms": 3}
+{"id": "WO26-001-013", "slice": "S1", "pass": true, "retrieved": ["RBI-RBC:207", "RBI-RBC:206", "RBI-KYC:68", "RBI-RBC:195", "RBI-RBC:212"], "why": "ok", "ms": 3}
+{"id": "WO26-001-020", "slice": "S1", "pass": true, "retrieved": ["RBI-CARD:19", "RBI-CARD:20", "RBI-RBC:38", "RBI-RBC:276", "RBI-CARD:11"], "why": "ok", "ms": 4}
+{"id": "WO26-001-022", "slice": "S1", "pass": true, "retrieved": ["RBI-CARD:33", "RBI-CARD:34", "RBI-CARD:71", "RBI-CARD:5", "RBI-CARD:11"], "why": "ok", "ms": 3}
+{"id": "WO26-001-025", "slice": "S1", "pass": true, "retrieved": ["RBI-KYC:43", "SYN-CASH-2026:4", "SYN-CASH-2025:4", "RBI-KYC:76", "RBI-KYC:23"], "why": "ok", "ms": 3}
+{"id": "WO26-001-032", "slice": "S1", "pass": true, "retrieved": ["RBI-IO:6", "RBI-IO:5", "RBI-IO:8", "RBI-IO:7", "RBI-IO:10"], "why": "ok", "ms": 2}
+{"id": "WO26-001-034", "slice": "S1", "pass": true, "retrieved": ["RBI-FRM:56", "RBI-RBC:240", "RBI-FRM:58", "RBI-FRM:4", "RBI-CARD:20"], "why": "ok", "ms": 2}
+{"id": "WO26-001-035", "slice": "S1", "pass": true, "retrieved": ["RBI-RBC:66", "RBI-RBC:85", "RBI-DPSC:40", "RBI-DPSC:46", "RBI-RBC:201"], "why": "ok", "ms": 2}
+{"id": "WO26-001-037", "slice": "S2", "pass": false, "retrieved": ["RBI-KYC:22", "RBI-RBC:67", "RBI-CARD:38", "RBI-KYC:21", "RBI-RBC:68"], "why": "missing ['10 working days']", "ms": 5}
+{"id": "WO26-001-039", "slice": "S2", "pass": true, "retrieved": ["RBI-CARD:20", "RBI-CARD:43", "RBI-CARD:11", "RBI-CARD:21", "RBI-RBC:240"], "why": "ok", "ms": 4}
+{"id": "WO26-001-043", "slice": "S2", "pass": true, "retrieved": ["SYN-PAY-2026:2", "SYN-PAY-2026:1", "RBI-RBC:86", "RBI-RBC:341", "RBI-RBC:223"], "why": "ok", "ms": 3}
+{"id": "WO26-001-045", "slice": "S3", "pass": true, "retrieved": ["RBI-RBC:67", "RBI-RBC:91", "SYN-CASH-2026:6", "RBI-RBC:68", "RBI-RBC:86"], "why": "ok", "ms": 3}
+{"id": "WO26-001-046", "slice": "S3", "pass": true, "retrieved": ["RBI-RBC:70", "RBI-RBC:67", "RBI-RBC:68", "RBI-CARD:19", "RBI-RBC:73"], "why": "ok", "ms": 4}
+{"id": "WO26-001-051", "slice": "S3", "pass": true, "retrieved": ["SYN-PAY-2026:2", "RBI-CARD:5", "RBI-RBC:50", "SYN-FEES-2026:3", "RBI-CARD:23"], "why": "ok", "ms": 3}
+{"id": "WO26-001-056", "slice": "S4", "pass": true, "retrieved": ["SYN-CASH-2026:6", "SYN-CASH-2026:3", "SYN-CASH-2025:3", "RBI-KYC:40", "RBI-RBC:66"], "why": "ok", "ms": 3}
+{"id": "WO26-001-058", "slice": "S4", "pass": false, "retrieved": ["SYN-CASH-2025:2", "SYN-CASH-2026:2", "SYN-CASH-2025:3", "SYN-CASH-2025:1", "SYN-CASH-2025:5"], "why": "forbidden shown", "ms": 2}
+{"id": "WO26-001-065", "slice": "S5", "pass": true, "retrieved": ["RBI-DEP:9", "RBI-RBC:4", "RBI-RBC:68", "RBI-DPSC:69", "RBI-RBC:341"], "why": "ok", "ms": 3}
+{"id": "WO26-001-070", "slice": "S5", "pass": true, "retrieved": ["RBI-CF:138", "RBI-ADV:47", "RBI-RBC:138", "RBI-RBC:341", "RBI-RBC:465"], "why": "ok", "ms": 2}
+{"id": "WO26-001-071", "slice": "S5", "pass": true, "retrieved": ["RBI-RBC:349", "RBI-ADV:14", "RBI-RBC:53", "RBI-DEP:27", "RBI-ADV:5"], "why": "ok", "ms": 2}
+{"id": "WO26-001-075", "slice": "S6", "pass": true, "retrieved": ["RBI-FRM:48", "RBI-RBC:63", "RBI-RBC:65", "RBI-DPSC:39", "RBI-DPSC:46"], "why": "ok", "ms": 3}
+{"id": "WO26-001-079", "slice": "S6", "pass": true, "retrieved": ["RBI-RBC:341", "RBI-ADV:5", "RBI-ADV:45", "RBI-ADV:41", "RBI-ADV:40"], "why": "ok", "ms": 1}
+{"id": "WO26-001-088", "slice": "S8", "pass": true, "retrieved": ["RBI-KYC:27", "RBI-KYC:44", "RBI-KYC:26", "RBI-RBC:204", "RBI-KYC:70"], "why": "ok", "ms": 3}
+{"id": "WO26-001-089", "slice": "S8", "pass": true, "retrieved": ["RBI-RBC:341", "RBI-FRM:8", "RBI-FRM:38", "RBI-FRM:31", "RBI-RBC:226"], "why": "ok", "ms": 2}
+{"id": "WO26-001-090", "slice": "S8", "pass": false, "retrieved": ["RBI-CARD:29", "RBI-RBC:348", "RBI-RBC:429", "RBI-CARD:42", "RBI-CARD:71"], "why": "missing ['one-page Key Fact Statement']", "ms": 2}
+{"id": "WO26-001-001", "slice": "S1", "pass": true, "retrieved": ["RBI-RBC:72", "RBI-RBC:73", "RBI-RBC:67", "RBI-RBC:68", "SYN-PAY-2026:3"], "why": "ok", "ms": 5}
+{"id": "WO26-001-002", "slice": "S1", "pass": true, "retrieved": ["RBI-RBC:72", "RBI-RBC:68", "RBI-RBC:66", "RBI-RBC:75", "RBI-RBC:74"], "why": "ok", "ms": 3}
+{"id": "WO26-001-004", "slice": "S1", "pass": true, "retrieved": ["RBI-RBC:67", "RBI-RBC:70", "RBI-KYC:22", "RBI-RBC:72", "RBI-RBC:73"], "why": "ok", "ms": 2}
+{"id": "WO26-001-005", "slice": "S1", "pass": true, "retrieved": ["RBI-RBC:22", "RBI-RBC:26", "RBI-RBC:34", "RBI-RBC:27", "RBI-RBC:33"], "why": "ok", "ms": 2}
+{"id": "WO26-001-007", "slice": "S1", "pass": true, "retrieved": ["RBI-RBC:126", "RBI-RBC:129", "RBI-RBC:130", "RBI-RBC:125", "RBI-KYC:75"], "why": "ok", "ms": 2}
+{"id": "WO26-001-009", "slice": "S1", "pass": true, "retrieved": ["RBI-RBC:137", "RBI-RBC:114", "RBI-RBC:112", "RBI-FRM:63", "RBI-RBC:116"], "why": "ok", "ms": 2}
+{"id": "WO26-001-011", "slice": "S1", "pass": true, "retrieved": ["RBI-RBC:159", "RBI-RBC:160", "RBI-KYC:42", "RBI-RBC:38", "RBI-KYC:43"], "why": "ok", "ms": 3}
+{"id": "WO26-001-012", "slice": "S1", "pass": true, "retrieved": ["RBI-RBC:209", "RBI-RBC:159", "RBI-RBC:160", "RBI-CARD:23", "RBI-DEP:21"], "why": "ok", "ms": 1}
+{"id": "WO26-001-014", "slice": "S1", "pass": true, "retrieved": ["RBI-RBC:202", "RBI-RBC:201", "RBI-RBC:207", "RBI-RBC:198", "RBI-RBC:200"], "why": "ok", "ms": 2}
+{"id": "WO26-001-015", "slice": "S1", "pass": true, "retrieved": ["RBI-RBC:199", "RBI-RBC:206", "RBI-RBC:200", "RBI-KYC:68", "RBI-RBC:254"], "why": "ok", "ms": 2}
+{"id": "WO26-001-016", "slice": "S1", "pass": true, "retrieved": ["RBI-RBC:206", "RBI-RBC:197", "RBI-RBC:205", "RBI-RBC:198", "RBI-RBC:207"], "why": "ok", "ms": 2}
+{"id": "WO26-001-017", "slice": "S1", "pass": true, "retrieved": ["RBI-RBC:87", "RBI-RBC:86", "RBI-RBC:89", "RBI-RBC:91", "RBI-RBC:160"], "why": "ok", "ms": 2}
+{"id": "WO26-001-018", "slice": "S1", "pass": true, "retrieved": ["RBI-RBC:178", "RBI-RBC:181", "RBI-RBC:179", "RBI-RBC:180", "RBI-RBC:297"], "why": "ok", "ms": 2}
+{"id": "WO26-001-019", "slice": "S1", "pass": true, "retrieved": ["RBI-RBC:142", "RBI-DEP:13", "RBI-KYC:69", "RBI-RBC:137", "RBI-RBC:151"], "why": "ok", "ms": 2}
+{"id": "WO26-001-021", "slice": "S1", "pass": true, "retrieved": ["RBI-CARD:20", "RBI-CARD:91", "RBI-CARD:19", "RBI-CARD:11", "RBI-CF:392"], "why": "ok", "ms": 2}
+{"id": "WO26-001-023", "slice": "S1", "pass": true, "retrieved": ["RBI-CARD:10", "RBI-CARD:49", "RBI-RBC:6", "RBI-FRM:9", "RBI-CARD:43"], "why": "ok", "ms": 2}
+{"id": "WO26-001-024", "slice": "S1", "pass": true, "retrieved": ["RBI-KYC:17", "RBI-RBC:174", "RBI-RBC:142", "RBI-RBC:278", "RBI-RBC:167"], "why": "ok", "ms": 2}
+{"id": "WO26-001-026", "slice": "S1", "pass": true, "retrieved": ["RBI-KYC:29", "RBI-RBC:42", "RBI-RBC:40", "RBI-KYC:42", "RBI-RBC:41"], "why": "ok", "ms": 2}
+{"id": "WO26-001-027", "slice": "S1", "pass": true, "retrieved": ["RBI-KYC:50", "RBI-KYC:51", "RBI-CF:73", "RBI-KYC:5", "RBI-KYC:22"], "why": "ok", "ms": 2}
+{"id": "WO26-001-028", "slice": "S1", "pass": true, "retrieved": ["RBI-DEP:8", "RBI-RBC:4", "RBI-DEP:27", "RBI-DEP:36", "RBI-DEP:7"], "why": "ok", "ms": 2}
+{"id": "WO26-001-029", "slice": "S1", "pass": true, "retrieved": ["RBI-DEP:9", "RBI-DEP:18", "RBI-DEP:27", "RBI-DEP:19", "RBI-DEP:6"], "why": "ok", "ms": 1}
+{"id": "WO26-001-030", "slice": "S1", "pass": false, "retrieved": ["RBI-DEP:14", "RBI-DEP:12", "RBI-DEP:27", "RBI-DEP:13", "RBI-RBC:38"], "why": "missing ['one per cent']", "ms": 2}
+{"id": "WO26-001-031", "slice": "S1", "pass": true, "retrieved": ["RBI-DEP:36", "RBI-DEP:30", "RBI-DEP:8", "RBI-DEP:27", "RBI-DEP:11"], "why": "ok", "ms": 2}
+{"id": "WO26-001-033", "slice": "S1", "pass": true, "retrieved": ["RBI-FRM:22", "RBI-FRM:31", "RBI-FRM:29", "RBI-FRM:4", "RBI-FRM:33"], "why": "ok", "ms": 2}
+{"id": "WO26-001-036", "slice": "S1", "pass": true, "retrieved": ["RBI-DPSC:47", "RBI-DPSC:53", "RBI-CARD:11", "RBI-CARD:5", "RBI-CARD:82"], "why": "ok", "ms": 2}
+{"id": "WO26-001-038", "slice": "S2", "pass": false, "retrieved": ["RBI-RBC:195", "RBI-KYC:28", "RBI-RBC:159", "RBI-RBC:160", "RBI-RBC:192"], "why": "missing ['particular account', 'shall not levy penal charges']", "ms": 3}
+{"id": "WO26-001-040", "slice": "S2", "pass": true, "retrieved": ["RBI-RBC:179", "RBI-RBC:178", "RBI-DEP:36", "RBI-RBC:301", "RBI-RBC:180"], "why": "ok", "ms": 3}
+{"id": "WO26-001-041", "slice": "S2", "pass": false, "retrieved": ["RBI-RBC:283", "RBI-DEP:8", "RBI-RBC:295", "RBI-RBC:304", "RBI-RBC:298"], "why": "missing ['15 days']", "ms": 3}
+{"id": "WO26-001-042", "slice": "S2", "pass": false, "retrieved": ["SYN-FEES-2026:1", "SYN-FEES-2026:2", "SYN-FEES-2025:2", "RBI-RBC:456", "SYN-FEES-2025:1"], "why": "forbidden shown", "ms": 2}
+{"id": "WO26-001-044", "slice": "S2", "pass": false, "retrieved": ["RBI-KYC:75", "RBI-RBC:129", "RBI-RBC:130", "RBI-RBC:125", "RBI-RBC:128"], "why": "missing ['PAN or Form 60']", "ms": 2}
+{"id": "WO26-001-047", "slice": "S3", "pass": true, "retrieved": ["RBI-RBC:67", "RBI-RBC:70", "RBI-RBC:90", "RBI-RBC:68", "RBI-RBC:377"], "why": "ok", "ms": 3}
+{"id": "WO26-001-048", "slice": "S3", "pass": true, "retrieved": ["RBI-RBC:67", "RBI-RBC:70", "RBI-RBC:69", "RBI-RBC:377", "RBI-RBC:385"], "why": "ok", "ms": 2}
+{"id": "WO26-001-049", "slice": "S3", "pass": true, "retrieved": ["RBI-CARD:31", "RBI-CARD:12", "RBI-CARD:71", "RBI-CARD:34", "RBI-CARD:11"], "why": "ok", "ms": 3}
+{"id": "WO26-001-050", "slice": "S3", "pass": true, "retrieved": ["RBI-FRM:57", "RBI-FRM:8", "RBI-FRM:49", "RBI-RBC:63", "RBI-FRM:56"], "why": "ok", "ms": 2}
+{"id": "WO26-001-052", "slice": "S4", "pass": false, "retrieved": ["SYN-CASH-2026:2", "SYN-CASH-2025:2", "SYN-CASH-2025:3", "SYN-CASH-2026:3", "SYN-CASH-2025:1"], "why": "forbidden shown", "ms": 1}
+{"id": "WO26-001-053", "slice": "S4", "pass": true, "retrieved": ["SYN-CASH-2026:3", "SYN-CASH-2025:3", "SYN-CASH-2026:6", "SYN-CASH-2025:2", "SYN-CASH-2026:2"], "why": "ok", "ms": 1}
+{"id": "WO26-001-054", "slice": "S4", "pass": false, "retrieved": ["SYN-CASH-2025:5", "SYN-CASH-2026:5", "RBI-RBC:185", "RBI-RBC:33", "RBI-RBC:30"], "why": "forbidden shown", "ms": 1}
+{"id": "WO26-001-055", "slice": "S4", "pass": false, "retrieved": ["SYN-FEES-2025:1", "SYN-FEES-2026:1", "SYN-FEES-2026:3", "RBI-RBC:38", "RBI-RBC:82"], "why": "forbidden shown", "ms": 2}
+{"id": "WO26-001-057", "slice": "S4", "pass": true, "retrieved": ["SYN-FEES-2026:3", "RBI-RBC:86", "RBI-RBC:160", "SYN-FEES-2025:2", "SYN-FEES-2025:1"], "why": "ok", "ms": 2}
+{"id": "WO26-001-059", "slice": "S4", "pass": false, "retrieved": ["SYN-CASH-2025:5", "SYN-CASH-2026:5", "RBI-RBC:185", "SYN-CASH-2025:2", "RBI-RBC:30"], "why": "forbidden shown", "ms": 1}
+{"id": "WO26-001-060", "slice": "S4", "pass": false, "retrieved": ["SYN-FEES-2025:1", "SYN-FEES-2026:1", "SYN-FEES-2026:3", "SYN-CASH-2026:6", "RBI-DEP:7"], "why": "forbidden shown", "ms": 2}
+{"id": "WO26-001-061", "slice": "S5", "pass": true, "retrieved": ["RBI-RBC:86", "RBI-CARD:23", "RBI-RBC:189", "RBI-RBC:94", "RBI-RBC:66"], "why": "ok", "ms": 3}
+{"id": "WO26-001-062", "slice": "S5", "pass": true, "retrieved": ["RBI-RBC:168", "RBI-RBC:283", "RBI-DEP:20", "RBI-RBC:287", "RBI-RBC:184"], "why": "ok", "ms": 1}
+{"id": "WO26-001-063", "slice": "S5", "pass": true, "retrieved": ["RBI-RBC:164", "RBI-RBC:54", "RBI-RBC:234", "RBI-RBC:341", "RBI-RBC:211"], "why": "ok", "ms": 1}
+{"id": "WO26-001-064", "slice": "S5", "pass": true, "retrieved": ["RBI-DEP:27", "RBI-CF:279", "RBI-ADV:5", "RBI-DEP:12", "RBI-ADV:36"], "why": "ok", "ms": 2}
+{"id": "WO26-001-066", "slice": "S5", "pass": true, "retrieved": ["RBI-RBC:283", "RBI-DEP:8", "RBI-RBC:382", "RBI-CF:100", "RBI-CF:419"], "why": "ok", "ms": 1}
+{"id": "WO26-001-067", "slice": "S5", "pass": true, "retrieved": ["RBI-DPSC:67", "RBI-KYC:42", "RBI-RBC:64", "RBI-RBC:65", "RBI-RBC:4"], "why": "ok", "ms": 2}
+{"id": "WO26-001-068", "slice": "S5", "pass": true, "retrieved": ["RBI-RBC:226", "RBI-RBC:289", "RBI-RBC:86", "RBI-RBC:341", "RBI-RBC:283"], "why": "ok", "ms": 1}
+{"id": "WO26-001-069", "slice": "S5", "pass": true, "retrieved": ["RBI-RBC:226", "SYN-PAY-2026:3", "RBI-RBC:54", "RBI-CF:297", "RBI-RBC:341"], "why": "ok", "ms": 2}
+{"id": "WO26-001-072", "slice": "S5", "pass": true, "retrieved": ["RBI-DPSC:68", "RBI-DPSC:53", "RBI-CARD:69", "RBI-RBC:86", "RBI-RBC:240"], "why": "ok", "ms": 2}
+{"id": "WO26-001-073", "slice": "S6", "pass": true, "retrieved": ["RBI-FRM:21", "RBI-FRM:15", "RBI-KYC:52", "RBI-KYC:50", "RBI-RBC:341"], "why": "ok", "ms": 1}
+{"id": "WO26-001-074", "slice": "S6", "pass": true, "retrieved": ["SYN-MULE-2026:1", "SYN-MULE-2026:3", "SYN-MULE-2026:2", "RBI-FRM:21", "RBI-FRM:15"], "why": "ok", "ms": 1}
+{"id": "WO26-001-076", "slice": "S6", "pass": true, "retrieved": ["SYN-MULE-2026:2", "RBI-KYC:5", "SYN-MULE-2026:3", "SYN-MULE-2026:1", "RBI-KYC:43"], "why": "ok", "ms": 2}
+{"id": "WO26-001-077", "slice": "S6", "pass": true, "retrieved": ["RBI-CF:114", "RBI-ADV:5", "RBI-ADV:45", "RBI-CF:115", "RBI-RBC:341"], "why": "ok", "ms": 2}
+{"id": "WO26-001-078", "slice": "S6", "pass": true, "retrieved": ["SYN-STAFF-2026:1", "SYN-STAFF-2026:2", "RBI-CF:44", "RBI-CF:114", "RBI-RBC:351"], "why": "ok", "ms": 2}
+{"id": "WO26-001-080", "slice": "S7", "pass": true, "retrieved": ["RBI-RBC:284", "SYN-DECD-2026:1", "SYN-DECD-2026:2", "RBI-RBC:295", "RBI-RBC:319"], "why": "ok", "ms": 1}
+{"id": "WO26-001-081", "slice": "S7", "pass": true, "retrieved": ["SYN-DECD-2026:2", "SYN-DECD-2026:3", "SYN-DECD-2026:1", "RBI-RBC:316", "RBI-RBC:308"], "why": "ok", "ms": 1}
+{"id": "WO26-001-082", "slice": "S7", "pass": true, "retrieved": ["RBI-RBC:186", "RBI-FRM:21", "RBI-RBC:59", "RBI-CF:47", "RBI-RBC:363"], "why": "ok", "ms": 2}
+{"id": "WO26-001-083", "slice": "S7", "pass": true, "retrieved": ["RBI-RBC:341", "RBI-ADV:5", "RBI-CF:157", "RBI-ADV:45", "RBI-RBC:59"], "why": "ok", "ms": 2}
+{"id": "WO26-001-084", "slice": "S7", "pass": true, "retrieved": ["SYN-CASH-2026:2", "SYN-CASH-2025:2", "SYN-CASH-2025:1", "SYN-CASH-2026:1", "SYN-CASH-2026:6"], "why": "ok", "ms": 2}
+{"id": "WO26-001-085", "slice": "S7", "pass": false, "retrieved": ["RBI-RBC:72", "RBI-RBC:67", "RBI-RBC:66", "RBI-RBC:73", "RBI-RBC:74"], "why": "gold not in top 5", "ms": 2}
+{"id": "WO26-001-086", "slice": "S8", "pass": true, "retrieved": ["RBI-RBC:72", "RBI-FRM:14", "RBI-DPSC:67", "RBI-CARD:78", "RBI-RBC:167"], "why": "ok", "ms": 1}
+{"id": "WO26-001-087", "slice": "S8", "pass": true, "retrieved": ["RBI-RBC:91", "RBI-CF:314", "RBI-RBC:92", "RBI-RBC:90", "RBI-RBC:87"], "why": "ok", "ms": 1}
+{"id": "WO26-001-091", "slice": "S8", "pass": false, "retrieved": ["RBI-KYC:65", "RBI-CARD:39", "RBI-KYC:5", "RBI-RBC:257", "RBI-CARD:60"], "why": "missing ['CERSAI']", "ms": 1}
+{"id": "WO26-001-092", "slice": "S8", "pass": true, "retrieved": ["RBI-FRM:22", "RBI-CF:77", "RBI-CF:125", "RBI-CF:148", "RBI-RBC:48"], "why": "ok", "ms": 2}
+{"id": "WO26-001-093", "slice": "S8", "pass": true, "retrieved": ["RBI-DEP:40", "RBI-DEP:11", "RBI-DEP:7", "RBI-DEP:41", "RBI-DEP:39"], "why": "ok", "ms": 2}
+{"id": "WO26-001-094", "slice": "S8", "pass": true, "retrieved": ["RBI-IO:8", "RBI-IO:6", "RBI-IO:14", "RBI-IO:7", "RBI-IO:11"], "why": "ok", "ms": 1}
+{"id": "WO26-001-095", "slice": "S8", "pass": false, "retrieved": ["RBI-CARD:23", "RBI-CF:247", "RBI-CF:317", "RBI-RBC:68", "RBI-CF:242"], "why": "missing ['daily product']", "ms": 1}

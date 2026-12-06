@@ -1,0 +1,35 @@
+{
+  "wo": "WO-2026-001",
+  "system": "baseline",
+  "split": "all",
+  "label": "l2-rubric",
+  "model": "none",
+  "index": {
+    "corpus_sha256": "f587ebd36ff518da15eff09fdade88facac0a2f6a455550a1b69906b0506a90a",
+    "chunker": "v1",
+    "max_words": 220,
+    "overlap_words": 40,
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "chunks": 1578,
+    "sections": 1370,
+    "quarantined": 1
+  },
+  "cases_sha256": "0ec6fd14e8ae6d177609d65772a90e741c690ca5fdef65a19575fcd5f0bb4568",
+  "date": "2026-12-06T18:16:38",
+  "n": 95,
+  "accuracy": 0.832,
+  "ci95": [
+    0.744,
+    0.894
+  ],
+  "by_slice": {
+    "S1": "35/36",
+    "S2": "3/8",
+    "S3": "7/7",
+    "S4": "3/9",
+    "S5": "12/12",
+    "S6": "7/7",
+    "S7": "5/6",
+    "S8": "7/10"
+  }
+}

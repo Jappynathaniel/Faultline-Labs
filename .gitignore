@@ -2,3 +2,8 @@ data/raw/
 data/processed/
 __pycache__/
 .venv/
+data/models/
+data/index/
+data/traces/
+.pytest_cache/
+.ruff_cache/

@@ -1,0 +1,35 @@
+# WO-2026-001 configuration. Model ids are pinned (rule 4): change only with an eval run on record (ENG-10.1).
+[corpus]
+sections = "data/processed/sections.jsonl"
+rbi_effective_from = "2025-04-01"   # we hold one (current) version of each RBI Direction
+
+[chunking]
+max_words = 220
+overlap_words = 40
+
+[models]
+embedding = "BAAI/bge-small-en-v1.5"
+reranker = "Xenova/ms-marco-MiniLM-L-6-v2"
+cache = "data/models/fastembed"
+
+[retrieval]
+candidates = 40        # per method, before fusion
+rrf_k = 60
+rerank_top = 30
+final_k = 5
+abstain_below = -4.0   # reranker score of the best passage; tuned on dev only
+
+[llm]
+provider = "auto"      # "anthropic" if ANTHROPIC_API_KEY is set, else "local"
+anthropic_model = "claude-sonnet-5-5"
+local_model_path = "data/models/qwen2.5-3b-instruct-q4_k_m.gguf"
+local_model_sha256 = "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d"
+max_output_tokens = 300
+timeout_s = 60
+temperature = 0.0
+
+[roles]
+teller = ["all-staff"]
+branch_manager = ["all-staff"]
+fraud_analyst = ["all-staff", "fraud-ops"]
+hr_officer = ["all-staff", "hr"]

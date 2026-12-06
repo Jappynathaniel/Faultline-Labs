@@ -50,6 +50,7 @@ if errors:
     print("\n".join(errors))
     sys.exit(1)
 from collections import Counter  # noqa: E402
+
 print(f"{len(cases)} cases valid:", dict(sorted(Counter(c['slice'] for c in cases).items())))
 
 if "--write" in sys.argv:
