@@ -12,7 +12,7 @@ from faultline.llm.gateway import Gateway, Result
 from faultline.retrieval.retrieve import Hit
 
 PROMPT_FILE = ROOT / "prompts/filing_answer.md"
-PROMPT_VERSION = "filing_answer@2"
+PROMPT_VERSION = "filing_answer@3"
 NAIVE_FILE = ROOT / "prompts/filing_naive.md"
 NAIVE_VERSION = "filing_naive@1"
 
