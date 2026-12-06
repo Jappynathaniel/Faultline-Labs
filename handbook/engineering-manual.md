@@ -86,7 +86,7 @@ Read this once before the standards. Each term is the one engineers use, so you 
 
 Every AI product the company builds has the same five layers and the same assurance band. Products differ in what sits inside the boxes, never in the boxes themselves.
 
-*(Diagram: reference architecture, five layers and an assurance band. See the live document for the drawing.)*
+![Reference architecture: the model sits in one narrow box; code surrounds it on every side](img/reference-architecture.svg)
 
 Requests come in through the interface and are run by orchestration. Orchestration calls pure domain code, the model gateway and tools, which read from the knowledge layer. Evals, tracing, guardrails and alerts cover every layer. Only the gateway ever talks to a model.
 

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="760" height="480" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" role="img" aria-label="Reference architecture: the model sits in one narrow box; code surrounds it on every side">
+<rect width="760" height="480" fill="#ffffff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8c959f"/></marker></defs>
+<text x="24" y="28" font-size="15" font-weight="600" fill="#1f2328">The model sits in one narrow box; code surrounds it on every side</text>
+<text x="24" y="48" font-size="11.5" fill="#57606a">Layers of every product · blue marks the only path to a model</text>
+<g fill="none" stroke="#8c959f" stroke-width="1.25">
+<path d="M282 136V158" marker-end="url(#a)"/>
+<path d="M106 232V254" marker-end="url(#a)"/>
+<path d="M282 232V254" marker-end="url(#a)"/>
+<path d="M458 232V254" marker-end="url(#a)"/>
+<path d="M106 360V382" marker-end="url(#a)"/>
+<path d="M458 360V382" marker-end="url(#a)"/>
+</g>
+<g stroke="#8c959f" stroke-width="1.25" stroke-dasharray="3 3"><line x1="540" x2="560" y1="108" y2="108"/><line x1="540" x2="560" y1="196" y2="196"/><line x1="540" x2="560" y1="308" y2="308"/><line x1="540" x2="560" y1="420" y2="420"/></g>
+<rect x="24" y="80" width="516" height="56" rx="8" fill="none" fill-opacity="1" stroke="#8c959f" stroke-width="1.25"/>
+<text x="282" y="104" text-anchor="middle" font-weight="600" fill="#1f2328">Interface</text>
+<text x="282" y="122" text-anchor="middle" font-size="11.5" fill="#57606a">API, UI and streaming · auth, rate limits, per-customer budgets</text>
+<rect x="24" y="160" width="516" height="72" rx="8" fill="none" fill-opacity="1" stroke="#8c959f" stroke-width="1.25"/>
+<text x="282" y="184" text-anchor="middle" font-weight="600" fill="#1f2328">Orchestration</text>
+<text x="282" y="202" text-anchor="middle" font-size="11.5" fill="#57606a">Workflows by default; agents only with evidence</text>
+<text x="282" y="218" text-anchor="middle" font-size="11.5" fill="#57606a">Step and cost budgets, human checkpoints, traced loop</text>
+<rect x="24" y="256" width="164" height="104" rx="8" fill="none" fill-opacity="1" stroke="#8c959f" stroke-width="1.25"/>
+<text x="106" y="280" text-anchor="middle" font-weight="600" fill="#1f2328">Domain core</text>
+<text x="106" y="298" text-anchor="middle" font-size="11.5" fill="#57606a">Schemas, rule tables</text>
+<text x="106" y="314" text-anchor="middle" font-size="11.5" fill="#57606a">Pure functions</text>
+<text x="106" y="330" text-anchor="middle" font-size="11.5" fill="#57606a">Code only, no model</text>
+<rect x="200" y="256" width="164" height="104" rx="8" fill="#2f6feb" fill-opacity="0.12" stroke="#2f6feb" stroke-width="2"/>
+<text x="282" y="280" text-anchor="middle" font-weight="600" fill="#1f2328">Model gateway</text>
+<text x="282" y="298" text-anchor="middle" font-size="11.5" fill="#1f2328">Pinned models</text>
+<text x="282" y="314" text-anchor="middle" font-size="11.5" fill="#1f2328">Retries, fallbacks</text>
+<text x="282" y="330" text-anchor="middle" font-size="11.5" fill="#1f2328">Caching, cost caps</text>
+<text x="282" y="346" text-anchor="middle" font-size="11.5" fill="#1f2328">Sole path to models</text>
+<rect x="376" y="256" width="164" height="104" rx="8" fill="none" fill-opacity="1" stroke="#8c959f" stroke-width="1.25"/>
+<text x="458" y="280" text-anchor="middle" font-weight="600" fill="#1f2328">Tools</text>
+<text x="458" y="298" text-anchor="middle" font-size="11.5" fill="#57606a">Typed, verb_noun</text>
+<text x="458" y="314" text-anchor="middle" font-size="11.5" fill="#57606a">Read and write split</text>
+<text x="458" y="330" text-anchor="middle" font-size="11.5" fill="#57606a">Gates on writes</text>
+<text x="458" y="346" text-anchor="middle" font-size="11.5" fill="#57606a">Shared over MCP</text>
+<rect x="24" y="384" width="516" height="72" rx="8" fill="none" fill-opacity="1" stroke="#8c959f" stroke-width="1.25"/>
+<text x="282" y="408" text-anchor="middle" font-weight="600" fill="#1f2328">Knowledge</text>
+<text x="282" y="426" text-anchor="middle" font-size="11.5" fill="#57606a">Dated facts, rule tables, hybrid retrieval index</text>
+<text x="282" y="442" text-anchor="middle" font-size="11.5" fill="#57606a">Memory with provenance · versioned and keyed per customer</text>
+<rect x="560" y="80" width="176" height="376" rx="8" fill="#f3f4f6" stroke="#8c959f" stroke-width="1.25"/>
+<text x="648" y="104" text-anchor="middle" font-weight="600" fill="#1f2328">Assurance</text>
+<text x="576" y="148" text-anchor="start" font-weight="600" fill="#1f2328">Evals</text>
+<text x="576" y="166" text-anchor="start" font-size="11.5" fill="#57606a">Six levels, unit to live</text>
+<text x="576" y="220" text-anchor="start" font-weight="600" fill="#1f2328">Tracing</text>
+<text x="576" y="238" text-anchor="start" font-size="11.5" fill="#57606a">Every call, redacted</text>
+<text x="576" y="292" text-anchor="start" font-weight="600" fill="#1f2328">Guardrails</text>
+<text x="576" y="310" text-anchor="start" font-size="11.5" fill="#57606a">Injection, PII checks</text>
+<text x="576" y="364" text-anchor="start" font-weight="600" fill="#1f2328">Kill alerts</text>
+<text x="576" y="382" text-anchor="start" font-size="11.5" fill="#57606a">Wired to kill criteria</text>
+</svg>
