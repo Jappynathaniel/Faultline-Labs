@@ -45,7 +45,7 @@ def test_fabricated_quote_blocked():
 
 def test_operand_not_in_quotes_blocked():
     p, _ = check([{"passage": 1, "text": CASH}], "1577 + 999", "x", [CASH], "q")
-    assert any("operand 999" in x for x in p)
+    assert any("operand 999 is not in your quotes" in x for x in p)
 
 
 def test_unquoted_figure_in_answer_blocked():
@@ -199,3 +199,19 @@ def test_naive_baseline_never_uses_router(monkeypatch):
     nq.r, nq.gw, nq.k = None, FakeGW([{"answer": "a"}]), 5
     nq.ask("q", "D")
     assert seen["route"] is False
+
+
+def test_question_constant_is_a_valid_operand():
+    q = "DPO is defined as: 365 * (average accounts payable) / (COGS + change in inventory)"
+    p, v = check([{"passage": 1, "text": "Accounts payable | 1,174 | 1,587"},
+                  {"passage": 1, "text": "Cost of sales | 7,772"}],
+                 "365 * avg(1174, 1587) / 7772", "The computed value, in days.",
+                 ["Accounts payable | 1,174 | 1,587\nCost of sales | 7,772"], q)
+    assert p == [] and math.isclose(v, 64.84, rel_tol=1e-3)
+
+
+def test_answer_contradicting_calculation_blocked():
+    p, _ = check([{"passage": 1, "text": "Days payable outstanding | 44 | 48"},
+                  {"passage": 1, "text": "Accounts payable | 1,174 | 1,587"}],
+                 "avg(1174, 1587)", "44 days", ["Days payable outstanding | 44 | 48\nAccounts payable | 1,174 | 1,587"], "q")
+    assert any("contradict" in x or "calculation gives" in x for x in p)

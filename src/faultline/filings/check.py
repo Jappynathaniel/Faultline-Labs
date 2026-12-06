@@ -96,6 +96,12 @@ def matches_value(x: float, v: float) -> bool:
     return any(math.isclose(abs(x), round(abs(v), d), abs_tol=1e-9) for d in range(5))
 
 
+def _looks_like_result(answer: str, x: float) -> bool:
+    """x is the only non-year figure in the answer, i.e. the answer presents it as the result."""
+    others = [f for f in figures(answer) if not _YEAR.match(f"{f:g}") and f not in ALLOWED_CONSTANTS]
+    return others == [x]
+
+
 def check(quotes: list[dict], calculation: str, answer: str, passages: list[str], question: str
           ) -> tuple[list[str], float | None]:
     problems: list[str] = []
@@ -117,14 +123,23 @@ def check(quotes: list[dict], calculation: str, answer: str, passages: list[str]
         except CalcError as e:
             problems.append(f"calculation rejected: {e}.")
             operands = []
+        qpool = figures(question)  # constants the question defines (e.g. 365 days in DPO) are legitimate operands
         for v in operands:
-            if v not in ALLOWED_CONSTANTS and not _in(v, pool):
-                problems.append(f"the operand {v:g} is not in your quotes.")
+            if v not in ALLOWED_CONSTANTS and not _in(v, pool) and not _in(v, qpool):
+                problems.append(f"the operand {v:g} is not in your quotes or the question.")
     allowed = pool | figures(question)
     for x in figures(answer):
         if _YEAR.match(f"{x:g}") or x in ALLOWED_CONSTANTS:
             continue
-        if _in(x, allowed) or (value is not None and matches_value(x, value)):
+        if value is not None and matches_value(x, value):
+            continue
+        if value is not None and _in(x, pool) and x not in figures(question):
+            # F3: with a calculation, a quoted figure stated as the answer contradicts the computed result
+            if abs(x - abs(value)) > 0.005 * max(1.0, abs(value)) and _looks_like_result(answer, x):
+                problems.append(f"the answer states {x:g} but your calculation gives {value:.4g}; "
+                                "state the computed value, or fix the calculation.")
+            continue
+        if _in(x, allowed):
             continue
         problems.append(f"the figure {x:g} is neither quoted nor the computed value.")
     if not answer.strip():
