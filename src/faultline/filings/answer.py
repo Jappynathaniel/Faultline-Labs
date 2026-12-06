@@ -78,6 +78,8 @@ def system_prompt(path=PROMPT_FILE) -> str:
 
 def answer(gw: Gateway, question: str, hits: list[Hit], feedback: str = "") -> tuple[FilingAnswer, Result]:
     res = gw.complete_json(system_prompt(), build_user(question, hits, feedback), SCHEMA, PROMPT_VERSION)
+    if not res.data:  # empty, truncated or malformed output
+        return FilingAnswer(abstain=True, answer="(invalid model output)"), res
     try:
         return FilingAnswer(**res.data), res
     except ValidationError:

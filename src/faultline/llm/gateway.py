@@ -79,7 +79,10 @@ class Gateway:
             pi, po = PRICES.get(self.c["anthropic_model"], (0, 0))
             cost = (it * pi + ot * po) / 1e6
         m = re.search(r"\{.*\}", text, re.S)
-        data = json.loads(m.group(0)) if m else {}
+        try:  # truncated or malformed output is a defined abstention upstream, never a crash
+            data = json.loads(m.group(0)) if m else {}
+        except json.JSONDecodeError:
+            data = {}
         res = Result(data, self.model_id, it, ot, time.time() - t0, cost)
         TRACE.parent.mkdir(parents=True, exist_ok=True)
         with TRACE.open("a") as f:

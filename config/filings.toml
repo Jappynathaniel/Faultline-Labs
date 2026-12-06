@@ -13,7 +13,7 @@ local_model_path = "data/models/Qwen3-4B-Instruct-2507-Q4_K_M.gguf"
 local_model_sha256 = "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597"
 anthropic_model = "claude-sonnet-5-5"   # not used (provider is local); kept for the gateway's interface
 n_ctx = 8192
-max_output_tokens = 500
+max_output_tokens = 900   # 6 quoted table rows + calculation + answer; 500 truncated on dev case 1
 timeout_s = 180
 temperature = 0.0
 

@@ -76,8 +76,9 @@ class FilingQA:
         for _ in range(2):  # one retry with the checker's reasons, then abstain
             ans, _res = answer(self.gw, question, hits, feedback)
             if ans.abstain:
-                attempts.append({"abstain": True})
-                return Response(True, ABSTAIN_TEXT, reason="model abstained", latency_s=time.time() - t0,
+                attempts.append({"abstain": True, "answer": ans.answer})
+                why = "invalid model output" if ans.answer == "(invalid model output)" else "model abstained"
+                return Response(True, ABSTAIN_TEXT, reason=why, latency_s=time.time() - t0,
                                 model_calls=len(attempts), retrieved_pages=pages, attempts=attempts)
             problems, value = check([q.model_dump() for q in ans.quotes], ans.calculation, ans.answer, passages,
                                     question)

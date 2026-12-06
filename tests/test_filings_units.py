@@ -170,3 +170,19 @@ def test_detect_statement_pages_not_prose_or_index():
         {"doc": "D", "page": 90, "text": "Note 2 restated\nConsolidated Statements of Income\n" + table},
     ]
     assert detect(pages)["D"] == {"income": 50, "balance": 52, "cashflow": 53}
+
+
+def test_truncated_model_json_abstains_not_crashes(monkeypatch):
+    import faultline.llm.gateway as g
+    gw = g.Gateway.__new__(g.Gateway)
+    gw.provider, gw.c = "local", {"temperature": 0, "max_output_tokens": 5, "local_model_path": "x.gguf"}
+
+    class L:
+        def create_chat_completion(self, **k):
+            return {"choices": [{"message": {"content": '{"quotes": [{"passage": 1, "text": "Rev'}}],
+                    "usage": {"prompt_tokens": 1, "completion_tokens": 5}}
+    gw._llm = L()
+    monkeypatch.setattr(g, "TRACE", g.ROOT / "data/traces/test.jsonl")
+    assert gw.complete_json("s", "u", {}, "t").data == {}
+    r = _qa([{}], monkeypatch).ask("capex?", "D")
+    assert r.abstained and r.reason == "invalid model output"
