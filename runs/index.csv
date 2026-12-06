@@ -2,3 +2,4 @@ date,sop,slug,performer,outcome,minutes,link
 2026-12-06,OPS-02,bank-rag,claude,promoted out of cycle,10,runs/OPS-02/2026-12-06-bank-rag/
 2026-12-06,OPS-04,WO-2026-001,claude,drafted (checkpoint 1 open),30,runs/OPS-04/2026-12-06-WO-2026-001/
 2026-12-06,ENG-9.2,WO-2026-001-candidates,claude,partial: 42 candidates; labels pending (D3),45,runs/ENG-9.2/2026-12-06-WO-2026-001-candidates/
+2026-12-06,ENG-4.2,WO-2026-001-build,claude,built to checkpoint 2; dev 74.1%; locked run pending decision,300,runs/WO-2026-001/

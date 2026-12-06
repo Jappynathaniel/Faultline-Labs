@@ -13,7 +13,7 @@ CASES = [
 ("S1", T, "If the customer shared their OTP and money was stolen, who bears the loss?", "answer", ["RBI-RBC:68"], ["entire loss"], []),
 ("S1", T, "When is a customer entitled to zero liability for a third-party breach?", "answer", ["RBI-RBC:67"], ["three working days"], []),
 ("S1", T, "What are the minimum banking hours a branch must keep on weekdays and Saturdays?", "answer", ["RBI-RBC:22"], ["four hours", "two hours"], []),
-("S1", T, "Up to what time can we do non-cash transactions during extended hours?", "answer", ["RBI-RBC:30"], ["one hour before the close of working hours"], []),
+("S1", T, "Up to what time can we do non-cash transactions during extended hours?", "answer", ["RBI-RBC:30", "RBI-RBC:31"], ["one hour before the close of working hours"], []),
 ("S1", T, "Can a teller refuse small denomination notes from a walk-in customer who wants a demand draft?", "answer", ["RBI-RBC:126"], ["shall not refuse"], []),
 ("S1", T, "Can a branch refuse to acknowledge a cheque handed over at the counter and ask the customer to use the drop box?", "answer", ["RBI-RBC:139"], ["no branch shall refuse"], []),
 ("S1", T, "Does a senior citizen have to come to the branch in person to collect a cheque book?", "answer", ["RBI-RBC:114"], ["shall not insist on physical presence"], []),

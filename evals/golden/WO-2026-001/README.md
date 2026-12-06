@@ -31,3 +31,4 @@ The US eCFR drafts from before D2 are kept in `archive-us-candidates/` and are o
 
 **Changelog:**
 - 2026-12-06 · WO26-001-046 (dev): the question gave no card limit, but RBI-RBC Table 1 has ₹10,000 for cards up to ₹5 lakh and ₹25,000 above that. The question now states an ₹8 lakh limit. Found in dev failure analysis. The test set is unchanged.
+- 2026-12-06 · WO26-001-006 (dev): RBI-RBC ¶31 states the same 'up to one hour before the close of working hours' rule as ¶30, so it is now also accepted as a citation. The test set is unchanged.
