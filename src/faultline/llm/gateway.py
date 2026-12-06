@@ -35,8 +35,10 @@ class Result:
 
 
 class Gateway:
-    def __init__(self, provider: str | None = None):
-        c = cfg()["llm"]
+    def __init__(self, provider: str | None = None, local_model: str | None = None):
+        c = dict(cfg()["llm"])
+        if local_model:  # candidate evaluation only; production reads the pinned path from config
+            c["local_model_path"] = local_model
         p = provider or c["provider"]
         if p == "auto":
             p = "anthropic" if os.environ.get("ANTHROPIC_API_KEY") else "local"

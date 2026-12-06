@@ -71,6 +71,7 @@ def main() -> None:
     ap.add_argument("--split", choices=["dev", "test", "all"], default="dev")
     ap.add_argument("--locked-run", action="store_true")
     ap.add_argument("--provider", default=None)
+    ap.add_argument("--local-model", default=None, help="evaluate a candidate local model (dev only)")
     ap.add_argument("--label", default="")
     a = ap.parse_args()
 
@@ -93,7 +94,9 @@ def main() -> None:
     if a.system == "rag":
         from faultline.llm.gateway import Gateway
         from faultline.rag.pipeline import RAG
-        gw = Gateway(a.provider)
+        if a.local_model and a.locked_run:
+            sys.exit("the locked run uses the model pinned in config/rag.toml; pin the candidate first (rule 4)")
+        gw = Gateway(a.provider, a.local_model)
         rag = RAG(Retriever(index), gw)
         model = gw.model_id
         if a.locked_run:
