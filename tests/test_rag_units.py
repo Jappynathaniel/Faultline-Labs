@@ -77,23 +77,23 @@ def test_access_and_version_mask():
 # ---- CMP-005 verifier
 def test_verifier_accepts_sourced_answer():
     hits = [Hit(chunk(), 5.0)]
-    a = Answer(abstain=False, answer="Within 10 working days.", citations=[1])
+    a = Answer(abstain=False, answer="Within 10 working days.", quotes=[{"passage": 1, "text": "credit within 10 working days"}])
     assert verify(a, hits, ["all-staff"], "2026-12-06", "q") == []
 
 
 def test_verifier_blocks_unsourced_figure_missing_citation_and_bad_index():
     hits = [Hit(chunk(), 5.0)]
-    assert any("figure 15" in p for p in verify(Answer(abstain=False, answer="Within 15 days.", citations=[1]),
+    assert any("figure 15" in p for p in verify(Answer(abstain=False, answer="Within 15 days.", quotes=[{"passage": 1, "text": "credit within 10 working days"}]),
                                                    hits, ["all-staff"], "2026-12-06", "q"))
-    assert any("no citations" in p for p in verify(Answer(abstain=False, answer="Yes.", citations=[]),
+    assert any("no citations" in p for p in verify(Answer(abstain=False, answer="Yes.", quotes=[]),
                                                      hits, ["all-staff"], "2026-12-06", "q"))
-    assert any("does not exist" in p for p in verify(Answer(abstain=False, answer="Yes.", citations=[3]),
+    assert any("does not exist" in p for p in verify(Answer(abstain=False, answer="Yes.", quotes=[{"passage": 3, "text": "something quoted here"}]),
                                                        hits, ["all-staff"], "2026-12-06", "q"))
 
 
 def test_verifier_blocks_restricted_and_out_of_force_citations():
     hits = [Hit(chunk(groups=("hr",)), 5.0), Hit(chunk("C:1", to="2026-03-31"), 4.0)]
-    p = verify(Answer(abstain=False, answer="ok", citations=[1, 2]), hits, ["all-staff"], "2026-12-06", "q")
+    p = verify(Answer(abstain=False, answer="ok", quotes=[{"passage": 1, "text": "credit within 10 working days"}, {"passage": 2, "text": "credit within 10 working days"}]), hits, ["all-staff"], "2026-12-06", "q")
     assert any("not visible" in x for x in p) and any("not in force" in x for x in p)
 
 
@@ -121,14 +121,14 @@ class FakeRetriever:
 
 
 def test_pipeline_retries_once_then_abstains_on_unsourced_figure():
-    bad = {"abstain": False, "answer": "Within 45 days.", "citations": [1]}
+    bad = {"abstain": False, "quotes": [{"passage": 1, "text": "credit within 10 working days"}], "answer": "Within 45 days."}
     gw = FakeGateway([bad, bad])
     r = RAG(FakeRetriever([Hit(chunk(), 5.0)]), gw).ask("q", "teller", "2026-12-06")
     assert r.abstained and gw.calls == 2 and "verifier rejected" in r.reason
 
 
 def test_pipeline_returns_cited_answer():
-    gw = FakeGateway([{"abstain": False, "answer": "Within 10 working days.", "citations": [1]}])
+    gw = FakeGateway([{"abstain": False, "quotes": [{"passage": 1, "text": "credit within 10 working days"}], "answer": "Within 10 working days."}])
     r = RAG(FakeRetriever([Hit(chunk(), 5.0)]), gw).ask("q", "teller", "2026-12-06")
     assert not r.abstained and r.citations[0]["key"] == "RBI-RBC:72"
 
@@ -151,3 +151,9 @@ def test_eval_grading_rules():
     ab = {"expected": "abstain", "key_facts": [], "forbidden": ["72 hours"], "gold": []}
     assert m.grade_answer(ab, True, "", [])[0] and not m.grade_answer(ab, False, "up to 72 hours", [])[0]
     assert np.isclose(m.wilson(50, 100)[0], 0.404, atol=0.01)
+
+
+def test_verifier_blocks_paraphrased_quote():
+    hits = [Hit(chunk(), 5.0)]
+    a = Answer(abstain=False, answer="Within 10 working days.", quotes=[{"passage": 1, "text": "refund in ten business days"}])
+    assert any("not copied exactly" in p for p in verify(a, hits, ["all-staff"], "2026-12-06", "q"))

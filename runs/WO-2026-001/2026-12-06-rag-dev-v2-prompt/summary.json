@@ -1,0 +1,38 @@
+{
+  "wo": "WO-2026-001",
+  "system": "rag",
+  "split": "dev",
+  "label": "v2-prompt",
+  "model": "qwen2.5-3b-instruct-q4_k_m.gguf",
+  "index": {
+    "corpus_sha256": "f587ebd36ff518da15eff09fdade88facac0a2f6a455550a1b69906b0506a90a",
+    "chunker": "v1",
+    "max_words": 220,
+    "overlap_words": 40,
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "chunks": 1578,
+    "sections": 1370,
+    "quarantined": 1
+  },
+  "cases_sha256": "d7cc31b43be4029cf55102946841e9bd3c55b6e6af3c8ee7e78b338a3b70a3ec",
+  "date": "2026-12-06T18:37:23",
+  "n": 27,
+  "accuracy": 0.519,
+  "ci95": [
+    0.34,
+    0.693
+  ],
+  "by_slice": {
+    "S1": "4/11",
+    "S2": "2/3",
+    "S3": "2/3",
+    "S4": "1/2",
+    "S5": "3/3",
+    "S6": "2/2",
+    "S8": "0/3"
+  },
+  "latency_p50_s": 11.57,
+  "latency_p95_s": 18.73,
+  "cost_usd_total": 0.0,
+  "access_leaks": 0
+}

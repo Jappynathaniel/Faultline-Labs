@@ -53,11 +53,12 @@ class RAG:
             return Response(True, ABSTAIN_TEXT, reason="model abstained", latency_s=time.time() - t0,
                             cost_usd=cost, model_calls=calls, retrieved=retrieved)
         cites = []
-        for c in dict.fromkeys(ans.citations):
-            ch = hits[c - 1].chunk
+        for q in ans.quotes:
+            ch = hits[q.passage - 1].chunk
             cites.append({"key": ch.key, "doc_id": ch.doc_id, "paragraph": ch.n, "version": ch.version,
-                          "quote": " ".join(ch.body.split()[:40])})
-        return Response(False, ans.answer, cites, latency_s=time.time() - t0, cost_usd=cost,
+                          "quote": q.text})
+        shown = ans.answer + "".join(f'\n“{c["quote"]}” [{c["doc_id"]} ¶{c["paragraph"]}]' for c in cites)
+        return Response(False, shown, cites, latency_s=time.time() - t0, cost_usd=cost,
                         model_calls=calls, retrieved=retrieved)
 
     @staticmethod

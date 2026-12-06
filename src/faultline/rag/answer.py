@@ -8,20 +8,32 @@ from faultline.llm.gateway import Gateway, Result
 from faultline.retrieval.retrieve import Hit
 
 PROMPT_FILE = ROOT / "prompts/policy_answer.md"
-PROMPT_VERSION = "policy_answer@2"
+PROMPT_VERSION = "policy_answer@3"
 MAX_PASSAGE_WORDS = 170
+
+
+class Quote(BaseModel):
+    passage: int
+    text: str
 
 
 class Answer(BaseModel):
     abstain: bool
+    quotes: list[Quote] = Field(default_factory=list)
     answer: str = ""
-    citations: list[int] = Field(default_factory=list)
+
+    @property
+    def citations(self) -> list[int]:
+        return list(dict.fromkeys(q.passage for q in self.quotes))
 
 
+# Field order matters: the grammar makes the model copy the evidence before it writes the answer.
 SCHEMA = {"type": "object", "properties": {
-    "abstain": {"type": "boolean"}, "answer": {"type": "string"},
-    "citations": {"type": "array", "items": {"type": "integer"}}},
-    "required": ["abstain", "answer", "citations"]}
+    "abstain": {"type": "boolean"},
+    "quotes": {"type": "array", "maxItems": 3, "items": {"type": "object", "properties": {
+        "passage": {"type": "integer"}, "text": {"type": "string"}}, "required": ["passage", "text"]}},
+    "answer": {"type": "string"}},
+    "required": ["abstain", "quotes", "answer"]}
 
 
 def build_user(question: str, hits: list[Hit], feedback: str = "") -> str:
