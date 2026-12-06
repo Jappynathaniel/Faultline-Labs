@@ -10,7 +10,7 @@ This repo is the firm. The rules live in `handbook/`. Read them, follow them, an
 
 1. Find the work order the request belongs to in `work/`. If there is none, stop and run `/intake` instead. **No work order, no code.**
 2. Read its Type and Flow lines. Lean work orders (L1–L6) pass four checkpoints; Product work orders and anything that scores or ranks people use the full 16 headings and all seven gates.
-3. Nothing is built before checkpoint 2: L1–L3 frozen (git tag `WO-YYYY-NNN-frozen`), baseline measured, golden set built with its test part locked.
+3. Nothing is built before checkpoint 2: L1–L3 frozen (`python scripts/check_policy.py --freeze WO-YYYY-NNN` writes `work/WO-YYYY-NNN.freeze`; commit it), baseline measured, golden set built with its test part locked.
 
 ## The five rules that never bend
 

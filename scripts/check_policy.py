@@ -3,6 +3,7 @@
 
   python scripts/check_policy.py                 run all checks (exit 1 on any failure)
   python scripts/check_policy.py --lock DIR      write DIR/test.lock from DIR/test/ (ENG-9.2 step 6)
+  python scripts/check_policy.py --freeze WO     write work/WO.freeze: the hash of the frozen headings
 """
 from __future__ import annotations
 
@@ -65,6 +66,26 @@ def check_cards() -> None:
             fail(p, f"component card missing headings: {', '.join(missing)}")
 
 
+FROZEN_LEAN = ("L1", "L2", "L3")
+FROZEN_FULL = tuple(f"{n}." for n in range(1, 10))
+
+
+def frozen_text(text: str) -> str:
+    """The frozen part of a work order: L1-L3 (lean) or headings 1-9 (full), whitespace-normalised."""
+    parts, keep = [], False
+    for line in text.splitlines():
+        if line.startswith("## "):
+            h = line[3:].strip()
+            keep = h.startswith(FROZEN_LEAN) or h.startswith(FROZEN_FULL)
+        if keep:
+            parts.append(" ".join(line.split()))
+    return "\n".join(p for p in parts if p)
+
+
+def freeze_hash(p: Path) -> str:
+    return hashlib.sha256(frozen_text(p.read_text()).encode()).hexdigest()
+
+
 def check_work_orders() -> None:
     tags = git_tags()
     for p in files(ROOT / "work", "WO-*.md"):
@@ -78,8 +99,12 @@ def check_work_orders() -> None:
         stage = re.search(r"Stage:\s*S(\d)", text)
         cp = re.search(r"Checkpoint:\s*(\d)", text)
         past_frame = (stage and int(stage.group(1)) > 2) or (cp and int(cp.group(1)) >= 2)
-        if past_frame and f"{p.stem}-frozen" not in tags:
-            fail(p, f"past framing but git tag {p.stem}-frozen does not exist")
+        freeze = p.with_suffix(".freeze")
+        if freeze.exists():
+            if freeze.read_text().split()[0] != freeze_hash(p):
+                fail(p, "frozen headings changed after the freeze (re-freezing needs a decision record)")
+        elif past_frame and f"{p.stem}-frozen" not in tags:
+            fail(p, f"past framing but not frozen: no {p.stem}.freeze file and no git tag {p.stem}-frozen")
 
 
 def check_latest() -> None:
@@ -129,6 +154,15 @@ def main(argv: list[str]) -> int:
             return 1
         (d / "test.lock").write_text(lock_digest(test_dir))
         print(f"locked {test_dir}")
+        return 0
+    if len(argv) == 3 and argv[1] == "--freeze":
+        p = ROOT / "work" / f"{argv[2]}.md"
+        f = p.with_suffix(".freeze")
+        if f.exists():
+            print(f"{f} already exists; re-freezing needs a decision record.", file=sys.stderr)
+            return 1
+        f.write_text(f"{freeze_hash(p)}  sha256 of the frozen headings of {p.name}\n")
+        print(f"froze {p.name}")
         return 0
     for check in (check_cards, check_work_orders, check_latest, check_locks, check_secrets):
         check()

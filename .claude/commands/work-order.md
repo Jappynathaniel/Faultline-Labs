@@ -10,4 +10,4 @@ Run OPS-04 (Frame and specify) from `handbook/sop.md` for: $ARGUMENTS
 4. Fill L1–L3 (or headings 1–9) **only from evidence in the repo**: interview notes in `discovery/`, examples, the intake row. Where evidence is missing, write `TODO: needs evidence (OPS-03)`; do not invent quotes, numbers or baselines.
 5. Write the bet as one testable sentence: if we build X, user Y will do Z, measured by M reaching T within D days. Write kill criteria that a result could actually trigger.
 6. Link the work order from its intake row.
-7. List every TODO left, then stop. Freezing (tag `WO-YYYY-NNN-frozen`) is the accountable person's decision: show the exact command, `git tag WO-YYYY-NNN-frozen && git push origin WO-YYYY-NNN-frozen`, and do not run it.
+7. List every TODO left, then stop. Freezing is the accountable person's decision: show the exact command, `python scripts/check_policy.py --freeze WO-YYYY-NNN`, and do not run it.

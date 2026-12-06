@@ -4,7 +4,7 @@ argument-hint: <WO-YYYY-NNN>
 ---
 Run ENG-9.2 (Build a golden set) from `handbook/sop.md` for work order $ARGUMENTS.
 
-1. Open the work order. Confirm L1–L3 (or headings 1–9) are frozen: the tag `WO-YYYY-NNN-frozen` exists (`git tag -l`). If not, stop.
+1. Open the work order. Confirm L1–L3 (or headings 1–9) are frozen: `work/WO-YYYY-NNN.freeze` exists and `python scripts/check_policy.py` passes. If not, stop.
 2. Create `evals/golden/<WO-id>/` with `dev/`, `test/` and `README.md` (sources, slices, labelling guide, coverage table, changelog).
 3. Collect **real** inputs from `discovery/examples/` and client data allowed by the data map. Cover normal cases, edge cases, every failure type in L4 and adversarial cases (including prompt injection). Synthetic cases only to fill a named gap, and marked `synthetic: true`.
 4. Write the expected output or rubric for each case only where a domain expert's label exists. Where it does not, mark the case `needs_label` and list it; do not label it yourself.

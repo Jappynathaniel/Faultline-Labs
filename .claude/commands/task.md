@@ -4,7 +4,7 @@ argument-hint: <WO-YYYY-NNN> <task description>
 ---
 Run OPS-07 (Execute a task in the agent workbench) from `handbook/sop.md` for: $ARGUMENTS
 
-1. Open the work order. Confirm checkpoint 2 has passed: frozen tag exists, baseline recorded, golden set locked (`evals/golden/<WO-id>/test.lock` exists). If any is missing, stop and say which.
+1. Open the work order. Confirm checkpoint 2 has passed: freeze file exists, baseline recorded, golden set locked (`evals/golden/<WO-id>/test.lock` exists). If any is missing, stop and say which.
 2. Write the scope contract in `runs/OPS-07/<date>-<slug>/scope.md`: the files you may touch, the files you may not, the ENG SOP that governs this task, the checks that define done, and the time-box. Show it and continue only if it is inside the work order's L3 scope.
 3. If the task creates a component, write or update its card (`templates/component-card.md`) **before** the code.
 4. Do the work. Follow the governing ENG SOP's steps and the Engineering Manual's standards. Log every command you run, with its exit code, in `feedback.log` in the run folder.
