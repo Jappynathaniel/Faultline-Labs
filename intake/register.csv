@@ -1,1 +1,2 @@
 date,source,problem,evidence,type,pain,frequency,demand,fit,effort,decision,work_order
+2026-12-06,founder request,"Bank staff can't find the right policy or procedure answer fast; build a reusable cited Q&A (RAG) system for banks",none yet (no bank interviews),Component,4?,4?,1,3,3,promoted (accountable person; out of cycle - see runs/OPS-02/2026-12-06-bank-rag/deviations.md),work/WO-2026-001.md
