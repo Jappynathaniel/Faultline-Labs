@@ -55,7 +55,7 @@ CASES = [
 ("S2", T, "A customer wants a ₹60,000 demand draft against cash. Can we issue it, and does a ₹60,000 cash deposit need PAN?", "answer", ["SYN-PAY-2026:4", "SYN-CASH-2026:4"], ["not against cash", "PAN or Form 60"], []),
 # ---- S3 tables and amounts
 ("S3", T, "What is the maximum liability of a BSBD account holder for a third-party breach reported on day 6?", "answer", ["RBI-RBC:68"], ["5,000"], []),
-("S3", T, "What is the maximum customer liability for a credit card in a third-party breach reported within four to seven working days?", "answer", ["RBI-RBC:68"], ["25,000"], []),
+("S3", T, "What is the maximum customer liability for a credit card with a ₹8 lakh limit in a third-party breach reported within four to seven working days?", "answer", ["RBI-RBC:68"], ["25,000"], []),
 ("S3", T, "What is the maximum liability for a regular savings account (not BSBD) in a third-party breach reported late but within seven days?", "answer", ["RBI-RBC:68"], ["10,000"], []),
 ("S3", T, "What is the customer's liability if a third-party breach is reported after seven working days?", "answer", ["RBI-RBC:70"], ["bank’s policy"], []),
 ("S3", T, "Above what amount do we need the cardholder's explicit consent to adjust a refund credit on a credit card?", "answer", ["RBI-CARD:31"], ["one percent of the credit limit or ₹5000, whichever is lower"], []),

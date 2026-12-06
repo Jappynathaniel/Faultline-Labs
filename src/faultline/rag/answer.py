@@ -8,7 +8,7 @@ from faultline.llm.gateway import Gateway, Result
 from faultline.retrieval.retrieve import Hit
 
 PROMPT_FILE = ROOT / "prompts/policy_answer.md"
-PROMPT_VERSION = "policy_answer@1"
+PROMPT_VERSION = "policy_answer@2"
 MAX_PASSAGE_WORDS = 170
 
 
@@ -30,7 +30,8 @@ def build_user(question: str, hits: list[Hit], feedback: str = "") -> str:
         body = " ".join(h.chunk.body.split()[:MAX_PASSAGE_WORDS]) if not h.chunk.body.count("\n|") \
             else h.chunk.body  # keep tables whole
         parts.append(f"[{i}] {h.chunk.header}\n{body}")
-    msg = "Passages:\n\n" + "\n\n".join(parts) + f"\n\nQuestion: {question}"
+    msg = (f"Passages (numbered 1 to {len(hits)}):\n\n" + "\n\n".join(parts)
+           + f"\n\nQuestion: {question}")
     if feedback:
         msg += f"\n\nYour previous answer was rejected: {feedback} Answer again following the rules."
     return msg

@@ -28,3 +28,6 @@ Status: **built and locked, 2026-12-06 (test run, DEC-002).**
 - There is no second labeller.
 
 The US eCFR drafts from before D2 are kept in `archive-us-candidates/` and are out of scope.
+
+**Changelog:**
+- 2026-12-06 · WO26-001-046 (dev): the question gave no card limit, but RBI-RBC Table 1 has ₹10,000 for cards up to ₹5 lakh and ₹25,000 above that. The question now states an ₹8 lakh limit. Found in dev failure analysis. The test set is unchanged.
