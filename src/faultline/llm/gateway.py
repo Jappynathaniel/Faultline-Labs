@@ -35,8 +35,8 @@ class Result:
 
 
 class Gateway:
-    def __init__(self, provider: str | None = None, local_model: str | None = None):
-        c = dict(cfg()["llm"])
+    def __init__(self, provider: str | None = None, local_model: str | None = None, llm: dict | None = None):
+        c = dict(llm if llm is not None else cfg()["llm"])  # a product may pass its own pinned [llm] table
         if local_model:  # candidate evaluation only; production reads the pinned path from config
             c["local_model_path"] = local_model
         p = provider or c["provider"]
@@ -52,7 +52,7 @@ class Gateway:
     def _local(self):
         if self._llm is None:
             from llama_cpp import Llama
-            self._llm = Llama(model_path=str(ROOT / self.c["local_model_path"]), n_ctx=4096,
+            self._llm = Llama(model_path=str(ROOT / self.c["local_model_path"]), n_ctx=self.c.get("n_ctx", 4096),
                               n_threads=os.cpu_count(), verbose=False, seed=0)
         return self._llm
 

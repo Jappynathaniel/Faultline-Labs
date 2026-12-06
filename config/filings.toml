@@ -1,0 +1,20 @@
+# WO-2026-003 (P6 Filing analyst) configuration. Models pinned by file and sha256 (rule 4, ENG-10.1).
+[index]
+max_words = 350        # chosen by dev recall@5 (ENG-4.2 step 4); see runs/WO-2026-003/*retrieval-dev*
+overlap_words = 50
+final_k = 5            # pages given to the model
+rerank = true          # kept only if it improves dev recall (ENG-4.2 step 6)
+mode = "hybrid"
+
+[llm]
+provider = "local"
+local_model_path = "data/models/Qwen3-4B-Instruct-2507-Q4_K_M.gguf"
+local_model_sha256 = "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597"
+anthropic_model = "claude-sonnet-5-5"   # not used (provider is local); kept for the gateway's interface
+n_ctx = 8192
+max_output_tokens = 500
+timeout_s = 180
+temperature = 0.0
+
+[answer]
+max_passage_words = 350

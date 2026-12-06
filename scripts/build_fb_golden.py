@@ -17,7 +17,7 @@ OUT = ROOT / "evals/golden/WO-2026-002"
 SEED = 20261206
 DEV_PER_TYPE = 10
 # A "numeric" gold answer is a single figure, optionally with $, %, sign, parentheses, a unit word.
-NUMERIC = re.compile(r"^\s*\(?-?\$?\s*-?[\d,]*\.?\d+\s*%?\)?\s*(million|billion|thousand|times|x)?\s*\.?\s*$", re.I)
+NUMERIC = re.compile(r"^\s*\(?-?\$?\s*-?[\d,]*\.?\d+\s*%?\)?\s*(million|billion|thousand|times|x)?\s*\.?\s*$", re.IGNORECASE)
 
 
 def gold_value(ans: str) -> float | None:

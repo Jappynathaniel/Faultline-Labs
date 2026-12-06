@@ -13,3 +13,13 @@ jobs:
         with:
           python-version: "3.12"
       - run: python scripts/check_policy.py
+  tests:
+    # Engineering Manual eval levels 1-2: unit tests and failure-mode fixtures on every commit.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pydantic numpy lxml pytest
+      - run: PYTHONPATH=src python -m pytest -q tests/

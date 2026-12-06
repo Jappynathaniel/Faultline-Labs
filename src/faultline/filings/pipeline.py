@@ -1,0 +1,97 @@
+"""P6 Filing analyst: retrieve (scoped to one filing) -> answer (CMP-007) -> check (CMP-008, CMP-009)
+-> one retry -> cited, code-calculated answer or abstention. Also the B1 naive-RAG baseline."""
+from __future__ import annotations
+
+import time
+from dataclasses import asdict, dataclass, field
+
+from faultline.filings.answer import answer, fcfg, naive_answer
+from faultline.filings.check import check
+from faultline.llm.gateway import Gateway
+from faultline.retrieval.index import Index
+from faultline.retrieval.retrieve import Hit, Retriever
+
+ABSTAIN_TEXT = "I can't support an answer to this from the filing's pages I found. Please check the filing directly."
+AS_OF = "9999-12-31"
+
+
+@dataclass
+class Response:
+    abstained: bool
+    answer: str
+    value: float | None = None
+    calculation: str = ""
+    citations: list[dict] = field(default_factory=list)
+    reason: str = ""
+    latency_s: float = 0.0
+    model_calls: int = 0
+    retrieved_pages: list[int] = field(default_factory=list)
+    attempts: list[dict] = field(default_factory=list)
+
+
+def top_pages(r: Retriever, question: str, doc: str, k: int) -> list[Hit]:
+    """Best chunk per page, k pages."""
+    out, seen = [], set()
+    for h in r.search(question, [doc], AS_OF, k=k * 4):
+        if h.chunk.n not in seen:
+            seen.add(h.chunk.n)
+            out.append(h)
+        if len(out) == k:
+            break
+    return out
+
+
+class FilingQA:
+    def __init__(self, index: Index, gateway: Gateway, rerank: bool | None = None, mode: str | None = None):
+        c = fcfg()["index"]
+        self.r = Retriever(index, rerank=c["rerank"] if rerank is None else rerank, mode=mode or c["mode"])
+        self.gw, self.k = gateway, c["final_k"]
+
+    def ask(self, question: str, doc: str) -> Response:
+        t0 = time.time()
+        hits = top_pages(self.r, question, doc, self.k)
+        pages = [h.chunk.n for h in hits]
+        if not hits:
+            return Response(True, ABSTAIN_TEXT, reason="no pages retrieved", latency_s=time.time() - t0)
+        passages = [h.chunk.body for h in hits]
+        feedback, attempts = "", []
+        for _ in range(2):  # one retry with the checker's reasons, then abstain
+            ans, _res = answer(self.gw, question, hits, feedback)
+            if ans.abstain:
+                attempts.append({"abstain": True})
+                return Response(True, ABSTAIN_TEXT, reason="model abstained", latency_s=time.time() - t0,
+                                model_calls=len(attempts), retrieved_pages=pages, attempts=attempts)
+            problems, value = check([q.model_dump() for q in ans.quotes], ans.calculation, ans.answer, passages,
+                                    question)
+            attempts.append(ans.model_dump() | {"problems": problems, "value": value})
+            if not problems:
+                break
+            feedback = " ".join(problems)
+        else:
+            return Response(True, ABSTAIN_TEXT, reason="checker rejected: " + feedback, latency_s=time.time() - t0,
+                            model_calls=len(attempts), retrieved_pages=pages, attempts=attempts)
+        cites = [{"doc": doc, "page": hits[q.passage - 1].chunk.n, "quote": q.text} for q in ans.quotes]
+        shown = ans.answer
+        if value is not None:
+            shown += f"\nComputed value: {value:,.4g} = {ans.calculation}"
+        shown += "".join(f'\n“{c["quote"]}” [{doc} p{c["page"]}]' for c in cites)
+        return Response(False, shown, value, ans.calculation, cites, latency_s=time.time() - t0,
+                        model_calls=len(attempts), retrieved_pages=pages, attempts=attempts)
+
+    @staticmethod
+    def to_dict(r: Response) -> dict:
+        return asdict(r)
+
+
+class NaiveQA:
+    """B1: BM25 top-5 pages, same generator, plain prompt, no quotes, no calculator, no checker."""
+
+    def __init__(self, index: Index, gateway: Gateway):
+        self.r, self.gw, self.k = Retriever(index, rerank=False, mode="bm25"), gateway, fcfg()["index"]["final_k"]
+
+    def ask(self, question: str, doc: str) -> Response:
+        t0 = time.time()
+        hits = top_pages(self.r, question, doc, self.k)
+        text, _ = naive_answer(self.gw, question, hits)
+        return Response(not text.strip(), text, latency_s=time.time() - t0, model_calls=1,
+                        retrieved_pages=[h.chunk.n for h in hits])

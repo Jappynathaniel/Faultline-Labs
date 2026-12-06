@@ -15,10 +15,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "evals/filings")]
-from common import GOLDEN, load_cases, wilson  # noqa: E402
+from common import GOLDEN, load_cases, wilson
 
-from faultline.filings.ingest import build_index, load_index  # noqa: E402
-from faultline.retrieval.retrieve import Retriever  # noqa: E402
+from faultline.filings.ingest import build_index, load_index
+from faultline.retrieval.retrieve import Retriever
 
 
 def pages_ranked(r: Retriever, q: str, doc: str, k: int) -> list[int]:
