@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: eval-loop-before-bigger-model
+context:
+  scaffold_script: fixture.sh

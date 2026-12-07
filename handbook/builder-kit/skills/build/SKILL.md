@@ -1,6 +1,6 @@
 ---
 name: build
-description: Implement the current slice test-first, in small steps, using the handbook default for each building block (frontend, API, database, auth, jobs, caching, files, search, email, payments, real-time, integrations, config/flags, time/locale, accessibility). Use when asked to implement, code, add a feature, or "build the slice".
+description: Implement the current slice or feature test-first, in small steps, with the handbook default for each building block (frontend, API, database, auth, jobs, caching, files, search, email, payments, real-time, integrations, config/flags, time/locale, accessibility). Use whenever the user asks to build, implement, code or add a feature, a slice from the plan, or a function ("build it", "implement the plan", "add X").
 ---
 
 # Build: one slice, test-first, small diffs

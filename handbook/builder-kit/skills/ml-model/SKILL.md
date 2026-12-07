@@ -1,6 +1,6 @@
 ---
 name: ml-model
-description: Train and ship your own machine-learning model - decide if ML is needed, define the label, split without leakage, beat baselines, pick the model for the data type (tables, text, images, time series, audio, recommendations, anomalies), choose metrics and thresholds by cost, serve, and monitor drift. Use for prediction, classification, forecasting, ranking, recommendation, vision or fine-tuning tasks.
+description: Build, check or ship a machine-learning model. Use whenever the user trains, evaluates or asks about a predictive model or its results ("is my model ready to ship", "my AUC/accuracy is 0.99", "build a churn/fraud/forecast/recommendation/image model", "why does my model do worse in production"). Covers whether ML is needed, labels, leak-free splits, baselines, the model for each data type, metrics and thresholds, serving and drift.
 ---
 
 # ML model: honest splits, strong baselines, simple first

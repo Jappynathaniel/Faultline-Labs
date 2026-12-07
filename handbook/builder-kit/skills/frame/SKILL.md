@@ -12,8 +12,9 @@ description: Frame a new software, AI or ML project before any code - find its p
    - general software → `references/se-07-playbooks.md` (15 cards);
    - AI or ML product → `references/ai-10-playbooks.md` (13 cards).
    Read the card aloud in short: default stack, the hard part, the number to watch, the week-1 plan, the trap.
-2. **Ask the frame questions, a few at a time** (not a 20-question form). Propose a draft answer for each so the person can just correct it:
-   user and job · today's way and its cost · one outcome number and target · guardrails · quality targets · risk level · in/out of scope · appetite.
+2. **Propose a draft frame, don't interview.** In your first reply, write a draft for every heading, using sensible assumptions marked *(assumed)*:
+   user and job · today's way and its cost · **one outcome number with a target** · guardrails · quality targets · risk level · **in scope / out of scope for version 1** · appetite.
+   Then ask at most 3–5 questions about the assumptions that matter most, and ask the person to correct or approve the draft.
 3. **Run the factor map** (`references/se-01-start-here.md`; for AI also `references/ai-01-start-here.md`): one line per factor, "decision" or "n/a". Flag the ones that are unknown.
 4. **Challenge, briefly:**
    - Could a spreadsheet, an existing product, a rule or a heuristic do most of it? *(Google Rules of ML #1)*

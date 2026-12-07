@@ -7,6 +7,9 @@ FRAME → DESIGN → SKELETON → [ SLICE → BUILD → REVIEW → SHIP → LEAR
              you approve at the end of each stage
 ```
 
+## Measured, not claimed
+Run 3 times with the kit and 3 times without it on 9 realistic requests, the kit scored **1.00 vs 0.73**. Its gains come from process discipline: it frames before coding (+0.67), writes tests first (+0.50), ships gradually with rollback and a go-ahead (+1.00), and puts evals first on AI features (+0.22). It ties on expert knowledge Claude already has, and stays silent on unrelated questions. Details and limits: [EVALS.md](EVALS.md).
+
 ## What's inside
 | Skill | Stage | What it does with you |
 |---|---|---|
@@ -53,4 +56,5 @@ After editing either handbook:
 python scripts/sync_references.py          # copy changed sections into the skills
 python scripts/sync_references.py --check  # CI: fails if any copy is stale
 claude plugin validate .                    # check the plugin and skill files
+claude plugin eval . --scaffold --trust-plugin --allow-tools Write Edit --judge-model sonnet  # behaviour, vs no plugin
 ```

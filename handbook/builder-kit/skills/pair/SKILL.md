@@ -40,7 +40,7 @@ Read the state files (if any) and the repo, then pick the first row that applies
 
 Anything broken or a bad number at any point → `debug` (software) or `eval-loop` (AI quality).
 
-**Say the stage in one line**, e.g. "Stage 5 · Build: slice 3, 'mark walk as done'", then run that skill's steps.
+**Say the stage in one line**, e.g. "Stage 5 · Build: slice 3, 'mark walk as done'", then **load that stage's skill with the Skill tool** (for example `frame`, or `builder-kit:frame` when installed as a plugin) and follow its steps. Don't improvise a stage from this page: the stage skills hold the procedure. In stage 1 that means proposing a draft frame for the person to correct, not interviewing them.
 
 ## The loop
 ```text

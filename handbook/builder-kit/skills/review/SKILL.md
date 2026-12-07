@@ -1,6 +1,6 @@
 ---
 name: review
-description: Review a change before it merges - run the checks, review the diff against the code-review checklist and the block traps, and report findings ranked by severity. Use after building a slice, before merging, or when asked to "review this", "check my code", or "is this ready".
+description: Review code before it merges. Use whenever the user asks to review, check, audit or look over code, a file, a diff, a pull request or a teammate's change ("review this", "can you review it before I merge", "is this ready", "anything wrong with this code"). Runs the checks, reviews against the code-review checklist, the building-block traps and a security pass, and reports findings ranked by severity with fixes.
 ---
 
 # Review: a second pair of eyes, with a checklist

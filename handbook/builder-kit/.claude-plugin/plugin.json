@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
   "name": "builder-kit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Pair-program any software, AI or ML project from scratch with Claude: a staged flow (frame, design, skeleton, slice, build, review, ship, learn) backed by the Software Engineering Handbook and the Builder's Manual.",
   "author": { "name": "Builder Kit authors" },
   "keywords": ["pair-programming", "software-engineering", "ai-engineering", "machine-learning", "handbook", "workflow"]
