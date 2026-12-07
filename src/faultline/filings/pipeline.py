@@ -94,7 +94,8 @@ class FilingQA:
             calcs = [c.model_dump() for c in ans.calculations]
             quotes, notes = repair_quotes([q.model_dump() for q in ans.quotes], passages)
             derived: list[dict] = []
-            problems, values = check_many(quotes, calcs, ans.answer, passages, question, derived=derived)
+            problems, values = check_many(quotes, calcs, ans.answer, passages, question,
+                                          derived=derived if fcfg().get("check", {}).get("derive") else None)
             calcs = [c for c in calcs if c["expr"].strip().lower() not in EMPTY_CALC and _parses(c["expr"])]
             attempts.append(ans.model_dump() | {"problems": problems, "values": values, "repairs": notes,
                                                 "derived": derived})

@@ -49,7 +49,7 @@ def main() -> None:
     for line in (src / "cases.jsonl").open():
         row = json.loads(line)
         cs = gold[row["id"]]
-        hits = top_pages(r, cs["question"], cs["doc"], c["index"]["final_k"])
+        hits = top_pages(r, cs["question"], cs["doc"], c["index"]["final_k"], extra=c["index"].get("pins_extra", False))
         passages = [h.chunk.body for h in hits]
         assert [h.chunk.n for h in hits] == row["retrieved_pages"], f"retrieval drifted on {row['id']}"
         new = dict(row, replayed_from=src.name)

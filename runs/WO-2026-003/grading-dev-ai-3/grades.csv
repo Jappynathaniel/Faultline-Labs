@@ -1,0 +1,17 @@
+item,correct,reason
+1,1,"States increases for 737, 787, 777X resumption"
+2,1,All three notes listed correctly
+3,0,Said Commercial Banking; lowest is Corporate at -473
+4,1,Corporate bonds identified as largest
+5,1,Proposal defeated
+6,1,"Yes, increased to 20.1%; 19.9 vs 20 rounding"
+7,1,"No, decreased by 229 million"
+8,0,Gives 0.1575 per share vs gold 0.01 annual dividend
+9,0,Wrong change (-1.4 vs -1.7) and wrong drivers; says metric not useful
+10,0,"Says healthy, 0.84; gold No, 0.96"
+11,0,Says no spin-off; gold says Upjohn spin-off
+12,1,Substitution of Amcor Flexibles North America for Amcor Finance
+13,1,"Yes, former Ulta CEO"
+14,1,Richard A. Johnson identified
+15,0,"Says LTD fell 5,042; gold total debt fell 2.5bn"
+16,0,Says improved; gold says declined from 36.8% to 34.6%

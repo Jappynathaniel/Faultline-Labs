@@ -1,0 +1,70 @@
+{
+  "run_id": "2026-12-07-answer-dev-full-v5-replay-cmp008v05",
+  "replay_of": "2026-12-07-answer-dev-full-v5",
+  "kind": "replay",
+  "model_calls": 0,
+  "n": 30,
+  "graded": 30,
+  "ungraded_text": 0,
+  "M1_correct": 0.6,
+  "M1_ci": [
+    0.423,
+    0.754
+  ],
+  "M2_confident_wrong": 0.267,
+  "M2_ci": [
+    0.142,
+    0.444
+  ],
+  "abstain_rate": 0.133,
+  "M3_recall@5": 0.933,
+  "M3_ci": [
+    0.787,
+    0.982
+  ],
+  "latency_p50_s": 142.7,
+  "M5_latency_p95_s": 255.3,
+  "M4_traceability": 1.0,
+  "slices": {
+    "type=domain-relevant": {
+      "n": 10,
+      "correct": 0.2,
+      "ci": [
+        0.057,
+        0.51
+      ]
+    },
+    "type=metrics-generated": {
+      "n": 10,
+      "correct": 0.9,
+      "ci": [
+        0.596,
+        0.982
+      ]
+    },
+    "type=novel-generated": {
+      "n": 10,
+      "correct": 0.7,
+      "ci": [
+        0.397,
+        0.892
+      ]
+    },
+    "gold_class=numeric": {
+      "n": 10,
+      "correct": 0.9,
+      "ci": [
+        0.596,
+        0.982
+      ]
+    },
+    "gold_class=text": {
+      "n": 20,
+      "correct": 0.45,
+      "ci": [
+        0.258,
+        0.658
+      ]
+    }
+  }
+}
