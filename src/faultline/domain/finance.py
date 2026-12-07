@@ -37,4 +37,17 @@ def total(*xs: float) -> float:
     return float(sum(xs))
 
 
-FUNCTIONS = {"cagr": cagr, "pct_change": pct_change, "ratio": ratio, "margin": margin, "avg": avg, "total": total}
+def largest(*xs: float) -> float:
+    if not xs:
+        raise ValueError("max of nothing")
+    return max(xs)
+
+
+def smallest(*xs: float) -> float:
+    if not xs:
+        raise ValueError("min of nothing")
+    return min(xs)
+
+
+FUNCTIONS = {"cagr": cagr, "pct_change": pct_change, "ratio": ratio, "margin": margin, "avg": avg, "total": total,
+             "max": largest, "min": smallest, "abs": abs}

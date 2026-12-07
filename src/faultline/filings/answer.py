@@ -1,4 +1,4 @@
-"""CMP-007 Analyst answerer: quote -> calculation -> answer -> abstain, from up to 5 pages of ONE filing."""
+"""CMP-007 Analyst answerer: quote -> calculations -> answer -> abstain, from up to 5 pages of ONE filing."""
 from __future__ import annotations
 
 import hashlib
@@ -12,7 +12,7 @@ from faultline.llm.gateway import Gateway, Result
 from faultline.retrieval.retrieve import Hit
 
 PROMPT_FILE = ROOT / "prompts/filing_answer.md"
-PROMPT_VERSION = "filing_answer@3"
+PROMPT_VERSION = "filing_answer@4"
 NAIVE_FILE = ROOT / "prompts/filing_naive.md"
 NAIVE_VERSION = "filing_naive@1"
 
@@ -40,9 +40,14 @@ class Quote(BaseModel):
     text: str
 
 
+class Calc(BaseModel):
+    label: str = ""
+    expr: str = ""
+
+
 class FilingAnswer(BaseModel):
     quotes: list[Quote] = Field(default_factory=list)
-    calculation: str = ""
+    calculations: list[Calc] = Field(default_factory=list)
     answer: str = ""
     abstain: bool = False
 
@@ -51,10 +56,11 @@ class FilingAnswer(BaseModel):
 SCHEMA = {"type": "object", "properties": {
     "quotes": {"type": "array", "maxItems": 6, "items": {"type": "object", "properties": {
         "passage": {"type": "integer"}, "text": {"type": "string"}}, "required": ["passage", "text"]}},
-    "calculation": {"type": "string"},
+    "calculations": {"type": "array", "maxItems": 4, "items": {"type": "object", "properties": {
+        "label": {"type": "string"}, "expr": {"type": "string"}}, "required": ["label", "expr"]}},
     "answer": {"type": "string"},
     "abstain": {"type": "boolean"}},
-    "required": ["quotes", "calculation", "answer", "abstain"]}
+    "required": ["quotes", "calculations", "answer", "abstain"]}
 NAIVE_SCHEMA = {"type": "object", "properties": {"answer": {"type": "string"}}, "required": ["answer"]}
 
 

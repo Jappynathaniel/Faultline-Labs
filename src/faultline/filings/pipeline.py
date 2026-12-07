@@ -6,7 +6,7 @@ import time
 from dataclasses import asdict, dataclass, field
 
 from faultline.filings.answer import answer, fcfg, naive_answer
-from faultline.filings.check import check
+from faultline.filings.check import EMPTY_CALC, check_many
 from faultline.filings.route import pinned_pages
 from faultline.llm.gateway import Gateway
 from faultline.retrieval.index import Chunk, Index
@@ -23,6 +23,7 @@ class Response:
     answer: str
     value: float | None = None
     calculation: str = ""
+    calculations: list[dict] = field(default_factory=list)
     citations: list[dict] = field(default_factory=list)
     reason: str = ""
     latency_s: float = 0.0
@@ -80,9 +81,10 @@ class FilingQA:
                 why = "invalid model output" if ans.answer == "(invalid model output)" else "model abstained"
                 return Response(True, ABSTAIN_TEXT, reason=why, latency_s=time.time() - t0,
                                 model_calls=len(attempts), retrieved_pages=pages, attempts=attempts)
-            problems, value = check([q.model_dump() for q in ans.quotes], ans.calculation, ans.answer, passages,
-                                    question)
-            attempts.append(ans.model_dump() | {"problems": problems, "value": value})
+            calcs = [c.model_dump() for c in ans.calculations]
+            problems, values = check_many([q.model_dump() for q in ans.quotes], calcs, ans.answer, passages,
+                                          question)
+            attempts.append(ans.model_dump() | {"problems": problems, "values": values})
             if not problems:
                 break
             feedback = " ".join(problems)
@@ -91,10 +93,13 @@ class FilingQA:
                             model_calls=len(attempts), retrieved_pages=pages, attempts=attempts)
         cites = [{"doc": doc, "page": hits[q.passage - 1].chunk.n, "quote": q.text} for q in ans.quotes]
         shown = ans.answer
-        if value is not None:
-            shown += f"\nComputed value: {value:,.4g} = {ans.calculation}"
+        done = [c | {"value": v} for c, v in zip([c for c in calcs if c["expr"].strip().lower() not in EMPTY_CALC],
+                                                  values)]
+        for c in done:
+            shown += f"\nComputed {c['label'] or 'value'}: {c['value']:,.4g} = {c['expr']}"
+        value = done[-1]["value"] if done else None  # the final calculation answers the question
         shown += "".join(f'\n“{c["quote"]}” [{doc} p{c["page"]}]' for c in cites)
-        return Response(False, shown, value, ans.calculation, cites, latency_s=time.time() - t0,
+        return Response(False, shown, value, done[-1]["expr"] if done else "", done, cites, latency_s=time.time() - t0,
                         model_calls=len(attempts), retrieved_pages=pages, attempts=attempts)
 
     @staticmethod

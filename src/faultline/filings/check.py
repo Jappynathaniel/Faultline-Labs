@@ -102,8 +102,29 @@ def _looks_like_result(answer: str, x: float) -> bool:
     return others == [x]
 
 
-def check(quotes: list[dict], calculation: str, answer: str, passages: list[str], question: str
-          ) -> tuple[list[str], float | None]:
+EMPTY_CALC = {"", "none", "null", "n/a", "na", "true", "false", "-"}
+
+
+def check_many(quotes: list[dict], calculations: list[dict], answer: str, passages: list[str], question: str
+               ) -> tuple[list[str], list[float]]:
+    """Several named calculations (v0.3). Every calculation is checked like a single one; the answer's figures
+    may match any computed value. Returns (problems, values)."""
+    calcs = [c for c in calculations if str(c.get("expr", "")).strip().lower() not in EMPTY_CALC][:4]
+    problems: list[str] = []
+    values: list[float] = []
+    for c in calcs:
+        p, v = check(quotes, c["expr"], "", passages, question)
+        problems += [x for x in p if "empty answer" not in x and "no quotes" not in x]
+        if v is not None:
+            values.append(v)
+    # answer figures: quoted, in the question, or any computed value
+    p, _ = check(quotes, "", answer, passages, question, extra_values=values)
+    problems += [x for x in p if x not in problems]
+    return problems, values
+
+
+def check(quotes: list[dict], calculation: str, answer: str, passages: list[str], question: str,
+          extra_values: list[float] | None = None) -> tuple[list[str], float | None]:
     problems: list[str] = []
     quote_text = []
     for q in quotes:
@@ -117,6 +138,8 @@ def check(quotes: list[dict], calculation: str, answer: str, passages: list[str]
         quote_text.append(q.get("text", ""))
     pool = figures(" ".join(quote_text))
     value = None
+    if calculation.strip().lower() in EMPTY_CALC:
+        calculation = ""
     if calculation.strip():
         try:
             value, operands = evaluate(calculation)
@@ -132,6 +155,8 @@ def check(quotes: list[dict], calculation: str, answer: str, passages: list[str]
         if _YEAR.match(f"{x:g}") or x in ALLOWED_CONSTANTS:
             continue
         if value is not None and matches_value(x, value):
+            continue
+        if extra_values and any(matches_value(x, v) for v in extra_values):
             continue
         if value is not None and _in(x, pool) and x not in figures(question):
             # F3: with a calculation, a quoted figure stated as the answer contradicts the computed result

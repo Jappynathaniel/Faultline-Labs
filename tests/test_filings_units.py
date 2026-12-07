@@ -120,17 +120,18 @@ def _qa(outputs, monkeypatch):
 
 
 def test_pipeline_retry_then_abstain(monkeypatch):
-    bad = {"quotes": [{"passage": 1, "text": "Capex 9,999"}], "calculation": "", "answer": "9,999", "abstain": False}
+    bad = {"quotes": [{"passage": 1, "text": "Capex 9,999"}], "calculations": [], "answer": "9,999", "abstain": False}
     qa = _qa([bad, bad], monkeypatch)
     r = qa.ask("capex?", "D")
     assert r.abstained and r.model_calls == 2 and "checker rejected" in r.reason
 
 
 def test_pipeline_shows_code_value_and_page(monkeypatch):
-    good = {"quotes": [{"passage": 1, "text": CASH}], "calculation": "1577", "answer": "The computed value, USD millions.",
+    good = {"quotes": [{"passage": 1, "text": CASH}], "calculations": [{"label": "capex", "expr": "1577"}],
+            "answer": "The computed value, USD millions.",
             "abstain": False}
     r = _qa([good], monkeypatch).ask("capex?", "D")
-    assert not r.abstained and r.value == 1577 and r.citations[0]["page"] == 59 and "Computed value: 1,577" in r.answer
+    assert not r.abstained and r.value == 1577 and r.citations[0]["page"] == 59 and "Computed capex: 1,577" in r.answer
 
 
 def test_pipeline_malformed_output_abstains(monkeypatch):
@@ -215,3 +216,19 @@ def test_answer_contradicting_calculation_blocked():
                   {"passage": 1, "text": "Accounts payable | 1,174 | 1,587"}],
                  "avg(1174, 1587)", "44 days", ["Days payable outstanding | 44 | 48\nAccounts payable | 1,174 | 1,587"], "q")
     assert any("contradict" in x or "calculation gives" in x for x in p)
+
+
+def test_several_named_calculations_and_empty_markers():
+    from faultline.filings.check import check_many
+    rows = "Gross margin | 23.5% | 22.4% | 21.9%"
+    p, vals = check_many([{"passage": 1, "text": rows}],
+                         [{"label": "change 1", "expr": "23.5 - 22.4"}, {"label": "change 2", "expr": "22.4 - 21.9"},
+                          {"label": "x", "expr": "none"}],
+                         "Margins moved by 1.1 and 0.5 points: consistent.", [rows], "q")
+    assert p == [] and [round(v, 2) for v in vals] == [1.1, 0.5]
+    p, _ = check_many([{"passage": 1, "text": rows}], [], "Margins moved by 1.98 points.", [rows], "q")
+    assert any("1.98" in x for x in p)
+
+
+def test_max_min_abs_in_calculations():
+    assert evaluate("max(1, 5, 3)")[0] == 5 and evaluate("min(4, 2)")[0] == 2 and evaluate("abs(-3)")[0] == 3

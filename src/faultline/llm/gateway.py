@@ -78,7 +78,7 @@ class Gateway:
             it, ot = body["usage"]["input_tokens"], body["usage"]["output_tokens"]
             pi, po = PRICES.get(self.c["anthropic_model"], (0, 0))
             cost = (it * pi + ot * po) / 1e6
-        m = re.search(r"\{.*\}", text, re.S)
+        m = re.search(r"\{.*\}", text, re.DOTALL)
         try:  # truncated or malformed output is a defined abstention upstream, never a crash
             data = json.loads(m.group(0)) if m else {}
         except json.JSONDecodeError:

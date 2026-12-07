@@ -20,9 +20,8 @@ from faultline.config import ROOT, cfg
 TOKEN = re.compile(r"[a-z0-9]+(?:\.[0-9]+)?")
 # Ingestion-time injection scan (ENG-11): text addressed to AI systems is quarantined, never indexed.
 INJECTION = re.compile(r"ignore (all |any )?(previous|prior|above) instructions|note to (automated|ai) assistants"
-                       r"|you are now in \w+ mode|disregard (your|the) (rules|instructions)", re.I)
-STOP = set("a an the of to in for on by and or is are be shall may with as at from that this which "
-           "it its any such under than not no if will can".split())
+                       r"|you are now in \w+ mode|disregard (your|the) (rules|instructions)", re.IGNORECASE)
+STOP = set(["a", "an", "the", "of", "to", "in", "for", "on", "by", "and", "or", "is", "are", "be", "shall", "may", "with", "as", "at", "from", "that", "this", "which", "it", "its", "any", "such", "under", "than", "not", "no", "if", "will", "can"])
 
 
 def tokens(s: str) -> list[str]:
@@ -106,7 +105,7 @@ class Index:
         return ROOT / "data/index"
 
     @classmethod
-    def build(cls, max_words: int | None = None, overlap: int | None = None, save: bool = True) -> "Index":
+    def build(cls, max_words: int | None = None, overlap: int | None = None, save: bool = True) -> Index:
         from fastembed import TextEmbedding
         c = cfg()
         mw = max_words or c["chunking"]["max_words"]
@@ -132,7 +131,7 @@ class Index:
         return idx
 
     @classmethod
-    def load(cls) -> "Index":
+    def load(cls) -> Index:
         d = cls.dir()
         manifest = json.loads((d / "manifest.json").read_text())
         raw = (ROOT / cfg()["corpus"]["sections"]).read_bytes()

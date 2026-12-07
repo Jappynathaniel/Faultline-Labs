@@ -132,7 +132,7 @@ def main() -> None:
         split = "test"
 
     from faultline.filings.answer import NAIVE_VERSION, PROMPT_VERSION, fcfg, pinned_gateway
-    from faultline.filings.check import check
+    from faultline.filings.check import check_many
     from faultline.filings.ingest import load_index
     from faultline.filings.pipeline import FilingQA, NaiveQA
 
@@ -166,7 +166,7 @@ def main() -> None:
         r = qa.ask(cs["question"], cs["doc"])
         gold_pages = set(cs["evidence_pages"])
         row = {"id": cs["id"], "type": cs["type"], "gold_class": cs["gold_class"], "doc": cs["doc"],
-               "abstained": r.abstained, "answer": r.answer, "value": r.value, "calculation": r.calculation,
+               "abstained": r.abstained, "answer": r.answer, "value": r.value, "calculation": r.calculation, "calculations": r.calculations,
                "citations": r.citations, "reason": r.reason, "latency_s": round(r.latency_s, 1),
                "model_calls": r.model_calls, "retrieved_pages": r.retrieved_pages,
                "evidence_in_top5": bool(gold_pages & set(r.retrieved_pages)),
@@ -181,7 +181,7 @@ def main() -> None:
             # M4: re-check every quote and operand against the full cited pages, independently of retrieval chunks
             cited = [pages.get((cs["doc"], x["page"]), "") for x in r.citations]
             qs = [{"passage": j + 1, "text": x["quote"]} for j, x in enumerate(r.citations)]
-            probs, _ = check(qs, r.calculation, "", cited, cs["question"])
+            probs, _ = check_many(qs, r.calculations, "-", cited, cs["question"])
             row["traceable"] = not [p for p in probs if "empty answer" not in p]
         else:
             row["traceable"] = None
