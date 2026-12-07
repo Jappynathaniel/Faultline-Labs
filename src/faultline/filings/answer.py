@@ -22,9 +22,18 @@ def fcfg() -> dict:
     return tomllib.loads((ROOT / "config/filings.toml").read_text())
 
 
-def pinned_gateway() -> Gateway:
-    """Gateway on the pinned generator. Refuses a model file whose sha256 differs from config (rule 4)."""
-    c = fcfg()["llm"]
+def pinned_gateway(candidate: str | None = None) -> Gateway:
+    """Gateway on the pinned generator. Refuses a model file whose sha256 differs from config (rule 4).
+    `candidate` (dev evaluation only) swaps in another local model file; the eval records its sha256."""
+    c = dict(fcfg()["llm"])
+    if candidate:
+        c["local_model_path"] = candidate
+        h = hashlib.sha256()
+        with (ROOT / candidate).open("rb") as f:
+            for block in iter(lambda: f.read(1 << 24), b""):
+                h.update(block)
+        c["local_model_sha256"] = h.hexdigest()
+        return Gateway(provider="local", llm=c)
     if c["provider"] == "local":
         h = hashlib.sha256()
         with (ROOT / c["local_model_path"]).open("rb") as f:

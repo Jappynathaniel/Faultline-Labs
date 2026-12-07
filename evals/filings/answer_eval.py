@@ -102,6 +102,7 @@ def main() -> None:
     ap.add_argument("--limit", type=int, default=0, help="dev smoke runs only")
     ap.add_argument("--label", default="")
     ap.add_argument("--locked-run", action="store_true")
+    ap.add_argument("--candidate-model", help="dev only: evaluate another local model file (rule 4: eval before any swap)")
     ap.add_argument("--resume", help="dev only: run folder of an interrupted run; finish the remaining cases")
     ap.add_argument("--merge-grades", help="run folder: fold grading_sheet.csv (with 'correct' filled) into results")
     a = ap.parse_args()
@@ -123,6 +124,8 @@ def main() -> None:
         return
 
     split = "dev"
+    if a.locked_run and a.candidate_model:
+        sys.exit("refused: the locked run uses the model pinned in config/filings.toml only")
     if a.locked_run:
         if a.limit:
             sys.exit("refused: a locked run scores the whole test split")
@@ -138,7 +141,7 @@ def main() -> None:
 
     c = fcfg()
     idx = load_index(c["index"]["max_words"])
-    gw = pinned_gateway()
+    gw = pinned_gateway(a.candidate_model)
     qa = FilingQA(idx, gw) if a.system == "full" else NaiveQA(idx, gw)
     pages = {}
     for line in (ROOT / "data/processed/filings_pages.jsonl").open():
@@ -208,7 +211,8 @@ def main() -> None:
 
     rep = {"run_id": name, "work_order": "WO-2026-003", "system": a.system, "split": split, "date": str(dt.date.today()),
            "git": git_rev(), "prompt": PROMPT_VERSION if a.system == "full" else NAIVE_VERSION,
-           "model": Path(c["llm"]["local_model_path"]).name, "model_sha256": c["llm"]["local_model_sha256"],
+           "model": Path(gw.c["local_model_path"]).name, "model_sha256": gw.c["local_model_sha256"],
+           "candidate_model": bool(a.candidate_model),
            "index": {k: v for k, v in idx.manifest.items() if k != "quarantined"},
            "limit": a.limit or None, "resumed": bool(a.resume)} | summarise(rows)
     (out / "report.json").write_text(json.dumps(rep, indent=2))
