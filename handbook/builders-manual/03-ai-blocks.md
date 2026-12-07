@@ -62,7 +62,7 @@
 - One page never mixes into another; the page number stays on every chunk.
 
 **If…then:**
-- **Structured docs** (Markdown, contracts, filings): cut at headings and sections.
+- **Structured docs** (Markdown, contracts, reports): cut at headings and sections.
 - **Chunks lose meaning out of context**, as in "the company's revenue grew…": add 50–100 words of context to each chunk before indexing (*contextual retrieval*). Combined with hybrid search and reranking, this cut retrieval failures by 67%. *(Anthropic, Contextual Retrieval)*
 - **Answers need more text than one chunk:** search small chunks, return the parent section.
 - **Semantic chunking:** set a minimum size, or you get 40-token scraps.
@@ -107,8 +107,7 @@
 **If…then:**
 - **Exact codes, names or numbers are missed:** add or strengthen BM25.
 - **Recall is fine but the right passage ranks low:** add a reranker, with a candidate pool at least 3× the final k.
-- **Questions need a known section** (a financial statement, a policy clause, a price table): add a **router**. A rule table maps question words to the section, and the section is pinned into the passages. Domain structure is cheap knowledge: put it in code, not in hope.
-- **Pinned sections push out search hits:** add pins on top of k instead of replacing hits. Also match plurals and synonyms of the trigger words.
+- **Questions target one kind of document or section** (a policy, a price list, last year's reports): store that as metadata on each chunk and **filter on it** before searching.
 - **Compound questions** ("X and Y"): split the question and search each part.
 - **Knowledge base under about 200K tokens (about 500 pages):** try putting it all in the prompt before building RAG. *(Anthropic)*
 - **Search score below a threshold:** refuse. A bad passage is worse than none.
@@ -118,7 +117,6 @@
 **Traps:**
 - Mixing raw BM25 and cosine scores. Fuse by rank.
 - Reranking hundreds of passages on CPU, which is slow: cross-encoders are 100–1000× slower than embeddings.
-- **A baseline that quietly gets your improvements.** A shared component's new default can silently strengthen the "naive" baseline. Pin the baseline's settings with a test.
 
 ## Block 5 · Prompt and context
 **What it is:** the instructions, examples and passages the model sees.
@@ -173,7 +171,7 @@
 **What it is:** deterministic code that does what models are bad at, such as arithmetic, lookups and rules, and that checks every model output. This is the block most teams skip, and the one that makes an AI answer trustworthy enough to act on.
 
 **Default:**
-- **The model never does arithmetic.** It writes a formula such as `margin(6098, 17606)`. Code evaluates it with a safe parser that allows only numbers and approved functions. *(Engineering law 5)*
+- **The model never does arithmetic.** It writes a formula such as `days_between("2026-03-01", "2026-03-19")` or `sum(120, 75, 40)`. Code evaluates it with a safe parser that allows only numbers and approved functions. *(Anthropic: give the model tools for what it's bad at)*
 - **The checker verifies, in code:**
   - every quote exists in its cited passage;
   - every number in a formula appears in a quote;
@@ -182,12 +180,12 @@
 
 **If…then:**
 - **Abstention is high: read the refusal reasons first.** A checker that is too literal is a common cause of false refusals. The fixes:
-  - **Snap quotes:** a quote that is 90% or more the same words, with the same numbers, is replaced by the filing's exact text.
+  - **Normalise before matching quotes:** ignore differences in spaces, line breaks, quote marks and letter case.
   - **Equivalent forms:** 13.3% and 0.133 are the same value; so are 1,234 thousand and 1.234 million.
-  - **Code wins:** when the model's own figure contradicts the code's result, show the code's value and say so openly.
+  - **Disagreement with code:** when the model's figure differs from the code's result, show the code's value, or abstain; never show the model's figure as checked.
   - **Contradiction check:** "rose from 20.0 to 19.9" is blocked.
 - **A loosened rule:** add a test proving that invented quotes and invented figures are **still** blocked.
-- **Measure a checker change without the model:** replay the saved model outputs through the new checker (a small replay script). That takes minutes instead of an hour, then confirm with one live run.
+- **Measure a checker change without the model:** re-score the saved model outputs with the new checker. That takes minutes instead of a full run; then confirm with one live run.
 
 **Measure:**
 - **traceability:** the share of shown figures that are verifiable, which must be 100%;

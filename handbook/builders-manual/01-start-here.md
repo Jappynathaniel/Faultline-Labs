@@ -9,7 +9,7 @@
 | Term | Plain words | Why it matters |
 |---|---|---|
 | **User / job to be done** | The specific person, and the task they're trying to get done | You build for a job, not for a technology |
-| **Outcome** | The change in the world that shows the product works, as a number | "Analysts get a cited answer in under 2 minutes, right 60%+ of the time" |
+| **Outcome** | The change in the world that shows the product works, as a number | "Support agents answer a refund question in under 1 minute, right 70%+ of the time" |
 | **Baseline** | What people do today without your product, or the simplest possible version | You must beat it |
 | **Primary metric / guardrail** | The one number you're trying to raise / the numbers that must not get worse | One goal, a few limits |
 | **Frozen target** | A threshold written down **before** building, and not changed after | Stops you fooling yourself |
@@ -50,10 +50,12 @@ Look down this list at the start of every project. For each factor, write one li
 ## The first five steps (every project, any size)
 
 ### Step 1 · Frame it (30–60 min)
-Write half a page with these headings:
-- **User and job:** "A credit analyst reviewing a borrower needs figures and judgements from a 200-page filing, with the page and the arithmetic, to defend in a memo."
-- **Today's way and its cost:** Ctrl-F and a spreadsheet; 3–6 hours per review.
-- **Outcome metric and target:** "≥ 45% of questions answered correctly, ≤ 20% wrong with no warning, on 120 locked test questions."
+First, find your project type in the [playbooks (Part 10)](10-playbooks.md): it gives the starting stack, the metric and the first-week plan.
+
+Then write half a page with these headings:
+- **User and job:** "A support agent at an online shop answers refund questions; they need the right policy line and the order facts in one place."
+- **Today's way and its cost:** searching the policy wiki and the order system by hand; about 6 minutes per ticket.
+- **Outcome metric and target:** "≥ 70% of refund questions answered correctly with the policy quoted, ≤ 5% wrong with no warning, on 200 locked test tickets."
 - **Guardrails:** p95 time, cost per task, traceability.
 - **When to stop:** the result at which you'd stop or rethink. This is your decision, not an automatic switch.
 - **Risk level:** low, medium or high.
@@ -76,7 +78,7 @@ Check:
   These two numbers are what you must beat. Don't underestimate the simple one. In Jason Liu's tests, plain full-text search tied embeddings on essays while running 10× faster, and on GitHub issues it reached 55% recall against 65% for embeddings. *(Jason Liu, Systematically Improving Your RAG)*
 
 ### Step 4 · Walking skeleton (half a day)
-- The thinnest end-to-end version: input → retrieval → model → checks → output, with every step crude.
+- The thinnest end-to-end version: input → retrieval → model → checks → output, with every step crude. Use the size-S column of the [reference architecture (Part 8)](08-reference-architecture.md).
 - Prototype on **the best model you can access** (often an API) to learn if the task is possible. Swap to smaller or local models later and keep the smallest that passes. *(Applied LLMs; OpenAI)*
 - From the first run, **save everything per case:** inputs, passages, raw output, checks, time. This makes replay and error analysis possible.
 

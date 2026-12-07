@@ -104,14 +104,13 @@
 - **Compare versions paired:** the same cases for both. A change is real when the interval of the difference excludes zero. If it doesn't, call it "a trend", not "better".
 - **Slice:** report by question type and input type. Jason Liu's example: after onboarding one new client, "deadline" questions jumped from 2% to 80% of traffic. Only a per-topic view showed it. Weight topics by volume × dissatisfaction.
 - **Count every trial.** If you tried 10 versions and report the best, say 10. The best of many on a small dev set is optimistic.
-- **Check that the baseline is the baseline:** pin it with a test, because components you add can silently strengthen it.
 
 ## When a number is bad: symptom → likely cause → first fix
 | Symptom | Likely cause | First fix (cheapest place) |
 |---|---|---|
-| Many refusals or abstentions | The checker is too literal, or retrieval misses | **Read the refusal reasons.** Snap near-verbatim quotes, accept equivalent number forms, let code win over model arithmetic (Part 3, Block 7). Check recall@5 |
+| Many refusals or abstentions | The checker is too literal, or retrieval misses | **Read the refusal reasons.** Normalise text before matching quotes, accept equivalent number forms, compute figures in code (Part 3, Block 7). Check recall@5 |
 | Confident wrong answers | Wrong passage, wrong row or year, model arithmetic, self-contradiction | Require quotes and code calculations, add a contradiction check, look at the retrieved pages for those cases |
-| The right page isn't retrieved | Chunking, keyword misses, the section isn't searchable | Hybrid + rerank. **Router for known sections.** Plural and synonym matching. Contextual chunks |
+| The right page isn't retrieved | Chunking, keyword misses, the section isn't searchable | Hybrid + rerank. Metadata filters. Synonym matching. Contextual chunks |
 | Right page retrieved, wrong answer | Too many passages, lost in the middle, the table hard to read | Fewer, tighter passages. Best passage first. Keep table columns (` \| `). Worked example in the prompt |
 | Right on figures, weak on judgement | Judgement needs several facts and a decision | Named multi-step calculations, then the judgement. An example of the full chain |
 | Fluctuates run to run | Temperature, unpinned model or data | Temperature 0, pin everything, run 3 times and report the spread |
@@ -134,4 +133,4 @@
 A gate checks the frozen targets. **A failed gate means: run the loop on what failed.** It doesn't mean stop.
 - Targets don't move to make a gate pass. The product moves.
 - Stopping is a deliberate decision by the accountable person, with evidence.
-- **The locked test runs once, when dev meets every target.** Its result is the claim you make: on your resume, to a client, in a decision.
+- **The locked test runs once, when dev meets every target.** Its result is the claim you make: in a report, to a client, in a decision.

@@ -2,7 +2,7 @@
 
 *Find your hardware first. It decides which model you can run, how long each answer takes, how many test rounds fit in a day, and therefore how good the product can get by the deadline.*
 
-**Prince's note.** Do the arithmetic before you design. On a 4-core CPU, a 4B model reading a 3,000-token prompt can take about 2 minutes per answer, so a 30-question test round takes about an hour and a day holds about 8 improvement rounds. The same work on a mid-range GPU or an API fits 50 or more. **The number of improvement rounds you can afford decides how good the product gets.** Check compute on day one.
+**Prince's note.** Do the arithmetic before you design. Worked example: if your machine reads prompts at 30 tokens per second, a 3,000-token prompt takes 100 seconds before the first word appears. A 30-question test round then takes about an hour, so a working day fits about 8 improvement rounds. An API or a mid-range GPU reading thousands of tokens per second fits 50 or more. Time one real call on day one (below) and put your own numbers into this sum. **The number of improvement rounds you can afford decides how good the product gets.**
 
 ## Terms used in this part
 
@@ -121,7 +121,7 @@ Don't fine-tune:
   | TPOT | ≤ 25 ms |
   | Total | ≤ 3 s |
 
-  For a document-analysis tool, set your own target, and set it before the build.
+  For background or document-processing tools, set your own target, and set it before the build.
 - **Load testing:** run at 2× the expected peak.
   - **Vary the prompts:** identical prompts hit the cache and lie. A test that "held 500 users" failed at 200 in production.
   - **Run four patterns:**

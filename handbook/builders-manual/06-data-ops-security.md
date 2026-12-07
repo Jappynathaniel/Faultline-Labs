@@ -57,7 +57,7 @@
 | Terabytes and up | Object storage with Parquet/Iceberg, or a cloud warehouse (BigQuery, Snowflake) |
 
 **For AI projects specifically:**
-- Keep a **data register:** for each source, where it came from, its licence, any personal data, and where it's stored. A licence like CC BY-NC means non-commercial use only.
+- Keep a **data register:** for each source, where it came from, its licence, any personal data, and where it's stored. Check every licence: some datasets allow non-commercial use only.
 - **Golden sets** are data: version them, and **lock the test part by hash.**
 - Index builds are pipelines: re-runnable, versioned by corpus hash, never edited by hand.
 

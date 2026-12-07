@@ -24,13 +24,13 @@ Each lesson comes from a named, documented case.
 | 15 | **Google:** "If ML gives a 100% boost, a heuristic gets you 50% of the way" | You can launch without ML | Google, *Rules of Machine Learning* #1 |
 
 ## Techniques worth stealing
-1. **Code does the arithmetic.** The model writes a formula, e.g. `margin(6098, 17606)`; a safe parser computes it. If the model's sentence states a different number, show the code's value and say so. *(Engineering law; Anthropic: give the model tools for what it's bad at)*
-2. **Quote first, then answer.** Require verbatim quotes with their source, and check them in code. Snap near-misses (≥ 90% the same words, same numbers) to the exact source text, so small models aren't punished for spacing slips.
+1. **Code does the arithmetic.** The model writes a formula, e.g. `sum(120, 75, 40)`; a safe parser computes it. If the model's sentence states a different number, show the code's value or abstain. *(Anthropic: give the model tools for what it's bad at)*
+2. **Quote first, then answer.** Require verbatim quotes with their source, and check them in code after normalising spaces and punctuation. *(Anthropic, long-context prompting tips)*
 3. **Field order is thinking order:** evidence → calculations → answer → abstain flag. Never the answer first. *(AIEFS structured-outputs)*
-4. **Routers for known sections.** When questions map to known parts of a document (a financial statement, a policy clause), a keyword → section table that pins the section is cheap and strong.
+4. **Metadata filters.** Store the document type, section and date on every chunk and filter on them before searching. Cheap and strong. *(Anthropic, Contextual Retrieval; Jason Liu)*
 5. **Replay saved outputs** after a code-only change: re-score without calling the model.
 6. **Mix code-gradable items blind into a judge's sheet** for a free calibration check.
-7. **Decide the decision rule before the experiment.** E.g. "the new model replaces the old only if it gets more right without more confident-wrong."
+7. **Decide the decision rule before the experiment.** E.g. "B replaces A only if it beats A on the primary metric and no guardrail gets worse." *(Google Rules of ML; Eugene Yan)*
 8. **Build a trace viewer early:** one screen per case, one-key labels. About 10× faster iteration. *(Hamel)*
 
 ## Traps that cost time
@@ -42,8 +42,7 @@ Each lesson comes from a named, documented case.
 | A "fix" that adds right **and** wrong answers | Watch confident-wrong on every change |
 | Treating a failed gate as "stop" | A failed gate is a to-do list (Part 5) |
 | A bigger model as the first fix | Error analysis first; the model is rarely the bottleneck |
-| Page or index conventions (0- vs 1-based) | Write the convention down; test it against known pages |
-| Number formats (`1,577`, `12%` vs `0.12`) | Normalise in code; teach the format in the prompt |
+| Number formats (`1,500`, `12%` vs `0.12`) | Normalise in code; teach the format in the prompt |
 
 ## Where the experts disagree, and our default
 | Question | One side | Other side | **Our default** |
@@ -81,6 +80,8 @@ Each lesson comes from a named, documented case.
 - llm-evaluation, guardrails-moderation, security-compliance, production-llm-app, ml-system-design;
 - quantization, edge-inference, inference-optimization, serving-engines-compared, vllm-serving, speculative-decoding;
 - llm-cost-caching, llm-routing-gateways, lora-fine-tuning, inference-load-testing;
+- ml-system-design, ml-model-comparison, time-series, computer-vision, nn-debugging;
+- orchestration-patterns, production-agent-runtimes, agent-frameworks-compared, agent-failure-modes;
 - phase 17 lessons 02, 08, 09, 12, 28.
 
 **Practitioner writing (read for this manual):**
@@ -96,6 +97,8 @@ Each lesson comes from a named, documented case.
 | Google | "Rules of Machine Learning" (Zinkevich) |
 | OpenAI | "A practical guide to building agents" |
 | Jason Liu | "Systematically Improving Your RAG" |
+| Anthropic | "How we built our multi-agent research system" |
+| Cemri et al. | "Why Do Multi-Agent LLM Systems Fail?" (2025) |
 
 **Canonical engineering texts** (summarised from their well-known content; most weren't fetched directly in this session):
 - The Twelve-Factor App;
@@ -106,5 +109,10 @@ Each lesson comes from a named, documented case.
 - OWASP Top 10 (2025) and OWASP Top 10 for LLM Applications (2025);
 - C4 model; ADRs; Semantic Versioning;
 - Beauchemin, "Functional Data Engineering";
+- Sculley et al., "Hidden Technical Debt in Machine Learning Systems" (NeurIPS 2015);
+- Grinsztajn et al., "Why do tree-based models still outperform deep learning on tabular data?" (NeurIPS 2022);
+- Karpathy, "A Recipe for Training Neural Networks" (2019);
+- Covington et al., "Deep Neural Networks for YouTube Recommendations" (2016);
+- Chip Huyen, *Designing Machine Learning Systems* (2022);
 - AWS Well-Architected.
 
