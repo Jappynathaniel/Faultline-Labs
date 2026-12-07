@@ -102,6 +102,7 @@ def main() -> None:
     ap.add_argument("--limit", type=int, default=0, help="dev smoke runs only")
     ap.add_argument("--label", default="")
     ap.add_argument("--locked-run", action="store_true")
+    ap.add_argument("--resume", help="dev only: run folder of an interrupted run; finish the remaining cases")
     ap.add_argument("--merge-grades", help="run folder: fold grading_sheet.csv (with 'correct' filled) into results")
     a = ap.parse_args()
 
@@ -149,9 +150,19 @@ def main() -> None:
         cases = cases[: a.limit]
     name = f"{dt.date.today()}-answer-{split}-{a.system}{('-' + a.label) if a.label else ''}"
     out = ROOT / "runs/WO-2026-003" / name
+    done: list[dict] = []
+    if a.resume:
+        if a.locked_run:
+            sys.exit("refused: a locked run is never resumed")
+        out = Path(a.resume)
+        name = out.name
+        done = [json.loads(x) for x in (out / "cases.jsonl").read_text().splitlines()]
     out.mkdir(parents=True, exist_ok=True)
-    rows = []
+    rows = list(done)
+    finished = {x["id"] for x in done}
     for i, cs in enumerate(cases, 1):
+        if cs["id"] in finished:
+            continue
         r = qa.ask(cs["question"], cs["doc"])
         gold_pages = set(cs["evidence_pages"])
         row = {"id": cs["id"], "type": cs["type"], "gold_class": cs["gold_class"], "doc": cs["doc"],
@@ -199,7 +210,7 @@ def main() -> None:
            "git": git_rev(), "prompt": PROMPT_VERSION if a.system == "full" else NAIVE_VERSION,
            "model": Path(c["llm"]["local_model_path"]).name, "model_sha256": c["llm"]["local_model_sha256"],
            "index": {k: v for k, v in idx.manifest.items() if k != "quarantined"},
-           "limit": a.limit or None} | summarise(rows)
+           "limit": a.limit or None, "resumed": bool(a.resume)} | summarise(rows)
     (out / "report.json").write_text(json.dumps(rep, indent=2))
     with (ROOT / "experiments/registry.jsonl").open("a") as f:
         f.write(json.dumps({k: v for k, v in rep.items() if k not in ("slices", "index")}
