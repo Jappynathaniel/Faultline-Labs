@@ -312,3 +312,23 @@ def test_v04_code_wins_not_for_yes_no_questions():
     from faultline.filings.check import code_wins
     probs = ["the figure 258 is neither quoted nor the computed value."]
     assert code_wins("Debt 258", probs, [{"label": "d", "expr": "1+1"}], [2.0], "Has Verizon increased its debt?") is None
+
+
+def test_v05_derives_a_stated_margin_from_quoted_figures():
+    from faultline.filings.check import derive
+    assert derive(36.8, {5802.0, 15785.0}) == "margin(5802, 15785)"
+    assert derive(1.9, {22.4, 20.5}) == "22.4 - 20.5"
+
+
+def test_v05_does_not_derive_unrelated_or_short_figures():
+    from faultline.filings.check import derive
+    assert derive(41.7, {5802.0, 15785.0}) is None
+    assert derive(30, {60.0, 2.0, 90.0}) is None  # two digits, no decimal: too easy to hit by chance
+
+
+def test_v05_check_many_accepts_derived_figure_and_reports_it():
+    q = [{"passage": 1, "text": "Operating income | 5,802 | Revenue | 15,785"}]
+    page = "Operating income | 5,802 | Revenue | 15,785"
+    derived = []
+    probs, _ = check_many(q, [], "Yes: the FY2021 operating margin was 36.8%.", [page], "Margin?", derived=derived)
+    assert not probs and derived == [{"figure": "36.8", "expr": "margin(5802, 15785)"}]

@@ -61,7 +61,9 @@ def main() -> None:
                 break
             att.setdefault("calculations", [{"label": "", "expr": att.get("calculation", "")}])
             quotes, notes = repair_quotes(att["quotes"], passages)
-            probs, values = check_many(quotes, att["calculations"], att["answer"], passages, cs["question"])
+            derived: list[dict] = []
+            probs, values = check_many(quotes, att["calculations"], att["answer"], passages, cs["question"],
+                                       derived=derived)
             override = code_wins(att["answer"], probs, [x for x in att["calculations"] if _parses(x["expr"])], values,
                                  cs["question"])
             if override:
@@ -72,7 +74,7 @@ def main() -> None:
                 value = values[-1] if values else None
                 cites = [{"doc": cs["doc"], "page": hits[q["passage"] - 1].chunk.n, "quote": q["text"]} for q in quotes]
                 new |= {"abstained": False, "answer": att["answer"], "value": value, "citations": cites,
-                        "calculations": [x | {"value": v} for x, v in zip(calcs, values)], "repairs": notes,
+                        "calculations": [x | {"value": v} for x, v in zip(calcs, values)], "repairs": notes, "derived": derived,
                         "reason": "", "cited_evidence_page": bool(set(cs["evidence_pages"]) & {x["page"] for x in cites})}
                 break
         else:

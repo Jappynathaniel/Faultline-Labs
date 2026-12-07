@@ -93,9 +93,11 @@ class FilingQA:
                                 model_calls=len(attempts), retrieved_pages=pages, attempts=attempts)
             calcs = [c.model_dump() for c in ans.calculations]
             quotes, notes = repair_quotes([q.model_dump() for q in ans.quotes], passages)
-            problems, values = check_many(quotes, calcs, ans.answer, passages, question)
+            derived: list[dict] = []
+            problems, values = check_many(quotes, calcs, ans.answer, passages, question, derived=derived)
             calcs = [c for c in calcs if c["expr"].strip().lower() not in EMPTY_CALC and _parses(c["expr"])]
-            attempts.append(ans.model_dump() | {"problems": problems, "values": values, "repairs": notes})
+            attempts.append(ans.model_dump() | {"problems": problems, "values": values, "repairs": notes,
+                                                "derived": derived})
             if not problems:
                 break
             override = code_wins(ans.answer, problems, calcs, values, question)
@@ -113,6 +115,8 @@ class FilingQA:
         for c in done:
             shown += f"\nComputed {c['label'] or 'value'}: {c['value']:,.4g} = {c['expr']}"
         value = done[-1]["value"] if done else None  # the final calculation answers the question
+        for d in derived:
+            shown += f"\nVerified {d['figure']} = {d['expr']} (recomputed in code from the quotes)"
         shown += "".join(f'\n“{c["quote"]}” [{doc} p{c["page"]}]' for c in cites)
         return Response(False, shown, value, done[-1]["expr"] if done else "", done, cites, latency_s=time.time() - t0,
                         model_calls=len(attempts), retrieved_pages=pages, attempts=attempts)

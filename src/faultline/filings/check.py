@@ -169,8 +169,34 @@ def repair_quotes(quotes: list[dict], passages: list[str]) -> tuple[list[dict], 
 EMPTY_CALC = {"", "none", "null", "n/a", "na", "true", "false", "-"}
 
 
-def check_many(quotes: list[dict], calculations: list[dict], answer: str, passages: list[str], question: str
-               ) -> tuple[list[str], list[float]]:
+def _decimals(x_text: str) -> int:
+    return len(x_text.split(".")[1]) if "." in x_text else 0
+
+
+def derive(x: float, pool: set[float]) -> str | None:
+    """v0.5: rebuild a figure the model stated without a calculation from two quoted figures, in code.
+    Tried: a/b, a/b*100 (margin, share), (a-b)/b*100 (% change), a-b (difference, also percentage points).
+    Accepted only at the figure's own rounding and only for figures with >= 3 significant digits, or 2 with a
+    decimal point, so short numbers cannot match by chance. Returns the formula, or None."""
+    txt = f"{x:g}"
+    digits = len(txt.replace(".", "").replace("-", "").lstrip("0"))
+    if digits < 2 or (digits == 2 and "." not in txt):
+        return None
+    tol = 0.5 * 10 ** -_decimals(txt) + 1e-9
+    nums = sorted(p for p in pool if p not in ALLOWED_CONSTANTS and not _YEAR.match(f"{p:g}"))
+    for a in nums:
+        for b in nums:
+            if a == b or b == 0:
+                continue
+            for expr, v in ((f"margin({a:g}, {b:g})", a / b * 100), (f"ratio({a:g}, {b:g})", a / b),
+                            (f"pct_change({b:g}, {a:g})", abs(a - b) / abs(b) * 100), (f"{a:g} - {b:g}", a - b)):
+                if abs(v - abs(x)) <= tol:
+                    return expr
+    return None
+
+
+def check_many(quotes: list[dict], calculations: list[dict], answer: str, passages: list[str], question: str,
+               derived: list[dict] | None = None) -> tuple[list[str], list[float]]:
     """Several named calculations (v0.3). Every calculation is checked like a single one; the answer's figures
     may match any computed value. Returns (problems, values)."""
     calcs = [c for c in calculations if str(c.get("expr", "")).strip().lower() not in EMPTY_CALC][:4]
@@ -186,6 +212,17 @@ def check_many(quotes: list[dict], calculations: list[dict], answer: str, passag
     # answer figures: quoted, in the question, any computed value, or in a passage a quote is cited from (v0.4)
     cited = " ".join(passages[q["passage"] - 1] for q in quotes if 1 <= q.get("passage", 0) <= len(passages))
     p, _ = check(quotes, "", answer, passages, question, extra_values=values, cited_text=cited)
+    if derived is not None:
+        pool = figures(" ".join(q.get("text", "") for q in quotes)) | set(values) | {v * 100 for v in values}
+        kept = []
+        for x in p:
+            m = _FIG_PROBLEM.match(x)
+            expr = derive(float(m.group(1)), pool) if m else None
+            if expr:
+                derived.append({"figure": m.group(1), "expr": expr})
+            else:
+                kept.append(x)
+        p = kept
     problems += [x for x in p if x not in problems]
     problems += direction_problems(answer)
     return problems, values
