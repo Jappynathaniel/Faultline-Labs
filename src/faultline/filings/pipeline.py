@@ -6,7 +6,7 @@ import time
 from dataclasses import asdict, dataclass, field
 
 from faultline.filings.answer import answer, fcfg, naive_answer
-from faultline.filings.check import EMPTY_CALC, check_many
+from faultline.filings.check import EMPTY_CALC, CalcError, check_many, code_wins, evaluate, repair_quotes
 from faultline.filings.route import pinned_pages
 from faultline.llm.gateway import Gateway
 from faultline.retrieval.index import Chunk, Index
@@ -42,8 +42,9 @@ def statement_hit(index: Index, doc: str, page: int) -> Hit | None:
     return Hit(Chunk(**(first.__dict__ | {"cid": f"{doc}:p{page}#page", "body": body})), 99.0)
 
 
-def top_pages(r: Retriever, question: str, doc: str, k: int, route: bool = True) -> list[Hit]:
-    """CMP-010 pinned statement pages first (at most 2), then the best chunk per page from search, k pages."""
+def top_pages(r: Retriever, question: str, doc: str, k: int, route: bool = True, extra: bool = False) -> list[Hit]:
+    """CMP-010 pinned statement pages first (at most 2), then the best chunk per page from search, k pages.
+    With extra=True the pins are added on top of k searched pages, so a pin never pushes out a search hit."""
     out, seen = [], set()
     if route:
         for pg in pinned_pages(question, doc):
@@ -51,24 +52,33 @@ def top_pages(r: Retriever, question: str, doc: str, k: int, route: bool = True)
             if h and pg not in seen:
                 seen.add(pg)
                 out.append(h)
+    pinned = len(out)
     for h in r.search(question, [doc], AS_OF, k=k * 4):
         if h.chunk.n not in seen:
             seen.add(h.chunk.n)
             out.append(h)
-        if len(out) == k:
+        if len(out) == k + (pinned if extra else 0):
             break
     return out
+
+
+def _parses(expr: str) -> bool:
+    try:
+        evaluate(expr)
+        return True
+    except CalcError:
+        return False
 
 
 class FilingQA:
     def __init__(self, index: Index, gateway: Gateway, rerank: bool | None = None, mode: str | None = None):
         c = fcfg()["index"]
         self.r = Retriever(index, rerank=c["rerank"] if rerank is None else rerank, mode=mode or c["mode"])
-        self.gw, self.k = gateway, c["final_k"]
+        self.gw, self.k, self.extra = gateway, c["final_k"], c.get("pins_extra", False)
 
     def ask(self, question: str, doc: str) -> Response:
         t0 = time.time()
-        hits = top_pages(self.r, question, doc, self.k)
+        hits = top_pages(self.r, question, doc, self.k, extra=getattr(self, "extra", False))
         pages = [h.chunk.n for h in hits]
         if not hits:
             return Response(True, ABSTAIN_TEXT, reason="no pages retrieved", latency_s=time.time() - t0)
@@ -82,19 +92,24 @@ class FilingQA:
                 return Response(True, ABSTAIN_TEXT, reason=why, latency_s=time.time() - t0,
                                 model_calls=len(attempts), retrieved_pages=pages, attempts=attempts)
             calcs = [c.model_dump() for c in ans.calculations]
-            problems, values = check_many([q.model_dump() for q in ans.quotes], calcs, ans.answer, passages,
-                                          question)
-            attempts.append(ans.model_dump() | {"problems": problems, "values": values})
+            quotes, notes = repair_quotes([q.model_dump() for q in ans.quotes], passages)
+            problems, values = check_many(quotes, calcs, ans.answer, passages, question)
+            calcs = [c for c in calcs if c["expr"].strip().lower() not in EMPTY_CALC and _parses(c["expr"])]
+            attempts.append(ans.model_dump() | {"problems": problems, "values": values, "repairs": notes})
             if not problems:
+                break
+            override = code_wins(ans.answer, problems, calcs, values, question)
+            if override:
+                ans.answer, problems = override, []
+                attempts[-1]["code_wins"] = override
                 break
             feedback = " ".join(problems)
         else:
             return Response(True, ABSTAIN_TEXT, reason="checker rejected: " + feedback, latency_s=time.time() - t0,
                             model_calls=len(attempts), retrieved_pages=pages, attempts=attempts)
-        cites = [{"doc": doc, "page": hits[q.passage - 1].chunk.n, "quote": q.text} for q in ans.quotes]
+        cites = [{"doc": doc, "page": hits[q["passage"] - 1].chunk.n, "quote": q["text"]} for q in quotes]
         shown = ans.answer
-        done = [c | {"value": v} for c, v in zip([c for c in calcs if c["expr"].strip().lower() not in EMPTY_CALC],
-                                                  values)]
+        done = [c | {"value": v} for c, v in zip(calcs, values)]
         for c in done:
             shown += f"\nComputed {c['label'] or 'value'}: {c['value']:,.4g} = {c['expr']}"
         value = done[-1]["value"] if done else None  # the final calculation answers the question

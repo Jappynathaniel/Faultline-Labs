@@ -1,0 +1,14 @@
+item,correct,reason
+1,1,"States increases for 737, 787 and 777X resumption; matches."
+2,1,"Corporate bonds, 416,420 thousand; matches gold."
+3,0,No outcome stated; unrelated computed number.
+4,0,No nominee named; answer is placeholder text.
+5,1,"Proposal defeated, with supporting vote counts."
+6,0,"Gives a number, not that operating margin is not useful."
+7,0,Bare yes; no dividend amount or reason given.
+8,0,"Gives 3.053, not 0.96; no judgement."
+9,0,Gives 2021 debt figure only; no decrease of 229 million.
+10,1,"States increases for 787, 737 and 777X resumption; matches."
+11,0,"Gives 2393, not Corporate at -473 million."
+12,0,Bare yes; no percentages or reasoning given.
+13,0,Bare yes; no mention of Ulta Beauty CEO experience.

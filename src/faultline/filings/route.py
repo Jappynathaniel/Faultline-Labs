@@ -29,7 +29,7 @@ def needed_statements(question: str) -> list[str]:
     q = question.lower()
     out: list[str] = []
     for kw, sts in rules():
-        if re.search(r"(?<![a-z])" + re.escape(kw) + r"(?![a-z])", q):
+        if re.search(r"(?<![a-z])" + re.escape(kw) + r"(?:e?s)?(?![a-z])", q):  # plurals too (v0.2)
             out += [s for s in sts if s not in out]
     return out
 

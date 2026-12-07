@@ -113,7 +113,7 @@ class FakeGW:
 
 
 def _qa(outputs, monkeypatch):
-    monkeypatch.setattr(pl, "top_pages", lambda r, q, d, k: [_hit(59, CASH)])
+    monkeypatch.setattr(pl, "top_pages", lambda r, q, d, k, **kw: [_hit(59, CASH)])
     qa = pl.FilingQA.__new__(pl.FilingQA)
     qa.r, qa.gw, qa.k = None, FakeGW(outputs), 5
     return qa
@@ -232,3 +232,83 @@ def test_several_named_calculations_and_empty_markers():
 
 def test_max_min_abs_in_calculations():
     assert evaluate("max(1, 5, 3)")[0] == 5 and evaluate("min(4, 2)")[0] == 2 and evaluate("abs(-3)")[0] == 3
+
+
+# --- CMP-008 v0.4: accept faithful copies written slightly differently; still block fabrication ---
+from faultline.filings.check import check_many, repair_quotes
+
+PAGE = "Net sales | $ 9,205 | $ 8,123\nCost of sales | 5,100 | 4,600\nThe company expects gradual increases in production rates."
+
+
+def test_v04_snaps_near_verbatim_quote_to_filing_text():
+    qs, notes = repair_quotes([{"passage": 1, "text": "Net sales  $9,205  $8,123"}], [PAGE])
+    assert qs[0]["text"] in PAGE and notes
+
+
+def test_v04_moves_quote_to_the_passage_that_holds_it():
+    qs, _ = repair_quotes([{"passage": 2, "text": "Cost of sales | 5,100 | 4,600"}], [PAGE, "other text here only"])
+    assert qs[0]["passage"] == 1
+
+
+def test_v04_fabricated_quote_still_blocked():
+    qs, _ = repair_quotes([{"passage": 1, "text": "Net sales | $ 9,999 | $ 8,123"}], [PAGE])
+    probs, _ = check_many(qs, [], "Net sales were 9,999.", [PAGE], "What were net sales?")
+    assert any("not copied exactly" in p for p in probs)
+
+
+def test_v04_fabricated_figure_still_blocked():
+    q = [{"passage": 1, "text": "Net sales | $ 9,205 | $ 8,123"}]
+    probs, _ = check_many(q, [], "Net sales were 9,777.", [PAGE], "What were net sales?")
+    assert any("9777" in p for p in probs)
+
+
+def test_v04_percent_display_of_computed_fraction_passes():
+    q = [{"passage": 1, "text": "Net sales | $ 9,205 | $ 8,123"}]
+    probs, _ = check_many(q, [{"label": "growth", "expr": "pct_change(8123, 9205)"}],
+                             "Net sales grew 13.32%.", [PAGE], "Net sales growth?")
+    assert not probs, probs
+
+
+def test_v04_unparseable_calculation_dropped_and_its_figure_still_blocked():
+    q = [{"passage": 1, "text": "Net sales | $ 9,205 | $ 8,123"}]
+    probs, vals = check_many(q, [{"label": "x", "expr": "9205 ** 2 +"}], "The result is 84,732,025.", [PAGE], "q?")
+    assert not vals and any("neither quoted" in p for p in probs)
+
+
+def test_v04_figure_from_cited_page_allowed():
+    q = [{"passage": 1, "text": "Net sales | $ 9,205 | $ 8,123"}]
+    probs, _ = check_many(q, [], "Net sales were 9,205 and cost of sales 5,100.", [PAGE], "q?")
+    assert not probs, probs
+
+
+def test_v04_code_wins_replaces_model_arithmetic():
+    from faultline.filings.check import code_wins
+    q = [{"passage": 1, "text": "Net sales | $ 9,205 | $ 8,123"}]
+    calcs = [{"label": "growth", "expr": "pct_change(8123, 9205)"}]
+    probs, vals = check_many(q, calcs, "Growth was 15.2%.", [PAGE], "Net sales growth?")
+    out = code_wins("Growth was 15.2%.", probs, calcs, vals)
+    assert out and "13.32" in out and "15.2" in out and "replaced" in out
+
+
+def test_v04_code_wins_never_covers_a_fabricated_quote():
+    from faultline.filings.check import code_wins
+    probs = ["quote from [1] is not copied exactly from that passage.", "the figure 15.2 is neither quoted nor the computed value."]
+    assert code_wins("Growth was 15.2%.", probs, [{"label": "g", "expr": "1+1"}], [2.0]) is None
+
+
+def test_v04_code_wins_not_for_long_text_answers():
+    from faultline.filings.check import code_wins
+    long = "Yes: " + "margins improved because of pricing and mix " * 5 + "to 15.2%."
+    assert code_wins(long, ["the figure 15.2 is neither quoted nor the computed value."], [{"label": "g", "expr": "1+1"}], [2.0]) is None
+
+
+def test_v04_direction_contradiction_blocked():
+    from faultline.filings.check import direction_problems
+    assert direction_problems("No: it decreased from 20.0% in Q2 2022 to 20.1% in Q2 2023.")
+    assert not direction_problems("Margin declined from 36.8% in FY2021 to 34.6% in FY2022.")
+
+
+def test_v04_code_wins_not_for_yes_no_questions():
+    from faultline.filings.check import code_wins
+    probs = ["the figure 258 is neither quoted nor the computed value."]
+    assert code_wins("Debt 258", probs, [{"label": "d", "expr": "1+1"}], [2.0], "Has Verizon increased its debt?") is None

@@ -5,6 +5,7 @@ overlap_words = 50
 final_k = 5            # pages given to the model
 rerank = true          # dev recall@5 0.50 -> 0.60 (ENG-4.2 step 6)
 route = true           # CMP-010 statement router: dev recall@5 0.60 -> 0.87 (ENG-4.2 step 7)
+pins_extra = true      # pins added on top of final_k searched pages; with plural keywords, dev 26 -> 28/30 (2026-12-07)
 mode = "hybrid"
 
 [llm]
