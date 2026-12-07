@@ -65,13 +65,31 @@ def merge(out: Path) -> None:
         print(p.name, {k: rep[k] for k in ("graded", "M1_correct", "M1_ci", "M2_confident_wrong")})
 
 
+def apply(out: Path, results: str) -> None:
+    """Write a results string from grade.html ("row:1,row:0,...") into grading_sheet.csv, then merge."""
+    grades = dict(x.split(":") for x in results.replace(" ", "").split(",") if ":" in x)
+    rows = list(csv.DictReader((out / "grading_sheet.csv").open()))
+    for r in rows:
+        if r["row"] in grades and grades[r["row"]] in ("0", "1"):
+            r["correct"] = grades[r["row"]]
+    with (out / "grading_sheet.csv").open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+    print(f"applied {len(grades)} grades")
+    merge(out)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["make", "merge"])
+    ap.add_argument("cmd", choices=["make", "merge", "apply"])
+    ap.add_argument("--results", help="for apply: the string copied from grade.html")
     ap.add_argument("paths", nargs="+")
     ap.add_argument("--out", default=str(ROOT / "runs/WO-2026-003/grading-dev"))
     a = ap.parse_args()
     if a.cmd == "make":
         make([Path(x) for x in a.paths], Path(a.out))
+    elif a.cmd == "apply":
+        apply(Path(a.paths[0]), a.results or "")
     else:
         merge(Path(a.paths[0]))
