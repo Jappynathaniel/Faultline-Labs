@@ -8,6 +8,15 @@ Dec 6, 2026 · @Nathaniel
 
 You don't run this whole manual. A team of one to three runs a short set of SOPs on a fixed rhythm, with a six-heading work order. Every other SOP is a reference card: open it only when a work order names it. Read this page, then start working.
 
+### How to build, block by block
+This SOP says **what happens and who decides**. The **[Builder's Manual](builders-manual/README.md)** says **how to build it**:
+- the 20 factors to decide;
+- the default for every software and AI block;
+- what runs on your hardware;
+- the improvement loop and the symptom → fix table.
+
+Open Part 1 before framing and Part 4 before design.
+
 ### What to run, and when
 
 | When | Run | Time-box (starting guess) | You're done when |
@@ -178,7 +187,7 @@ The knowledge method in *Knowledge Engineering for Agents* is part of this opera
 
 ### Stages and gates
 
-Every piece of work goes through the same eight stages, S0 to S7, in order. Between two stages sits a gate (G0 to G6): a short written test the work must pass before it moves on. Work that fails a gate has only two options: go back and improve it, or stop it (kill it) and write down why. If live results later contradict the design, open a new work order rather than quietly editing the old one. **Work-in-progress limit:** to stay focused, only one Product work order and two Feature or Component work orders may be open at the same time.
+Every piece of work goes through the same eight stages, S0 to S7, in order. Between two stages sits a gate (G0 to G6): a short written test the work must pass before it moves on. Work that fails a gate **goes back and is improved**: read the failures, fix the biggest cause, re-test (the loop in [Builder's Manual, Part 5](builders-manual/05-evals-and-iteration.md)). A failed gate is a to-do list, not a verdict. Stopping work is a separate, explicit decision by the accountable person, with the evidence written down (DEC-008). If live results later contradict the design, open a new work order rather than quietly editing the old one. **Work-in-progress limit:** to stay focused, only one Product work order and two Feature or Component work orders may be open at the same time.
 
 | Stage | What happens | SOPs that run it | Gate to leave | The gate passes when | Kill or time-box |
 | --- | --- | --- | --- | --- | --- |
@@ -186,7 +195,7 @@ Every piece of work goes through the same eight stages, S0 to S7, in order. Betw
 | S1 · Discovery | Prove the problem exists and costs money | OPS-03 (client work: OPS-11) | G1 · Problem is real | ≥ 5 interviews; ≥ 3 people describe the pain unprompted; a costly workaround observed; ≥ 20 real examples in hand | Nobody pays for or works around it today · 1 week |
 | S2 · Specify and freeze | Fix what success means before any result can bias it | OPS-04 | G2 · Freeze | Work-order headings 1–9 complete; baseline measured; frozen tag pushed | 2 days |
 | S3 · Build the eval | Build the instrument before the thing it measures | ENG-9.1, ENG-9.2, ENG-9.3 | G3 · Eval ready | Golden set ≥ 50 cases (Feature) or ≥ 200 (Product); test split hashed and locked; every judge ≥ kappa 0.7 on ≥ 50 items; baseline scored; eval runs in CI | 3 days |
-| S4 · Build | The simplest system that beats the baseline: code, then model calls, then agents | OPS-05, OPS-06, OPS-07 and the ENG SOPs | G4 · Beats baseline | On the dev set: beats the baseline by the frozen margin; every guardrail within limit; every failure-mode fixture passes | Time-box in heading 15 ends without beating the baseline: kill, or open a new work order |
+| S4 · Build | The simplest system that beats the baseline: code, then model calls, then agents | OPS-05, OPS-06, OPS-07 and the ENG SOPs | G4 · Beats baseline | On the dev set: beats the baseline by the frozen margin; every guardrail within limit; every failure-mode fixture passes | Time-box in heading 15 ends without beating the baseline: run the symptom → fix table (Builder's Manual, Part 5) and extend once; stopping needs the accountable person's decision |
 | S5 · Validate and challenge | Try to prove it doesn't work; ship only if that fails | ENG-9.4, ENG-9.5, ENG-10.3, ENG-11.3, ENG-11.4 | G5 · Ship decision (accountable person only) | Locked test set run exactly once; lower end of its confidence interval above the baseline; no open critical red-team finding; bias, cost and latency within limits; the bar rises with the trial count in the experiment registry; independent challenge done | Re-running the test set until it passes voids the verdict |
 | S6 · Launch and operate | Reach users without betting the firm on it | ENG-10.4, ENG-10.2, OPS-08 | G6 · Each rollout step | No kill alert for 7 days and the weekly 20-trace sample passes review. For a new product the canary is 5–10 named users, with a person reviewing every output | A kill criterion fires: roll back and run ENG-10.6 |
 | S7 · Review and learn | Make the firm smarter after every piece of work, failed ones included | OPS-08, OPS-09, the monthly review | — | Verdict (heading 16) written with evidence ids; lessons turned into SOP, rule or fact changes | Retire any product below threshold for two monthly reviews |
