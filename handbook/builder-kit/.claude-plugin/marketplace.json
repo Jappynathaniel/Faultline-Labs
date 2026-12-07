@@ -1,0 +1,11 @@
+{
+  "name": "builder-kit",
+  "owner": { "name": "Builder Kit authors" },
+  "plugins": [
+    {
+      "name": "builder-kit",
+      "source": "./",
+      "description": "Pair-program any software, AI or ML project from scratch: staged flow + handbooks."
+    }
+  ]
+}
