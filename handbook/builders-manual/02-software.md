@@ -1,5 +1,7 @@
 # Part 2 · Software engineering: the base every product stands on
 
+*This part is the short version. For the full guide, see the [Software Engineering Handbook](../software-handbook/README.md).*
+
 *An AI product is ordinary software with one unreliable part. Most failures are ordinary software failures: no tests, secrets in the repo, no rollback. Get the base right once and reuse it everywhere.*
 
 **Prince's note.** Martin Fowler's "Is High Quality Software Worth the Cost?" answers no trade-off: teams with high internal quality ship *faster*, and the payback comes within weeks, not years. Hamel Husain's Rechat case shows the AI version: hundreds of small code assertions, run on every change, were what let the team improve the AI quickly and safely. **Tests aren't overhead; they're your speed.**

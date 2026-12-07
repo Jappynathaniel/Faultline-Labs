@@ -6,7 +6,7 @@
 - **A builder** who wants to make a product end to end and get it right first time.
 - **A learner** who has studied the theory (courses, papers, tutorials) and now wants to **build** without drowning in scattered resources.
 
-Hand it to anyone. It assumes basic Python and curiosity, nothing more.
+Hand it to anyone. It assumes basic Python and curiosity, nothing more. For the general software engineering side in depth (architecture, building blocks, testing, delivery, security, planning, 15 project types), use the companion [Software Engineering Handbook](../software-handbook/README.md).
 
 **How it's written:**
 - Every technical term is explained in plain words where it first appears, in a "Terms used in this part" table at the top of each part. All of them are collected in the [Glossary](99-glossary.md).
