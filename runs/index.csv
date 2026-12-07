@@ -6,3 +6,4 @@ date,sop,slug,performer,outcome,minutes,link
 2026-12-06,OPS-02,filings-qa,claude,promoted out of cycle; P6 ratified,3,runs/OPS-02/2026-12-06-filings-qa/
 2026-12-06,OPS-03,WO-2026-003,claude,G1 not passed (0/5 interviews; 234 artifacts),3,runs/OPS-03/2026-12-06-WO-2026-003/
 2026-12-06,OPS-04,WO-2026-003,claude,G2 passed; frozen with approval,6,runs/OPS-04/2026-12-06-WO-2026-003/
+2026-12-07,ENG-4.2+OPS-07,WO-2026-003-build,claude,dev built to G4 readiness: traceability 1.00; confident-wrong numeric 7/10 (B1) -> 0-1/10; M1 pending human grades; M5 fails on CPU,378,runs/WO-2026-003/system-build-report.md
