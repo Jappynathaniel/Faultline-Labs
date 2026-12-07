@@ -132,6 +132,12 @@ def main() -> None:
         marker = GOLDEN / f"test-{a.system}.ran"
         if marker.exists():
             sys.exit(f"refused: {marker.name} exists; the locked test split is run once (rule 2)")
+        inprog = GOLDEN / f"test-{a.system}.inprogress"
+        if inprog.exists() and not a.resume:
+            sys.exit(f"refused: {inprog.name} names an interrupted locked run; continue it with --resume "
+                     f"{inprog.read_text().strip()} (DEC-007 §4)")
+        if a.resume and (not inprog.exists() or Path(a.resume).name != Path(inprog.read_text().strip()).name):
+            sys.exit("refused: a locked run is resumed only in the folder its .inprogress marker names")
         split = "test"
 
     from faultline.filings.answer import NAIVE_VERSION, PROMPT_VERSION, fcfg, pinned_gateway
@@ -155,12 +161,12 @@ def main() -> None:
     out = ROOT / "runs/WO-2026-003" / name
     done: list[dict] = []
     if a.resume:
-        if a.locked_run:
-            sys.exit("refused: a locked run is never resumed")
-        out = Path(a.resume)
+        out = Path(a.resume)  # locked runs: only the folder the .inprogress marker names; answered cases never re-asked
         name = out.name
         done = [json.loads(x) for x in (out / "cases.jsonl").read_text().splitlines()]
     out.mkdir(parents=True, exist_ok=True)
+    if a.locked_run and not a.resume:
+        inprog.write_text(str(out.relative_to(ROOT)) + "\n")
     rows = list(done)
     finished = {x["id"] for x in done}
     for i, cs in enumerate(cases, 1):
@@ -221,6 +227,7 @@ def main() -> None:
                            | {"corpus_sha256": idx.manifest["corpus_sha256"], "kind": "answer"}) + "\n")
     if a.locked_run:
         marker.write_text(name + "\n")
+        inprog.unlink(missing_ok=True)
     print(json.dumps({k: v for k, v in rep.items() if k not in ("index",)}, indent=1))
     _ = statistics  # kept for future bootstrap use
 
