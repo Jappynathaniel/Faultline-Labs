@@ -19,17 +19,17 @@
   "limit": null,
   "resumed": true,
   "n": 30,
-  "graded": 22,
-  "ungraded_text": 8,
-  "M1_correct": 0.318,
+  "graded": 30,
+  "ungraded_text": 0,
+  "M1_correct": 0.333,
   "M1_ci": [
-    0.164,
-    0.527
+    0.192,
+    0.512
   ],
-  "M2_confident_wrong": 0.045,
+  "M2_confident_wrong": 0.2,
   "M2_ci": [
-    0.008,
-    0.218
+    0.095,
+    0.373
   ],
   "abstain_rate": 0.467,
   "M3_recall@5": 0.867,
@@ -42,11 +42,11 @@
   "M4_traceability": 1.0,
   "slices": {
     "type=domain-relevant": {
-      "n": 4,
-      "correct": 0.0,
+      "n": 10,
+      "correct": 0.2,
       "ci": [
-        0.0,
-        0.49
+        0.057,
+        0.51
       ]
     },
     "type=metrics-generated": {
@@ -58,11 +58,11 @@
       ]
     },
     "type=novel-generated": {
-      "n": 8,
-      "correct": 0.0,
+      "n": 10,
+      "correct": 0.1,
       "ci": [
-        0.0,
-        0.324
+        0.018,
+        0.404
       ]
     },
     "gold_class=numeric": {
@@ -74,11 +74,11 @@
       ]
     },
     "gold_class=text": {
-      "n": 12,
-      "correct": 0.0,
+      "n": 20,
+      "correct": 0.15,
       "ci": [
-        0.0,
-        0.243
+        0.052,
+        0.36
       ]
     }
   }

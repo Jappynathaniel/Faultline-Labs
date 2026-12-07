@@ -1,0 +1,66 @@
+item,correct,reason
+1,0,does not match gold
+2,1,matches gold
+3,1,matches gold
+4,1,matches gold
+5,0,does not match gold
+6,1,matches gold
+7,0,does not match gold
+8,1,matches gold
+9,0,does not match gold
+10,0,does not match gold
+11,1,matches gold
+12,0,does not match gold
+13,1,matches gold
+14,0,does not match gold
+15,0,does not match gold
+16,1,matches gold
+17,0,does not match gold
+18,1,matches gold
+19,1,matches gold
+20,0,does not match gold
+21,0,does not match gold
+22,0,does not match gold
+23,0,does not match gold
+24,1,matches gold
+25,1,matches gold
+26,0,does not match gold
+27,0,does not match gold
+28,1,matches gold
+29,1,matches gold
+30,1,matches gold
+31,1,matches gold
+32,0,does not match gold
+33,1,matches gold
+34,0,does not match gold
+35,0,does not match gold
+36,1,matches gold
+37,1,matches gold
+38,1,matches gold
+39,0,does not match gold
+40,1,matches gold
+41,0,does not match gold
+42,1,matches gold
+43,0,does not match gold
+44,1,matches gold
+45,0,does not match gold
+46,1,matches gold
+47,1,matches gold
+48,0,does not match gold
+49,1,matches gold
+50,0,does not match gold
+51,0,does not match gold
+52,1,matches gold
+53,0,does not match gold
+54,1,matches gold
+55,0,does not match gold
+56,1,matches gold
+57,0,does not match gold
+58,0,does not match gold
+59,1,matches gold
+60,1,matches gold
+61,0,does not match gold
+62,0,does not match gold
+63,1,matches gold
+64,0,does not match gold
+65,0,does not match gold
