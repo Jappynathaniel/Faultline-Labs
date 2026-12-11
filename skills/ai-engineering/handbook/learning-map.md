@@ -1,10 +1,12 @@
-# AI Engineering from Scratch — Company Build Map
+# AI Engineering from Scratch — Learning Map
 
-Dec 6, 2026 · @Nathaniel
+Dec 6, 2026 · Jasper Nathaniel
 
 ## How to use this map
 
-*AI Engineering from Scratch* is an open course of 542 lessons in 20 phases (phase 00 to phase 19). This map is the firm's training plan built on it. For every lesson it tells you why you are learning it: what it turns into at the firm, which standard in [The AI Engineering Manual](engineering-manual.md) it must meet, and which SOPs, stages and gates in [AI-Native Firm — Standard Operating Procedures](sop.md) you follow to build it. No lesson stays a tutorial: each one ends as something the firm keeps, whether tested code, a reusable component, a product feature, or a written decision not to build it.
+> Note (Dec 11, 2026): this map was written for a two-track firm, so the tables still carry a **Gremlin** (product) column and a **Client work** column, and some rows point to the client SOPs now parked in `unsorted/firm-operations-sop.md`. For solo study, train to the higher of the two priorities, as the map already says.
+
+*AI Engineering from Scratch* is an open course of 542 lessons in 20 phases (phase 00 to phase 19). This map is my training plan built on it. For every lesson it tells you why you are learning it: what it turns into at the firm, which standard in [The AI Engineering Manual](engineering-manual.md) it must meet, and which SOPs, stages and gates in [AI Engineering — Standard Operating Procedures](sop.md) you follow to build it. No lesson stays a tutorial: each one ends as something the firm keeps, whether tested code, a reusable component, a product feature, or a written decision not to build it.
 
 **How to read the tables.** Each phase has one table, and each row groups lessons that end up in the same place. Read a row left to right: the *lessons*; what they *become* in the company; the *engineering standard* the result must meet (a section of The AI Engineering Manual); the *operating route*, meaning which SOPs you run to build it; and two *priority* columns, one for each kind of work the firm does. Unfamiliar words are explained in two glossaries: "Words used in this manual" in the SOP manual and "Terms used in this manual" in the Engineering Manual.
 
@@ -21,7 +23,7 @@ A route is what a lesson turns into once it's learned. There are four. **Learn:*
 
 **Priority labels.** The firm does two kinds of work, so every row has two priorities. The **Gremlin** column is for product work: building and running the firm's own hiring product (SOPs OPS-02 to OPS-08). The **Client work** column is for services: projects the firm delivers for a paying client (SOPs OPS-11 to OPS-13). Both columns use the same four labels. **Core:** learn it and build it within the next six months. **When needed:** learn it now and build it when a work order asks for it. **Learn only:** understand it, but don't build it into the company. **Skip for now:** this kind of work has no use for it yet, so park it. If the two columns disagree, train to the higher of the two; whether anything actually gets built is decided by a work order.
 
-**Abbreviations in the tables.** *EM* is The AI Engineering Manual, followed by the section number: §3 component standards, §4 evaluation, §5 reliability, cost and latency, §6 safety and security, §7 code, testing and release. *OPS-nn* and *ENG-n.n* are SOP numbers in AI-Native Firm — Standard Operating Procedures: OPS for operating work, ENG for engineering work. *S0–S7* are the eight stages every piece of work passes through, and *G0–G6* are the pass/fail checkpoints (gates) between them. Both are defined in Part 0 of that manual.
+**Abbreviations in the tables.** *EM* is The AI Engineering Manual, followed by the section number: §3 component standards, §4 evaluation, §5 reliability, cost and latency, §6 safety and security, §7 code, testing and release. *OPS-nn* and *ENG-n.n* are SOP numbers in AI Engineering — Standard Operating Procedures: OPS for operating work, ENG for engineering work. *S0–S7* are the eight stages every piece of work passes through, and *G0–G6* are the pass/fail checkpoints (gates) between them. Both are defined in Part 0 of that manual.
 
 ## The topic map
 
@@ -278,12 +280,12 @@ The phase has 17 standalone projects and 68 build-from-scratch steps in nine tra
 
 ## Where these lessons ship
 
-This map is training material. What the lessons become (the product lines, products versus services, the two flows and the build order) is set in Part C of [AI-Native Firm — Standard Operating Procedures](sop.md). Use the Gremlin column when training for product work and the Client work column when training for engagements.
+This map is training material. What the lessons become (the product lines, products versus services, the two flows and the build order) is set in Part C of [AI Engineering — Standard Operating Procedures](sop.md). Use the Gremlin column when training for product work and the Client work column when training for engagements.
 
 ## Sources
 
 - *AI Engineering from Scratch*, the 542 lessons in 20 phases mapped here: github.com/rohitg00/ai-engineering-from-scratch, MIT licence, read at commit 765c686 (5 Dec 2026). Lesson names and summaries come from each lesson's `docs/en.md`.
-- The firm's own manuals: The AI Engineering Manual (EM) and AI-Native Firm — Standard Operating Procedures (OPS and ENG numbers; its Part 0 replaced the former Operating Manual).
+- The firm's own manuals: The AI Engineering Manual (EM) and AI Engineering — Standard Operating Procedures (OPS and ENG numbers; its Part 0 replaced the former Operating Manual).
 - EU AI Act (Regulation (EU) 2024/1689): Annex III lists employment and recruitment systems as high-risk; Article 5 prohibits emotion recognition in the workplace. The application date for high-risk obligations has been subject to a proposed delay; check the current date before relying on it.
 - GDPR Article 22: limits on decisions based solely on automated processing with legal or similarly significant effects.
 - Demand claims in the product-lines table (SOP Part C) are hypotheses, not research findings. They are tested through OPS-03 and OPS-11.

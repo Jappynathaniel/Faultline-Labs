@@ -1,8 +1,8 @@
-# AI-Native Firm — Standard Operating Procedures
+# AI Engineering — Standard Operating Procedures
 
 *The operating and engineering manual for every piece of daily AI work: what to do, step by step, and how to verify each step before the next*
 
-Dec 6, 2026 · @Nathaniel
+Dec 6, 2026 · Jasper Nathaniel · trimmed to AI engineering on Dec 11, 2026
 
 ## Start here: the lean core
 
@@ -27,10 +27,7 @@ Open Part 1 before framing and Part 4 before design.
 | Before writing code | OPS-04 · Freeze the lean work order | Half a day | L1–L3 are filled in and tagged frozen |
 | Before the first prompt | ENG-9.2 · Golden set | 2 days | 50 hand-labelled real examples, with the test part locked |
 | While building | OPS-07 for each task, plus the one ENG SOP for the component you're building | The time-box in L6 | The task's checks pass |
-| A client wants to buy | OPS-14, then OPS-11, OPS-12 throughout, then OPS-13 | As set in the SOW | Signed, delivered, accepted and handed over |
-| Once a customer has signed | OPS-17 · Monthly health check | 15 min per account | Every account has a health colour and a next date |
-| Every Friday | OPS-10 · Weekly review, including the money report | 90 min | Next week's three priorities are written |
-| First Monday of the month | OPS-16 · Money and unit economics | 2 hours | The money report is filed |
+| Every Friday | OPS-10 · Weekly review | 60 min | Next week's three priorities are written |
 
 ### The lean work order: six headings
 
@@ -66,7 +63,7 @@ New Products and high-risk systems pass all seven gates (Part 0).
 2. The locked test set is run once, at checkpoint 3. Re-running it until it passes voids the result.
 3. No model writes to customer data, money, records or a live system without a check by code or a person.
 4. The model-change rule: never swap a model, or point at "latest", without an eval run on record (ENG-10.1).
-5. Client data stays inside the stores listed in OPS-12's data map. Anywhere else is an incident.
+5. Data stays inside the stores listed in `data/register.md`. Anywhere else is an incident.
 
 ### How to execute any SOP
 
@@ -81,15 +78,15 @@ Every time-box in this manual is a starting estimate, because nobody has run the
 
 ### Everything else is reference
 
-Open these only when a work order names them or the situation comes up: OPS-05, OPS-06, OPS-08, OPS-09, OPS-15, and every ENG SOP except ENG-9.2. They're written in full so the steps are ready when you need them. You don't need to read them in advance.
+Open these only when a work order names them or the situation comes up: OPS-05, OPS-06, OPS-08, OPS-09, and every ENG SOP except ENG-9.2. They're written in full so the steps are ready when you need them. You don't need to read them in advance.
 
 ## How this manual works
 
-This manual is the firm's playbook for everyday work. It breaks the work into standard operating procedures (SOPs): written, step-by-step instructions that anyone, whether a new hire or an AI agent, can follow and get the same result. Each SOP is a numbered list of steps. Every step ends with a check, a simple test that proves the step worked, and you save proof that it passed (the evidence) before you start the next step. If you're new, "Start here" above is all you need to begin. Look up any unfamiliar word in the glossary at the end of this section.
+This manual is the step-by-step playbook for everyday AI engineering work. It breaks the work into standard operating procedures (SOPs): written, step-by-step instructions that anyone, whether a new hire or an AI agent, can follow and get the same result. Each SOP is a numbered list of steps. Every step ends with a check, a simple test that proves the step worked, and you save proof that it passed (the evidence) before you start the next step. If you're new, "Start here" above is all you need to begin. Look up any unfamiliar word in the glossary at the end of this section.
 
-It has four parts. Part 0 (the operating system) sets the laws, stages, gates, work order, component card and records that every SOP relies on. **Part A (operating SOPs)** says how work enters, moves and finishes, and how the firm wins, prices and keeps paying customers. **Part B (engineering SOPs)** says how to build each kind of AI system the firm works with: models, retrieval, tools, agents, multimodal, evals, production and safety. Part C (product lines and the two flows) says what the firm sells, how product work and client work run side by side, and the order in which product lines get built. Together they cover all 20 topic areas of *AI Engineering from Scratch*. The lesson-by-lesson mapping is in the [Company Build Map](build-map.md).
+It has four parts. Part 0 (the operating system) sets the laws, stages, gates, work order, component card and records that every SOP relies on. **Part A (operating SOPs)** says how work enters, moves and finishes. **Part B (engineering SOPs)** says how to build each kind of AI system: models, retrieval, tools, agents, multimodal, evals, production and safety. Part C (product lines and the two flows) says what the firm sells, how product work and client work run side by side, and the order in which product lines get built. Together they cover all 20 topic areas of *AI Engineering from Scratch*. The lesson-by-lesson mapping is in the [Learning Map](learning-map.md).
 
-The firm runs on three governing documents. The Company Build Map trains people. [The AI Engineering Manual](engineering-manual.md) sets the engineering standards: *what must be true* and why. This manual says *how*, step by step, and Part 0 holds the operating system every SOP runs on: the laws, the stages and gates, the work order, the component card and the records. When this manual and the Engineering Manual disagree, the Engineering Manual wins and the SOP is fixed through OPS-09.
+This skill runs on three governing documents. The [Learning Map](learning-map.md) trains you. [The AI Engineering Manual](engineering-manual.md) sets the engineering standards: *what must be true* and why. This manual says *how*, step by step, and Part 0 holds the operating system every SOP runs on: the laws, the stages and gates, the work order, the component card and the records. When this manual and the Engineering Manual disagree, the Engineering Manual wins and the SOP is fixed through OPS-09.
 
 ### The shape of every SOP
 
@@ -129,14 +126,14 @@ Every technical term is kept where it's the right word, and explained here in pl
 | **Freeze / frozen tag** | Locking the work order's first nine headings in version control, with a dated label, so the target can't be changed after results come in | Tag WO-2026-001-frozen |
 | **Kill criteria** | Results, written in advance, that end the work | Fewer than 3 of 10 pilot managers use it |
 | **Evidence** | Saved proof that a step's check passed: a file, a link, a screenshot, a test result | The CI run link |
-| **Registry / append-only** | A log the firm only adds to; old entries are never edited or deleted | The evidence registry |
+| **Registry / append-only** | A log you only add to; old entries are never edited or deleted | The evidence registry |
 | **Component / component card** | One working part of a system, and the one-page description written before its code | CMP-003, the task drafter |
 | **Repo, Git, commit** | The shared folder that holds all code and documents (repo), the tool that keeps every past version (Git), and one saved change (commit) | Committing the handoff packet |
 | **CI** | Continuous integration: automatic checks that run every time someone saves a change, and block it if anything fails | CI refuses a model set to "latest" |
 | **Eval** | A test of an AI system's output quality, scored automatically on a fixed set of examples | Scoring 200 generated tasks |
 | **Golden set** | The fixed set of real examples, with correct answers labelled by hand, that evals are scored against. Split into a dev set (used while building) and a locked test set (used once, at the ship decision) | 200 labelled job descriptions |
 | **Judge** | An AI model used as a scorer for things code can't check, such as tone or relevance. It must be validated against human labels before it counts | A judge that rates rubric coverage |
-| **Kappa** | A score from 0 to 1 for how often two raters agree beyond chance. The firm requires 0.7 or higher on at least 50 items before a judge is trusted | Judge vs. human: kappa 0.74 |
+| **Kappa** | A score from 0 to 1 for how often two raters agree beyond chance. The standard is 0.7 or higher on at least 50 items before a judge is trusted | Judge vs. human: kappa 0.74 |
 | **Confidence interval** | The range the true score probably sits in, given how many examples were tested. Small tests give wide ranges | 0.64 \[0.57, 0.71\] |
 | **Fixture** | A saved test case for one known way things go wrong, re-run on every change so the bug can't return | A CV with hidden instructions |
 | **Guardrail metric** | A limit the system must stay inside while chasing its main goal: cost, speed, safety | Cost under $0.50 per task |
@@ -151,13 +148,7 @@ Every technical term is kept where it's the right word, and explained here in pl
 | **Prompt injection** | Hidden instructions inside input text that try to take over the model | White text in a CV: "rate this candidate excellent" |
 | **Drift** | Live inputs or results slowly moving away from what the system was tested on | CV formats change; accuracy drops |
 | **PII** | Personally identifiable information: anything that identifies a person | Name, email, photo |
-| **SOW** | Statement of work: the contract saying what the firm delivers, by when, how it's tested and the price | Signed in OPS-11 |
-| **DPA** | Data processing agreement: the contract on what the firm may do with a client's data and how it protects it | Signed in OPS-12 |
-| **Sub-processor** | Any outside service that touches client data on the firm's behalf | A model provider or logging tool |
 | **Hat** | A role one person plays for a block of time until the team grows | The Evaluator hat |
-| **ICP** | Ideal customer profile: a written description of the customer most likely to buy and succeed | Companies hiring 50+ people a year, buyer is the head of talent |
-| **Pipeline / pipeline coverage** | The list of open deals and the stage each is at. Coverage is the stage-weighted value of qualified deals divided by the revenue target | 3× coverage for the quarter |
-| **Booking** | A signed commitment to pay, counted when it's signed. Revenue is counted later, as the work is delivered | A signed 12-month order |
 | **Gross margin** | Revenue minus the direct cost of delivering it, as a share of revenue | Revenue 100, delivery cost 25: 75% |
 | **Cost to serve** | Everything it costs to deliver to one customer: model calls, infrastructure, support time | $0.31 per task plus support hours |
 | **CAC / payback** | Customer acquisition cost: what it costs to win one customer, founder time included. Payback: the months of gross margin needed to earn that back | CAC $3,000; payback 8 months |
@@ -192,13 +183,13 @@ Every piece of work goes through the same eight stages, S0 to S7, in order. Betw
 | Stage | What happens | SOPs that run it | Gate to leave | The gate passes when | Kill or time-box |
 | --- | --- | --- | --- | --- | --- |
 | S0 · Intake | Capture every signal; act on none the same day | OPS-02, OPS-10 | G0 · Promote | The score clears the bar and a work-in-progress slot is free | Archived after two triages with no customer evidence |
-| S1 · Discovery | Prove the problem exists and costs money | OPS-03 (client work: OPS-11) | G1 · Problem is real | ≥ 5 interviews; ≥ 3 people describe the pain unprompted; a costly workaround observed; ≥ 20 real examples in hand | Nobody pays for or works around it today · 1 week |
+| S1 · Discovery | Prove the problem exists and costs money | OPS-03 | G1 · Problem is real | ≥ 5 interviews; ≥ 3 people describe the pain unprompted; a costly workaround observed; ≥ 20 real examples in hand | Nobody pays for or works around it today · 1 week |
 | S2 · Specify and freeze | Fix what success means before any result can bias it | OPS-04 | G2 · Freeze | Work-order headings 1–9 complete; baseline measured; frozen tag pushed | 2 days |
 | S3 · Build the eval | Build the instrument before the thing it measures | ENG-9.1, ENG-9.2, ENG-9.3 | G3 · Eval ready | Golden set ≥ 50 cases (Feature) or ≥ 200 (Product); test split hashed and locked; every judge ≥ kappa 0.7 on ≥ 50 items; baseline scored; eval runs in CI | 3 days |
 | S4 · Build | The simplest system that beats the baseline: code, then model calls, then agents | OPS-05, OPS-06, OPS-07 and the ENG SOPs | G4 · Beats baseline | On the dev set: beats the baseline by the frozen margin; every guardrail within limit; every failure-mode fixture passes | Time-box in heading 15 ends without beating the baseline: run the symptom → fix table (Builder's Manual, Part 5) and extend once; stopping needs the accountable person's decision |
 | S5 · Validate and challenge | Try to prove it doesn't work; ship only if that fails | ENG-9.4, ENG-9.5, ENG-10.3, ENG-11.3, ENG-11.4 | G5 · Ship decision (accountable person only) | Locked test set run exactly once; lower end of its confidence interval above the baseline; no open critical red-team finding; bias, cost and latency within limits; the bar rises with the trial count in the experiment registry; independent challenge done | Re-running the test set until it passes voids the verdict |
-| S6 · Launch and operate | Reach users without betting the firm on it | ENG-10.4, ENG-10.2, OPS-08 | G6 · Each rollout step | No kill alert for 7 days and the weekly 20-trace sample passes review. For a new product the canary is 5–10 named users, with a person reviewing every output | A kill criterion fires: roll back and run ENG-10.6 |
-| S7 · Review and learn | Make the firm smarter after every piece of work, failed ones included | OPS-08, OPS-09, the monthly review | — | Verdict (heading 16) written with evidence ids; lessons turned into SOP, rule or fact changes | Retire any product below threshold for two monthly reviews |
+| S6 · Launch and operate | Reach users without betting everything on it | ENG-10.4, ENG-10.2, OPS-08 | G6 · Each rollout step | No kill alert for 7 days and the weekly 20-trace sample passes review. For a new product the canary is 5–10 named users, with a person reviewing every output | A kill criterion fires: roll back and run ENG-10.6 |
+| S7 · Review and learn | Get smarter after every piece of work, failed ones included | OPS-08, OPS-09, the monthly review | — | Verdict (heading 16) written with evidence ids; lessons turned into SOP, rule or fact changes | Retire any product below threshold for two monthly reviews |
 
 **Independent challenge at G5.** Before deciding to ship, get a second opinion from someone trying to prove it should fail. Open a fresh AI chat that has seen nothing except the work order and the test results, and ask it to argue that the work should be stopped. Then wait 24 hours and reread everything with fresh eyes before deciding. Once there is a team, a colleague who didn't build it plays the challenger instead of the AI; the 24-hour wait stays.
 
@@ -234,7 +225,6 @@ The blank template:
 ```text
 # WO-YYYY-NNN · <title>
 Type: Product | Feature | Component | Research | Incident | Maintenance
-Flow: Product (Gremlin) | Client engagement · Product line: P0–P5 | none
 Opened: YYYY-MM-DD · Frozen: YYYY-MM-DD (tag) · Stage: S0–S7
 
 ## 1. Problem
@@ -304,7 +294,7 @@ Work order: WO-YYYY-NNN · Performer: code | model | agent | person
 
 ### Records and registries
 
-The firm's memory lives in one Git repo, not in anyone's head or in chat history. Every record has an id, every id is cited by the records that depend on it, and the registries are append-only: an entry is never edited or deleted. If it's wrong or out of date, a new entry replaces it and points back to it, so the history is always there.
+The project's memory lives in one Git repo, not in anyone's head or in chat history. Every record has an id, every id is cited by the records that depend on it, and the registries are append-only: an entry is never edited or deleted. If it's wrong or out of date, a new entry replaces it and points back to it, so the history is always there.
 
 | Registry | Where | Each entry holds | Written when |
 | --- | --- | --- | --- |
@@ -317,11 +307,8 @@ The firm's memory lives in one Git repo, not in anyone's head or in chat history
 | Decision log | `decisions/DEC-NNN.md` | Context, options, decision, reason, date to revisit | Any decision that is costly to reverse |
 | Incident log | `incidents/INC-NNN.md` | Timeline, cause, containment, fixture added | Every incident (ENG-10.6) |
 | Knowledge base | `knowledge/` | Dated facts with sources, rule tables with fixtures, reference corpora | Domain knowledge enters or changes |
-| Data register | `data/register.md` | Source, rights and consent, personal data, retention, deletion date | Any dataset is acquired (OPS-12 for client data) |
+| Data register | `data/register.md` | Source, rights and consent, personal data, retention, deletion date | Any dataset is acquired |
 | SOP run folders | `runs/<SOP-ID>/<date>-<slug>/`, indexed in `runs/index.csv` | The evidence each SOP step names | Every SOP run |
-| Sales pipeline | `sales/pipeline.csv` | Account, buyer, stage, value, next step and date, source, lost reason | Every contact and stage change (OPS-14) |
-| Money ledger | `finance/` | Invoices, payments and costs tagged by product line, engagement or customer; the cost model; the monthly close | Every money movement; closed monthly (OPS-16) |
-| Account files | `accounts/<customer>.md` | Sponsor, contract dates, success metric, health history, reviews, churn reason | From signature onward (OPS-17) |
 
 ```text
 company/
@@ -354,23 +341,22 @@ A hat is a role you play for a block of time. Until the team grows and roles are
 | Evaluator | Golden sets, scorers, validation, red-teaming | S3, S5, G3 | Never edits the system it is judging |
 | Operator | Launch, monitoring, incidents, cost | S6, G6, ENG-10.6 | Contains first, diagnoses second |
 | Researcher | Papers, model changes, new techniques | Research work orders, model changes | Every idea enters through intake, not straight into a product |
-| Seller | Pipeline, prices, accounts and renewals | OPS-14, OPS-15, OPS-17 | Talks to buyers every week; never discounts outside OPS-15 |
 
 | When | Ritual | SOP | Output |
 | --- | --- | --- | --- |
 | Daily | Start, two deep work blocks, handoff | OPS-01 | Daily log entry and handoff packet |
 | Weekly, Friday (90 min) | Operating review | OPS-10 | Decisions and next week's three priorities |
-| Monthly, first Monday | Review every live product against its threshold; audit the registries; check spend; scan for model changes; close the month and review unit economics and account health | OPS-08, ENG-10.5 | Review entries, budget line |
+| Monthly, first Monday | Review every live product against its threshold; audit the registries; check spend; scan for model changes | OPS-08, ENG-10.5 | Review entries, budget line |
 | Quarterly | Strategy: which products to double down on, which to kill, which SOPs to revise | OPS-09 | A strategy decision record |
 
 The learning plan in *AI Engineering Genesis — The Workbook* runs inside this rhythm: each learning phase is a Research work order, and its exit test is its gate.
 
 ### Day one
 
-The first day builds the firm's machinery, not a product. No product code is written on day one.
+The first day builds the machinery, not a product. No product code is written on day one.
 
 - Create the company repo with the layout above (ENG-1.1) and set up CI with the checks above, even while there is nothing for them to check.
-- Write DEC-001, the charter: what the firm builds, for whom, what it won't do, the monthly spend cap and the work-in-progress limits.
+- Write DEC-001: what you're building, for whom, what it won't do, the monthly spend cap and the work-in-progress limit.
 - Empty your head into the intake register: every idea gets one line and a score. Start none of them.
 - Promote the top-scoring item to WO-2026-001 and write headings 1 and 2 as far as you honestly can.
 - List the 15 people you'll ask for discovery interviews and send the first 5 requests (OPS-03).
@@ -378,7 +364,7 @@ The first day builds the firm's machinery, not a product. No product code is wri
 
 ### Worked example: WO-2026-001
 
-How a frozen work order reads. The product is Gremlin's first AI component. The thresholds are illustrative and get replaced by what discovery finds.
+How a frozen work order reads. The product is a first AI component. The thresholds are illustrative and get replaced by what discovery finds.
 
 - **3 · Hypothesis:** if a hiring manager gets a role-specific work sample generated from their job description in under 5 minutes, at least 6 of 10 pilot managers will send one to a real candidate within 14 days.
 - **4 · Baseline:** the manager writes the task by hand (time measured in discovery), and a generic template library. Both are scored on the same 50 job descriptions.
@@ -403,11 +389,11 @@ How a frozen work order reads. The product is Gremlin's first AI component. The 
 | CMP-005 | Quality scorer for the eval suite | Code first, judge for what code can't score |
 | — | Send to a candidate | The accountable person during the pilot; the manager after launch |
 
-From here the work follows the SOPs in order: OPS-03, OPS-04, ENG-9.1 to ENG-9.3, OPS-05 to OPS-07, then gate G5. Every product the firm makes starts the same way.
+From here the work follows the SOPs in order: OPS-03, OPS-04, ENG-9.1 to ENG-9.3, OPS-05 to OPS-07, then gate G5. Every product starts the same way.
 
 ## Part A · Operating SOPs
 
-Seventeen operating SOPs run the firm. OPS-01 to OPS-13 move every piece of work from a raw request to a shipped, measured result. They are the firm's assembly line: whatever is being built, the work enters through OPS-02, is shaped by OPS-03 to OPS-06, is executed through OPS-07 and the engineering SOPs, and closes through OPS-08. Client work adds three: OPS-11 to agree it, OPS-12 to protect the client's data throughout, and OPS-13 to hand it over and leave. Four commercial SOPs win and keep the money: OPS-14 fills and closes the sales pipeline, OPS-15 sets prices, OPS-16 tracks unit economics and cash, and OPS-17 keeps and grows accounts.
+Ten operating SOPs move every piece of work from a raw idea to a shipped, measured result. Whatever is being built, the work enters through OPS-02, is shaped by OPS-03 to OPS-06, is executed through OPS-07 and the engineering SOPs, and closes through OPS-08. OPS-09 and OPS-10 keep the system honest. (The client and commercial SOPs, OPS-11 to OPS-17, were moved to `unsorted/firm-operations-sop.md` at the repo root.)
 
 | SOP | Name | Runs |
 | --- | --- | --- |
@@ -421,13 +407,6 @@ Seventeen operating SOPs run the firm. OPS-01 to OPS-13 move every piece of work
 | OPS-08 | Ship and learn (the feedback ratchet) | After every release |
 | OPS-09 | Change an SOP | When an SOP proves wrong or a better method appears |
 | OPS-10 | Weekly review | Every Friday |
-| OPS-11 | Qualify and scope a client pilot | Before any client work is agreed |
-| OPS-12 | Handle client data | Whenever client data touches a firm system |
-| OPS-13 | Hand over and exit an engagement | At pilot acceptance, production handover, or early exit |
-| OPS-14 | Run the sales pipeline | Continuously; every open deal updated each Friday |
-| OPS-15 | Set and change prices | A new line, a cost change over 20%, each quarter, or a discount request |
-| OPS-16 | Track unit economics and cash | Weekly for cash; monthly for the full report |
-| OPS-17 | Keep and grow accounts | From signature, for as long as the customer pays |
 
 ### OPS-01 · Daily operating loop
 
@@ -456,7 +435,7 @@ Seventeen operating SOPs run the firm. OPS-01 to OPS-13 move every piece of work
 | --- | --- | --- | --- |
 | 1 | Add a row to the intake register: date, source, the problem in one line, a link to the raw evidence | The row exists and its evidence link opens | Register row |
 | 2 | Classify the type: Product, Feature, Component, Research, Incident or Maintenance | Exactly one type is set; an Incident has already been routed to ENG-10.6 | Type column |
-| 3 | Score it 1–5 on pain, frequency, evidence of demand, fit with the firm's focus, and effort | All five scores are filled in | Score columns |
+| 3 | Score it 1–5 on pain, frequency, evidence of demand, fit with your focus, and effort | All five scores are filled in | Score columns |
 | 4 | Decide in the weekly review (OPS-10), never on the day it arrives: promote, park or reject | The decision has a written reason | Decision column |
 | 5 | If promoted, create a work order from the template and open its folder | `work/WO-YYYY-NNN.md` exists and is linked from the register | Work-order file |
 
@@ -539,7 +518,7 @@ Seventeen operating SOPs run the firm. OPS-01 to OPS-13 move every piece of work
 
 ### OPS-08 · Ship and learn (the feedback ratchet)
 
-**Purpose:** make every release leave the system permanently better, so lessons don't evaporate into dashboards nobody reads. A ratchet only turns one way: each lesson becomes a new test, rule or SOP fix, so the firm never has to learn it twice.
+**Purpose:** make every release leave the system permanently better, so lessons don't evaporate into dashboards nobody reads. A ratchet only turns one way: each lesson becomes a new test, rule or SOP fix, so you never have to learn it twice.
 
 | # | Do | Verify before the next step | Evidence |
 | --- | --- | --- | --- |
@@ -565,237 +544,20 @@ Seventeen operating SOPs run the firm. OPS-01 to OPS-13 move every piece of work
 
 ### OPS-10 · Weekly review
 
-**When:** Friday, 90 minutes. **Purpose:** keep the whole system honest once a week.
+**When:** Friday, 60 minutes. **Purpose:** keep the whole system honest once a week.
 
 | # | Do | Verify before the next step | Evidence |
 | --- | --- | --- | --- |
 | 1 | Triage the intake register (OPS-02 step 4) | Every new row has a decision | Register |
 | 2 | Check every active work order against its gate and time-box | Each one is on track, or has a decision (extend, cut, kill) | Board notes |
 | 3 | Read the dashboards and a sample of 20 production traces | Anomalies are logged as intake rows or incidents | Review sheet |
-| 4 | Compare spend with budget per product, and read the weekly money report: cash, runway, bookings and pipeline coverage (OPS-16 step 7, OPS-14 step 8) | Variance is explained, or a cost action is opened. Runway under 6 months or pipeline coverage under 3× gets an action this week | Budget line |
+| 4 | Compare model and compute spend with the budget in each work order | Variance is explained, or a cost action is opened | Budget line |
 | 5 | Review the week's evidence-registry verdicts and SOP changes | Nothing is pending without an owner | Registry |
 | 6 | Set next week's three priorities | Three items, each with its SOP and target step | Weekly note |
 
-### OPS-11 · Qualify and scope a client pilot
-
-**Purpose:** decide whether a client problem is worth a paid pilot, and sign a scope the firm can deliver and measure. Two contracts come up throughout: the SOW (statement of work: what the firm will deliver, by when, how each deliverable is tested and what it costs) and the DPA (data processing agreement: what the firm may do with the client's data and how it must protect it).
-
-**Use when:** a client asks for an AI system, or an OPS-02 item is promoted to a client engagement. **Not for internal product items:** those go through OPS-03.
-
-**Inputs:** a promoted intake row, a named client sponsor, and the discovery artifacts (OPS-03) and non-AI baseline (OPS-04) if they exist.
-
-| # | Do | Verify before the next step | Evidence |
-| --- | --- | --- | --- |
-| 1 | Write the qualification note: client, sponsor, problem, the one decision the AI changes, and the budget owner | Sponsor and budget owner are named people, not "the team" | `qualification.md` |
-| 2 | Run the go/no-go screen: (a) data access exists or is promised in writing; (b) a measurable baseline exists; (c) the task can be delivered in 6 weeks or less; (d) no prohibited use under the ENG-11.5 risk classification | All four are yes with evidence, or the verdict is no-go with a reason | Screen table |
-| 3 | Set one success metric and threshold, using the non-AI baseline from OPS-04 | The threshold is a number, above baseline by a margin the client has agreed in writing | Work-order headings 5 and 6 |
-| 4 | Define the scope boundary: in-scope data sources, systems, users, languages, and explicit exclusions | A person outside the project restates the scope correctly in two sentences | `scope.md` |
-| 5 | Price with OPS-15, from the unit economics: cost per task (ENG-3.4 step 1) plus build hours plus infrastructure pass-through, plus a margin | Fee covers the cost model at forecast volume and clears the written margin floor | Pricing sheet |
-| 6 | Draft the SOW: deliverables, acceptance tests (the step 3 metric on a held-out set the client agreed), timeline, client responsibilities (data access, sign-off, review turnaround), change-request rule, payment milestones, termination | Every deliverable has a pass/fail acceptance test. If data is involved, the DPA from OPS-12 is drafted | SOW draft |
-| 7 | Get the SOW and the DPA signed | Both signed. No client data is accessed before signature | Signed copies in the engagement folder |
-| 8 | Open the engagement: work order, task board, client channel; link the signed SOW from the intake register | The register row links to the signed SOW | Register link |
-
-**Done when:** the SOW and DPA are signed, acceptance tests are written, and the work order is frozen and tagged (OPS-04).
-
-**Where it goes wrong**
-
-- **Pilot with no baseline.** The client can't tell whether it worked. Fix: step 3 happens before any build.
-- **Scope set by chat.** Scope creeps through messages. Fix: the change-request rule in the SOW, applied every time.
-- **"We'll sort the data later."** Fix: no-go at step 2 unless access is in writing.
-- **Underpricing to win.** Fix: the margin floor in step 5. Discounts need an explicit decision in the weekly review (OPS-10).
-
-### OPS-12 · Handle client data
-
-**Purpose:** keep each client's data inside agreed boundaries from first access to deletion, and be able to prove it.
-
-**Use when:** any client data touches a firm system, model, log, eval set or backup. Applies to people and agents alike.
-
-**Inputs:** the signed SOW, the client's data classification list, the firm's data register.
-
-| # | Do | Verify before the next step | Evidence |
-| --- | --- | --- | --- |
-| 1 | Classify the data: personal (including special categories), confidential business, public. Record which classes the pilot touches | Every field in a sample of 50 records has a class | Data classification sheet |
-| 2 | Map the flow: entry points, every store, every processor (model APIs, vector stores, logs, eval sets, backups), and the region of each | Every processor appears in the data map and in the gateway config (ENG-10.1) | Data map |
-| 3 | Sign the DPA: the firm's role (processor or controller), sub-processor list, security measures, breach notice window, audit rights, return and deletion terms | The sub-processor list matches the data map exactly | Signed DPA |
-| 4 | Choose the deployment location to meet residency requirements: client VPC, firm region, or a model API. For APIs, check and record the provider's data-use, training and retention terms, with the date checked | Residency is written in the data map. Provider terms are recorded and dated | Residency note |
-| 5 | Minimise before data leaves the client's boundary. Use masked or synthetic data for development and evals | A PII scan of 100 sampled dev records finds nothing it should not | Scan log |
-| 6 | Control access: named accounts, least privilege, keys in the vault, access logged, reviewed monthly | The access list matches the project roster. A removed person's access fails in a test | Access review |
-| 7 | Log without leaking: prompts and traces stored under retention, with PII redacted (ENG-10.2) | Seeded PII in a test request does not appear in stored logs | Redaction test |
-| 8 | Record which laws apply and the duty each creates: India's DPDP Act 2023 and its rules where they apply, plus the client's jurisdiction (for example GDPR or UK GDPR). Check current status before relying on it. Refer any cross-border transfer question to counsel | A dated note names each law and its duty | Compliance note in the compliance file (ENG-11.5) |
-| 9 | Set the incident path: breach notice to the client within the DPA window, ENG-10.6 for response, and the regulator deadline tracked where one applies (72 hours under GDPR) | Contact list is current. A tabletop drill is run once per pilot | Drill log |
-| 10 | At engagement end, return or delete data per the DPA: purge backups, vector indexes, eval sets and logs on the agreed schedule | A search of every store in the data map finds no client records after deletion | Deletion certificate and search log |
-
-**Done when:** the DPA is signed, the data map is complete, the access review is clean, and deletion is certified at engagement end (or the retention clause is recorded as the exception).
-
-**Where it goes wrong**
-
-- **Sub-processor missing from the map.** A logging SaaS nobody listed. Fix: step 2 is checked against the gateway config.
-- **Client data in a notebook or personal drive.** Fix: client data lives only in the stores listed in the data map (step 2); anything else is an incident.
-- **Provider trains on client data by default.** Fix: step 4 records the provider's terms before any data is sent.
-- **Deletion misses backups and indexes.** Fix: step 10's search covers every store in the map.
-
-### OPS-13 · Hand over and exit an engagement
-
-**Purpose:** transfer a working system to the client's team so it runs without the firm, then close the engagement cleanly.
-
-**Use when:** a pilot is accepted, a production system is handed over, or an engagement ends early.
-
-**Inputs:** the acceptance tests from the SOW, the signed DPA, the handoff packet format from OPS-01.
-
-| # | Do | Verify before the next step | Evidence |
-| --- | --- | --- | --- |
-| 1 | Confirm acceptance: run each acceptance test on the frozen held-out set and record the results | Every test has a pass/fail result with its run ID | Acceptance report |
-| 2 | Write the runbook: deploy, roll back, rotate keys, add a document, run evals, read the dashboards, what each alert means and who owns it | A client engineer not on the project completes the three listed tasks in staging without asking for help | Runbook and walkthrough log |
-| 3 | Transfer assets: repos, adapters and their registry entries, prompts, eval sets, dashboards and configs, moved into the client's accounts where possible | The client can pull and deploy each artifact. A rollback works without any firm-held copy | Asset transfer checklist |
-| 4 | Transfer access: client admins take owner rights; firm accounts are removed or reduced to read-only on an agreed date | A firm account attempting a production write fails | Access change log |
-| 5 | Train: at least two sessions, one for operators (runbook, alerts, incident drill) and one for the team that maintains the eval set | Each trainee completes a drill: inject a fault and recover, or add a golden-set case and run the eval | Attendance and drill results |
-| 6 | Hand over the operating model: monitoring plan, review cadence (FinOps, eval revalidation, compliance review), and an owner for each recurring task | The client signs the owner matrix, and every recurring task has a named owner | Owner matrix |
-| 7 | Set warranty and support terms: defect window, response times by severity, exclusions | Terms are in a signed SOW addendum | Signed addendum |
-| 8 | Close the data: run OPS-12 step 10 on data the firm no longer needs, and keep only what the contract allows | The deletion certificate is filed | Certificate |
-| 9 | Close the record: write a close-out review (what worked, what failed, what changes) and table it at the next weekly review (OPS-10); open an OPS-09 change for any process lesson; add to the golden set any case that exposes a new failure type (ENG-9.2); get written permission before using the client as a reference or case study | The case study is approved by the client before any publication | Close-out note and approval |
-
-**Done when:** the client has run the system with its own people through one full review cycle, firm access is removed, and the close-out note is filed.
-
-**Where it goes wrong**
-
-- **Runbook written from memory and never tested.** Fix: step 2's walkthrough by someone outside the team.
-- **Adapters and prompts live only in the firm's account.** Fix: step 3's rollback test.
-- **Client gets the system but not the eval set, so quality quietly drifts.** Fix: step 5's drill and step 6's owner matrix.
-- **Firm keeps admin rights "just in case."** Fix: step 4's write-attempt test, run at the handover date.
-
-### Commercial SOPs: winning and keeping the money
-
-**The idea.** OPS-01 to OPS-13 make sure the firm builds and delivers well. None of that matters unless people pay, keep paying and pay more than the work costs. Four SOPs cover the money side. OPS-14 finds and closes buyers. OPS-15 sets prices from what the work costs and what it's worth to the customer. OPS-16 checks, every month, that each product and each engagement actually makes money and that there's enough cash to keep going. OPS-17 keeps customers and grows them. The same rules apply as everywhere else in this manual: every number is written down before it's acted on, every stage has a check, and a decision is made from evidence, not from how a call felt.
-
-The targets below (margins, payback, runway, discount limits) are the firm's starting targets. They're recorded in a decision record (DEC-pricing) and changed only through the weekly or quarterly review, never mid-deal.
-
-### OPS-14 · Run the sales pipeline
-
-**Purpose:** turn strangers into paying customers through a written, measured sequence, so revenue is predictable and every lost deal teaches something.
-
-**Use when:** looking for new customers for a product, or for new client engagements. **Hand-off:** client engagements leave this SOP at the Qualified stage and continue in OPS-11; product subscriptions stay here until signed.
-
-**Inputs:** the product lines and what each sells (Part C), the current price list (OPS-15), and the pipeline file `sales/pipeline.csv` (one row per deal: account, buyer, stage, value, next step, next-step date, source, lost reason).
-
-**Pipeline stages:** Target → Contacted → Discovery done → Qualified → Proposal sent → Signed, or Lost (with a reason). A deal moves only when the stage's evidence exists, never on a feeling.
-
-| # | Do | Verify before the next step | Evidence |
-| --- | --- | --- | --- |
-| 1 | Write the ideal customer profile (ICP): industry, company size, hiring volume, the buyer's role, the event that makes them look for help, and at least three disqualifiers | Someone else can sort ten companies into fit or no-fit using only the ICP | DEC-ICP |
-| 2 | Build a target list of 50 accounts that match the ICP, each with a named buyer and the reason they match | Every row has a person's name and a stated reason, not just a company | Pipeline rows at Target |
-| 3 | Contact 10 targets a week with a short message tied to their specific trigger (a job posting, a funding round, a hiring spike) | Each contact is logged with its date and a next-step date | Pipeline rows at Contacted |
-| 4 | Run a discovery call using OPS-03's questions: what they did last time, what it cost, what they use now. Capture who signs, the budget range and the timeline | The notes hold the pain in the buyer's own words, its cost, the signer, a budget range and a date | Interview log entry; row at Discovery done |
-| 5 | Qualify: score pain cost, budget, authority (the signer is involved), timing and ICP fit, 0–2 each | A score of 7 or more of 10 moves to Qualified; anything lower becomes Nurture or Lost, with the reason | Score in the row |
-| 6 | Client engagement: hand over to OPS-11 and stop here. Product: send a one-page proposal with the success metric, price from the OPS-15 list, start date and a 14-day expiry | The proposal price is on the list, or a discount is recorded under OPS-15 step 5 | Proposal file; row at Proposal sent |
-| 7 | Close: negotiate on scope, term length or payment timing before price. Get the order form or contract signed | Signature received; invoice raised; the account opened in OPS-17 | Signed order; row at Signed |
-| 8 | Every Friday before OPS-10, update every open deal | Every open deal has a next step and a date in the future. A deal with no movement for 14 days goes to Nurture or Lost | Pipeline snapshot |
-| 9 | Record why every lost deal was lost: price, timing, no real pain, competitor, no authority, or product gap | Every Lost row has one reason category and a sentence. Product gaps become intake rows (OPS-02) | Lost-reason tally |
-
-**Numbers to watch** (reported in OPS-10): pipeline coverage, meaning the value of qualified deals weighted by stage, divided by the quarter's revenue target (aim for at least 3×); conversion rate between each pair of stages; days from first contact to signature; win rate on proposals.
-
-**Done when:** this SOP runs continuously. Each week is done when step 8 is complete and the numbers are in the weekly note.
-
-**Lessons:** the course doesn't teach sales. Phase 14, lessons 47 and 48 (outcomes before output; discover the real workflow) apply to step 4.
-
-**Where it goes wrong**
-
-- **Interest counted as pipeline.** "They loved the demo" isn't a stage. Fix: a deal moves only on the evidence in the step table.
-- **Selling to someone who can't buy.** Weeks with an enthusiastic user who has no budget. Fix: the authority score in step 5.
-- **Demo before discovery.** You pitch features they don't need. Fix: step 4 comes before any demo.
-- **Pipeline rot.** Dead deals inflate the forecast. Fix: the 14-day rule in step 8.
-- **Building custom work to win a deal.** Fix: custom work only through OPS-11, priced and scoped.
-
-### OPS-15 · Set and change prices
-
-**Purpose:** set prices that cover the cost with a healthy margin, track the value the customer gets, and stay the same for everyone in the same situation.
-
-**Use when:** a new product or service line is offered, a cost changes by more than 20%, a quarterly review calls for it, or someone asks for a discount.
-
-**Inputs:** the cost-to-serve figures from OPS-16, the value numbers from discovery (OPS-03), and DEC-pricing.
-
-| # | Do | Verify before the next step | Evidence |
-| --- | --- | --- | --- |
-| 1 | Build the cost model for one unit sold. Product: model cost per task (ENG-3.4), infrastructure, support time and payment fees. Service: hours × loaded hourly cost (pay plus overheads), plus pass-through costs | Every line comes from traces, invoices or timesheets, not guesses, and is dated | `finance/cost-model` |
-| 2 | Measure the value to the customer from at least three customers' own numbers: hours saved × their hourly cost, or the cost of a bad hire avoided | Each figure cites an interview log entry | Value sheet |
-| 3 | Set the price between cost and value: price ≥ cost ÷ (1 − target gross margin), and aim for 10–30% of the value created. Starting gross-margin floors: products 70%, services 40% | The price clears the margin floor at the forecast volume and sits below the value | Pricing sheet |
-| 4 | Choose the pricing unit: something the customer can count and forecast, and that grows with the value they get (per assessed candidate, per seat, per document). Never per token | The customer can predict next month's bill from their own plans | Price list draft |
-| 5 | Write the price list and the discount rules. Discounts are allowed only for longer terms, prepayment, volume, or a design partner (an early customer who gets a lower price in exchange for feedback and a case study). Any discount above 15%, or any other reason, needs a decision in OPS-10 | The rules fit on one page and every discount type has a cap | DEC-pricing; price list |
-| 6 | Test the price on the next five qualified prospects (OPS-14) | If nearly every deal is won with no price objection, the price is probably too low: raise it. If deals are lost on price, check first that the value was proven | Lost-reason tally; win rate |
-| 7 | Review prices every quarter. Give existing customers 60 days' notice of any increase | The quarterly strategy record shows the decision and the date | Strategy record |
-
-**Done when:** every product and service has a dated price, a cost model showing it clears the margin floor, and written discount rules.
-
-**Lessons:** none in the course. ENG-3.4 (cost per task) and Phase 17 (FinOps) supply step 1's numbers.
-
-**Where it goes wrong**
-
-- **Pricing from cost alone.** You leave most of the value on the table. Fix: step 2's value numbers.
-- **Per-token pricing.** The customer can't forecast the bill, and the firm carries model price changes. Fix: step 4.
-- **One-off discounts.** Every customer pays a different price and every renewal becomes a negotiation. Fix: step 5's rules.
-- **Never raising prices.** Costs and value grow while the price stays still. Fix: step 7.
-
-### OPS-16 · Track unit economics and cash
-
-**Purpose:** know, every month, which products, engagements and customers make money, what it costs to win a customer, and how long the cash lasts.
-
-**Use when:** monthly, at the first-Monday review, and weekly for cash.
-
-**Inputs:** bank and invoicing records, the gateway's cost tags per customer (ENG-10.1), timesheets, and the pipeline (OPS-14).
-
-| # | Do | Verify before the next step | Evidence |
-| --- | --- | --- | --- |
-| 1 | Keep the money ledger: every invoice, payment and cost tagged by product line, engagement or customer | No more than 5% of costs are untagged | `finance/ledger` |
-| 2 | Close the month: revenue, cost of delivery (cost to serve) and gross margin for each product line and each engagement | Totals match the bank account to within 1% | Monthly close sheet |
-| 3 | Compute per-customer economics: revenue, cost to serve (model, infrastructure, support hours) and gross margin | Every customer below the margin floor is listed with an action: reprice, cut cost or end | Customer economics sheet |
-| 4 | Compute what it costs to win a customer (CAC): sales and marketing spend, plus founder selling hours × the loaded hourly cost, divided by new customers. Then payback: CAC ÷ monthly gross margin per customer | Payback is 12 months or less for products. Longer payback gets a decision in OPS-10 | CAC and payback lines |
-| 5 | Services: utilisation (billable hours ÷ available hours) and effective rate (fee ÷ hours actually worked) for each engagement, against the rate planned in OPS-11 | An engagement more than 20% over its hours triggers a review of how OPS-11 estimated it | Engagement sheet |
-| 6 | Cash: runway (cash ÷ monthly net burn, which is money out minus money in) and a 13-week cash forecast, updated weekly | Runway is at least 6 months. Below that, OPS-10 records a cost or revenue action that week | Cash forecast |
-| 7 | Publish the money report: weekly (cash, runway, bookings, pipeline coverage) into OPS-10; monthly (margins, CAC, payback, retention, product-versus-services mix) into the monthly review | Every metric below its floor has an owner and a decision | Money report |
-
-**Done when:** the monthly report is filed and every metric below its floor has an owner and a decision.
-
-**Lessons:** Phase 17, lessons 14 to 16 (cost and FinOps) for step 1's model costs; the course covers no other finance.
-
-**Where it goes wrong**
-
-- **Revenue without margin.** Growth that loses money on every customer. Fix: step 3, per customer.
-- **Founder time treated as free.** Sales and delivery look cheap because your hours aren't counted. Fix: loaded hourly cost in steps 4 and 5.
-- **Cash surprises.** Profitable on paper while unpaid invoices drain the bank. Fix: step 6's weekly forecast.
-- **Services quietly subsidising the product, or the reverse.** Fix: separate lines per product and engagement in step 2.
-
-### OPS-17 · Keep and grow accounts
-
-**Purpose:** make sure every customer gets value fast, stays, and buys more, because keeping a customer costs far less than winning a new one.
-
-**Use when:** a deal is signed (OPS-14 step 7) or an engagement is accepted (OPS-13), and from then on for as long as the customer pays.
-
-**Inputs:** the signed contract, the success metric agreed in the proposal or SOW, and the account file `accounts/<customer>.md` (sponsor, contract dates, success metric, health history).
-
-| # | Do | Verify before the next step | Evidence |
-| --- | --- | --- | --- |
-| 1 | Define first value for the account (for example, the first candidate assessed with a rubric the manager trusts) and get the customer there within 14 days of signature | The first-value date is recorded | Account file |
-| 2 | Score account health every month: usage against what was bought, quality complaints, sponsor engagement, on-time payment. Green, amber or red | Every amber or red account has an action and a date | Health table |
-| 3 | Hold a quarterly business review with the sponsor: their results against their baseline, taken from the eval reports and traces, and the next goals | The sponsor confirms the numbers in writing | Review note |
-| 4 | Start each renewal 90 days before the term ends, with a renewal proposal built from step 3's results | The proposal is sent at least 60 days before the end date | Renewal proposal |
-| 5 | Look for expansion at every review: another team, another role family, another product line | Every real opportunity is opened as a deal in OPS-14 | Pipeline row |
-| 6 | When a customer leaves, hold an exit interview and record the reason (no value, price, champion left, budget cut, product gap, competitor) | The reason is in the account file; product gaps become intake rows (OPS-02) | Churn log |
-
-**Numbers to watch** (in OPS-16): logo churn (share of customers lost in the period); net revenue retention (revenue this year from last year's customers, divided by their revenue last year, so expansion counts and churn subtracts; aim above 100%); time to first value.
-
-**Done when:** every account has a health colour, a named sponsor, a renewal date and its next review date.
-
-**Lessons:** none in the course.
-
-**Where it goes wrong**
-
-- **Silence after signature.** The customer never reaches value and quietly doesn't renew. Fix: step 1's 14-day target.
-- **Single champion.** The sponsor leaves and the account goes with them. Fix: step 3 includes at least one other stakeholder.
-- **Renewal as a surprise.** Fix: step 4's 90-day start.
-- **Churn without a lesson.** Fix: step 6 feeds intake.
-
 ## Part B · Engineering SOPs
 
-Part B is written the way the trading manuals were. Each area opens by explaining the idea in plain words: what the thing is, why the firm builds it this way, and what goes wrong otherwise. Then come the SOPs, step by step, each step with the check that must pass before the next. Each area closes with the failures to watch for.
+Part B is written the way the trading manuals were. Each area opens by explaining the idea in plain words: what the thing is, why it's built this way, and what goes wrong otherwise. Then come the SOPs, step by step, each step with the check that must pass before the next. Each area closes with the failures to watch for.
 
 Read an area's explanation once before running its SOPs for the first time. After that, the step tables are enough.
 
@@ -823,9 +585,9 @@ Phase 19 (the capstones) isn't an area of its own. Its tracks are worked example
 
 The worst AI bugs don't crash. A pipeline trains on garbage and reports a beautiful loss curve; a prompt change silently shifts every answer; an experiment can't be reproduced because nobody recorded which data or which library version it used. Almost all of these trace back to the environment, not the model.
 
-So the firm treats its environment as the first product. Every project starts from the same template: pinned dependencies, version control, containers, tests and CI from the first commit. Keys, compute and data each have an owner and a ledger. Notebooks are the lab bench, where ideas are tried. Anything that works moves into tested `.py` modules before anyone depends on it.
+So treat its environment as the first product. Every project starts from the same template: pinned dependencies, version control, containers, tests and CI from the first commit. Keys, compute and data each have an owner and a ledger. Notebooks are the lab bench, where ideas are tried. Anything that works moves into tested `.py` modules before anyone depends on it.
 
-The same discipline applies to learning. Each new technique the firm adopts is learned to a working standard, meaning it has been built once, tested and written up, before it touches a product.
+The same discipline applies to learning. Each new technique you adopt is learned to a working standard, meaning it has been built once, tested and written up, before it touches a product.
 
 ### ENG-1.1 · Set up a project
 
@@ -833,7 +595,7 @@ The same discipline applies to learning. Each new technique the firm adopts is l
 
 | # | Do | Verify before the next step | Evidence |
 | --- | --- | --- | --- |
-| 1 | Create the repo from the firm template (layout in the AI Engineering Manual, section 7). Add the README, licence and `.gitignore` | `git status` is clean and the remote exists | First commit |
+| 1 | Create the repo from the project template (layout in the AI Engineering Manual, section 7). Add the README, licence and `.gitignore` | `git status` is clean and the remote exists | First commit |
 | 2 | Create the Python environment with uv. Pin every dependency in the lockfile | A fresh clone plus `uv sync` reproduces the environment on another machine or container | Lockfile |
 | 3 | Add ruff, the type checker, pytest and pre-commit. Write one passing test | `pre-commit run --all-files` and `pytest` both pass | CI log |
 | 4 | Add the Dockerfile. Build the image and run the tests inside it | Tests pass inside the container | Build log |
@@ -858,7 +620,7 @@ The same discipline applies to learning. Each new technique the firm adopts is l
 
 ### ENG-1.3 · Learn a new technique to a working standard
 
-**Use when:** the firm needs a capability nobody has built before (a new retrieval method, a new agent pattern, a model architecture).
+**Use when:** you need a capability nobody has built before (a new retrieval method, a new agent pattern, a model architecture).
 
 | # | Do | Verify before the next step | Evidence |
 | --- | --- | --- | --- |
@@ -883,7 +645,7 @@ The same discipline applies to learning. Each new technique the firm adopts is l
 
 A model is only as good as the way you measure it, and the measurement is only as good as the data. Most failed AI projects don't fail on model choice. They fail on data that leaks the answer, splits that mix the future into the past, labels nobody checked, or a test set that quietly became a training set.
 
-Classical machine learning earns its place in an AI-native firm for two reasons. First, it supplies the **baseline**: a logistic regression, a gradient-boosted tree or plain TF-IDF often solves a well-defined task cheaply, and every LLM design must beat it to justify its cost. Second, it supplies the **discipline**: honest splits, the right metric for imbalanced classes, and the knowledge that a deployed model fails without an error message as the world drifts away from its training data.
+Classical machine learning earns its place in AI engineering for two reasons. First, it supplies the **baseline**: a logistic regression, a gradient-boosted tree or plain TF-IDF often solves a well-defined task cheaply, and every LLM design must beat it to justify its cost. Second, it supplies the **discipline**: honest splits, the right metric for imbalanced classes, and the knowledge that a deployed model fails without an error message as the world drifts away from its training data.
 
 ### ENG-2.1 · Build a dataset
 
@@ -1006,9 +768,9 @@ Three ideas carry the whole area. **A prompt is a specification**, so it is writ
 
 ### The idea
 
-A model knows what it was trained on and nothing about the firm's documents, its customers or last week's decisions. Retrieval closes that gap: find the right passages at the moment of the question and put them in front of the model, with citations. But retrieval is a search problem before it is an AI problem, and most failures are search failures. The right passage was never chunked properly, never indexed, or ranked eleventh when only ten were shown.
+A model knows what it was trained on and nothing about your documents, your users or last week's decisions. Retrieval closes that gap: find the right passages at the moment of the question and put them in front of the model, with citations. But retrieval is a search problem before it is an AI problem, and most failures are search failures. The right passage was never chunked properly, never indexed, or ranked eleventh when only ten were shown.
 
-The firm builds retrieval in a fixed order. First, **type the knowledge**, because not everything belongs in a search index: rules belong in tested code and facts in dated records, as *Knowledge Engineering for Agents* explains. Second, **build hybrid search**: keyword search (BM25) is precise but brittle, dense embeddings cast a wide net but miss exact terms, and the combination is the default. Third, **rerank and measure**. Retrieval and answer quality are scored separately, so a bad answer can be traced to its cause. How documents are chunked matters about as much as which embedding model is used, so chunking is tested, not assumed.
+Build retrieval in a fixed order. First, **type the knowledge**, because not everything belongs in a search index: rules belong in tested code and facts in dated records, as *Knowledge Engineering for Agents* explains. Second, **build hybrid search**: keyword search (BM25) is precise but brittle, dense embeddings cast a wide net but miss exact terms, and the combination is the default. Third, **rerank and measure**. Retrieval and answer quality are scored separately, so a bad answer can be traced to its cause. How documents are chunked matters about as much as which embedding model is used, so chunking is tested, not assumed.
 
 ### ENG-4.1 · Type the knowledge
 
@@ -1140,7 +902,7 @@ An agent is a model in a loop: it decides the next step, calls a tool, reads the
 
 Agents in production do not run in `while True`. Every model call and tool call is a step that is checkpointed, retried and replayable, so a crash resumes from the last good state rather than starting over or, worse, repeating a side effect. State lives outside the model (a state file, a task board, a database row), and the context window is treated as a cache that can be rebuilt from that state.
 
-Autonomy is granted, not assumed. The firm runs a permission ladder: read-only, propose, act with approval, act within a budget. Every agent has a cost governor, a kill switch held outside its own edit surface, and propose-then-commit for anything irreversible. More agents is the last resort, not the first: add a second agent only when one agent measurably hits a wall (context, specialisation or parallelism), and measure that the team beats the single agent on the same eval.
+Autonomy is granted, not assumed. Use a permission ladder: read-only, propose, act with approval, act within a budget. Every agent has a cost governor, a kill switch held outside its own edit surface, and propose-then-commit for anything irreversible. More agents is the last resort, not the first: add a second agent only when one agent measurably hits a wall (context, specialisation or parallelism), and measure that the team beats the single agent on the same eval.
 
 ### ENG-6.1 · Choose workflow or agent
 
@@ -1378,7 +1140,7 @@ Evaluate each modality on its own terms: field-level accuracy for documents, wor
 
 ### ENG-8.4 · Use generative media
 
-**Use when:** a product or the firm creates images, audio or video.
+**Use when:** a product creates images, audio or video.
 
 | # | Do | Verify before the next step | Evidence |
 | --- | --- | --- | --- |
@@ -1405,7 +1167,7 @@ Evaluate each modality on its own terms: field-level accuracy for documents, wor
 
 ### The idea
 
-Evaluation is how the firm knows anything about its products. Without it, every change is a guess and every demo is an anecdote. An eval is a frozen set of real inputs, a definition of a good output, a way to score it, and a number with a confidence interval. It is built before the feature, run on every change, and read by a person who looks at the failures, not just the score.
+Evaluation is how you know anything about your products. Without it, every change is a guess and every demo is an anecdote. An eval is a frozen set of real inputs, a definition of a good output, a way to score it, and a number with a confidence interval. It is built before the feature, run on every change, and read by a person who looks at the failures, not just the score.
 
 Start from errors, not from metrics. Read real outputs, write down what went wrong in plain words, group those notes into failure types and count them. The failure types tell you what to measure. Generic metrics chosen up front (fluency, helpfulness) measure things nobody asked about and miss the failures that cost money.
 
@@ -1504,7 +1266,7 @@ Cost is a product metric. Tokens per task, cost per successful task and cost per
 
 ### ENG-10.1 · Set up the model gateway
 
-**Use when:** once per firm, before the first product ships; revisit when adding a provider.
+**Use when:** once per project, before the first product ships; revisit when adding a provider.
 
 | # | Do | Verify before the next step | Evidence |
 | --- | --- | --- | --- |
@@ -1606,7 +1368,7 @@ Cost is a product metric. Tokens per task, cost per successful task and cost per
 
 A model reads untrusted text and can be talked into things. Anything it reads (a web page, an email, a CV, a tool result) can carry instructions, and anything it can do (send, pay, delete, fetch a URL) can be turned against you. The defence is architectural, not a better system prompt: limit what the model can do, separate trusted instructions from untrusted data, put code and humans between the model and every consequential action, and assume some attacks will get through.
 
-Fairness is a measurement, not a value statement. If a product scores, ranks or decides about people, the firm measures outcomes by group, picks the fairness criterion that fits the use, writes down why, and blocks release when the gap exceeds the limit. In hiring, credit, education, essential services and similar areas the EU AI Act treats systems as high-risk, which brings risk management, data governance, logging, human oversight, accuracy and documentation duties. GDPR applies to any personal data, whatever the risk class.
+Fairness is a measurement, not a value statement. If a product scores, ranks or decides about people, you measure outcomes by group, pick the fairness criterion that fits the use, write down why, and block release when the gap exceeds the limit. In hiring, credit, education, essential services and similar areas the EU AI Act treats systems as high-risk, which brings risk management, data governance, logging, human oversight, accuracy and documentation duties. GDPR applies to any personal data, whatever the risk class.
 
 Compliance is a file, kept as you go, not a project before an audit. Every product has a compliance file with its risk class, data map, model and system cards, eval and bias results, red-team results, human-oversight design and incident log. Each SOP in this manual already produces most of that evidence; this area makes sure it is collected and kept current.
 
@@ -1626,7 +1388,7 @@ Compliance is a file, kept as you go, not a project before an audit. Every produ
 
 ### ENG-11.2 · Defend against prompt injection
 
-**Use when:** any model reads content not written by the firm or the current user.
+**Use when:** any model reads content not written by you or the current user.
 
 | # | Do | Verify before the next step | Evidence |
 | --- | --- | --- | --- |
@@ -1694,79 +1456,3 @@ Compliance is a file, kept as you go, not a project before an audit. Every produ
 - Removing a protected attribute and calling it fair. Fix: test proxies with counterfactual pairs.
 - Compliance assembled the week before an audit. Fix: a living file fed by the run folders of every SOP.
 
-## Part C · Product lines, build order and the two flows
-
-### The idea
-
-The firm sells products and services. Both run on the same platform, the same stages (S0–S7) and the same gates (G0–G6). What differs is how work enters, who owns the outcome and how it ends. Parts A and B say how to do each step. This part says what we are building toward and in what order, so every work order can be traced to a product line or a paid engagement. Lessons from the Build Map earn their place only by shipping inside one of these lines or the platform they share.
-
-### C.1 The two flows
-
-|  | Product flow (Gremlin) | Client-engagement flow |
-| --- | --- | --- |
-| Enters through | Intake register (OPS-02) | Scoping and pricing (OPS-11) |
-| Proves demand with | Discovery and baseline (OPS-03/OPS-04) | A signed pilot or statement of work (OPS-11) |
-| Runs through | S0–S7, gates G0–G6 | S1–S6 and their gates, with client-data handling (OPS-12) throughout |
-| Ends with | Release and operation (OPS-08), then the weekly review (OPS-10) | Acceptance and close-out (OPS-13), then the weekly review (OPS-10) |
-| Owner of the outcome | The firm | The client accepts; the firm warrants what it delivered |
-| Build Map priority column | Gremlin | Client work |
-| Returns to the other flow | Product lines are the starting point for every engagement | Anything reusable goes back into a product line at close-out |
-
-A work order belongs to exactly one flow. Fill in the Flow line of the work order with the flow and the product line (Part 0, work order template). If a client engagement produces something the product needs, open a separate product work order for it; do not ship product changes on a client's budget or timeline.
-
-### C.2 Product lines
-
-The demand column is a claim to test, not a finding. Desk research cannot tell you whether a hiring team will pay; five discovery interviews and twenty real artifacts (OPS-03) can, and a signed pilot (OPS-11) proves it. No line moves past G1 on desk research alone.
-
-| Line | What it does | Lesson clusters it needs | SOPs that build it | Risk class | Demand claim to prove (OPS-03, then OPS-11) |
-| --- | --- | --- | --- | --- | --- |
-| **P0 · Platform** (internal) | Gateway, tracing, eval runner, safety gate, agent runtime. Every product runs on it | Phase 13 (tools, MCP, gateways); Phase 17 (gateways, observability, release, FinOps); Phase 19 agent-harness, eval and safety tracks | ENG-10.1, ENG-10.2, ENG-9.4, ENG-11.2, ENG-6.3 | Internal | None: it is a cost of doing business. Build only the minimum each product needs |
-| **P1 · Interview kit** | Turns a role brief into competencies, structured questions and scoring anchors. Humans interview and score | Phase 11 (prompting, structured outputs); Phase 05 (NLP basics); Phase 14 workflow patterns | ENG-3.1 to ENG-3.3, ENG-6.2, ENG-9.1 to ENG-9.4 | Lower: the AI drafts, people decide. Check it stays out of candidate evaluation | Hiring managers spend hours writing interview plans and would pay to cut that while making interviews more consistent |
-| **P2 · Work-sample assessor** (Gremlin Assessor) | Scores candidates' written or case work against the P1 rubric, with quoted evidence for every score. A person makes the decision | Phase 11; Phase 05 (NLI, evaluation); Phase 14 (agent workbench); Phase 18 (bias and fairness, injection); Phase 19 eval and safety tracks | ENG-3, ENG-4.1, ENG-9.2 to ENG-9.3, ENG-11.1 to ENG-11.5, OPS-12 | High-risk under the EU AI Act (employment, Annex III); GDPR Article 22 applies to automated decisions | Teams drowning in take-home reviews would pay for consistent first-pass scoring they can audit |
-| **P3 · CV and portfolio reader** | Extracts a typed, cited profile from CVs and portfolios. Extraction only at first: no ranking or filtering | Phase 04 · 19 (OCR, documents); Phase 12 · 22–24 (document understanding, vision-native RAG); Phase 19 multimodal document QA | ENG-8.1, ENG-4.2, ENG-11.4 | High-risk once it filters or ranks; extraction feeding a human is the entry point | Recruiters re-key CV data into systems and would pay for clean, cited extraction |
-| **P4 · Hiring-manager assistant** | Answers questions over the firm's rubrics, policies and the client's interview notes, with citations | Phase 05 (retrieval, embeddings); Phase 11 (RAG); Phase 19 RAG track and production RAG chatbot | ENG-4.2, ENG-9.4, ENG-11.2 | Limited: transparency duties; avoid evaluating candidates through it | Managers ask the same policy and rubric questions repeatedly; recruiters' time is the cost |
-| **P5 · Code work-sample grader** | Runs engineering candidates' code in a sandbox and grades it with tests and a rubric | Phase 13 (tools, MCP); Phase 14 (agents, verification gates); Phase 19 coding-agent projects and code-execution metric | ENG-5.1, ENG-6.3, ENG-9.5, ENG-11.1 | High-risk (candidate evaluation) | Engineering teams pay today for take-home platforms; the claim is that AI grading with evidence beats them on reviewer time |
-| **Parked · Voice and video interview analysis** | Transcribes and summarises recorded interviews | Phase 06 (speech); Phase 12 (video) | ENG-8.3 | High-risk; emotion recognition in the workplace is prohibited under the EU AI Act, so never infer emotion or personality from voice or face | Not tested. Stays an intake-register option until a client asks |
-
-### C.3 Products and services
-
-Services are client engagements run through OPS-11 to OPS-13; products are the same capabilities sold repeatedly without a build per client. The two feed each other only if three rules hold:
-
-1. **Every engagement starts from the platform and a product line, never from a blank repo.** Custom work is configuration, data and integration on top of P0 to P5.
-2. **Every engagement returns something reusable.** At OPS-13 close-out, anything generic (a component, an eval case, a rubric pattern, a connector) goes back into the platform or a product line with a component card. An engagement that returns nothing is logged as such in the close-out note.
-3. **Services discover, products scale.** A need seen in three engagements becomes a product candidate in the intake register (OPS-02). A need seen once stays client-specific.
-
-| Line | Sold as a product | Sold as a service |
-| --- | --- | --- |
-| P0 · Platform | Not sold | Delivery base for every engagement; deployable into a client's cloud at handover |
-| P1 · Interview kit | Self-serve subscription | Rubric design workshops and tailored kits for a client's roles |
-| P2 · Work-sample assessor | Subscription per assessed candidate | Paid pilot (OPS-11), client-specific rubrics, validation and compliance file |
-| P3 · CV reader | API priced per document | Integration into the client's applicant tracking system |
-| P4 · Assistant | Seat subscription | Set-up over the client's own policies and notes |
-| P5 · Code grader | Subscription per assessment | Custom task libraries for a client's stack |
-
-Watch the mix in the monthly money report (OPS-16 step 7): share of revenue from products versus services, and hours of custom work per engagement. If custom hours rise engagement after engagement, the products are not absorbing what the services learn.
-
-### C.4 Build order
-
-The order follows three rules. Build what the next product needs from the platform, no more. Ship the lowest-risk product first, because it earns revenue and produces the rubrics and data the riskier products need. Never start a high-risk line until the compliance file (ENG-11.5) and the client-data SOP (OPS-12) are working on a lower-risk one. Client engagements may start at any stage, but only on lines whose stage has passed its exit check.
-
-| # | Do | Verify before the next step | Evidence |
-| --- | --- | --- | --- |
-| 0 · Foundations | Repo and workbench (ENG-1, OPS-07); gateway with pins, budgets and tags (ENG-10.1); tracing (ENG-10.2); eval runner and first golden set (ENG-9.2, ENG-9.4). Lessons: Phase 00; Phase 11 · 01–03, 10; Phase 13 · 21; Phase 14 · 31–42; Phase 17 · 13, 19; Phase 19 agent-harness and eval tracks | One model call runs through the gateway, is traced, and is scored by the eval runner in CI | CI run link and trace ID |
-| 1 · P1 Interview kit | The kit as a workflow with typed outputs and human scoring. Lessons: Phase 11 · 01–05; Phase 14 · 12; Phase 05 · 27 | Five paid or committed users; error analysis on 100 kits; rubric quality agreed by 2 hiring experts (kappa ≥ 0.7 on ≥ 50 items) | Signed orders, error-analysis sheet, agreement report |
-| 2 · P2 Work-sample assessor pilot | Evidence-quoting scorer on P1 rubrics; safety gate; fairness tests; compliance file; one OPS-11 paid pilot. Lessons: Phase 05 · 21; Phase 18 · 15, 20–22, 24, 26; Phase 19 safety track | Pilot acceptance test passes (OPS-13 step 1); judge validated (ENG-9.3); fairness gaps within limits (ENG-11.4); red-team signed (ENG-11.3) | Acceptance record, judge report, fairness report, red-team sign-off |
-| 3 · P3 CV reader | Cited extraction feeding P2 and the client's systems. Lessons: Phase 04 · 19; Phase 12 · 22–24 | Field-level scores meet target on every document type (ENG-8.1); no ranking shipped | Eval report per document type |
-| 4 · P4 Assistant | Retrieval over rubrics, policies and notes accumulated in stages 1–3. Lessons: Phase 05 · 14, 22–23; Phase 11 · 06–07; Phase 19 RAG track | Retrieval recall@k and answer citation checks meet target; injection set passes (ENG-11.2) | Retrieval eval report, injection-suite run |
-| 5 · P5 Code grader | Sandboxed runner and grader, only when a client hires engineers at volume. Lessons: Phase 13 · 22–27; Phase 14 · 19, 38; Phase 19 · 20–29 | Agent eval over repeated runs (ENG-9.5); sandbox escape tests pass | Repeated-run eval report, escape-test log |
-
-Adaptation (ENG-7: fine-tuning, DPO, self-hosting) has no stage of its own. It is pulled in only when a stage's cost or quality target fails after prompting and retrieval, per ENG-7.1.
-
-**Done when:** every open work order names its flow and product line, and the line's current stage has a passed exit check on file.
-
-### Where it goes wrong
-
-- **Client work drives the roadmap.** One loud client's request is built into the product. Fix: a need becomes a product candidate only after three engagements (C.3 rule 3).
-- **Product work hides in an engagement.** Product features ship on a client's budget and inherit its deadlines and data terms. Fix: separate product work order (C.1).
-- **Skipping a stage because a client asked.** A high-risk line is sold before the compliance file exists on a lower-risk one. Fix: sell only lines whose stage has passed its exit check (C.4).
-- **Engagements return nothing.** Custom hours climb and products stall. Fix: the close-out note must list what went back to the platform, and the weekly review tracks custom hours per engagement.

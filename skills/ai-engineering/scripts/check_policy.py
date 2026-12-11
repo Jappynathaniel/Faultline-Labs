@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Policy checks for the Faultline Labs handbook. Run before every commit; CI runs it too.
+"""Policy checks for the AI engineering skill. Run before every commit; CI runs it too.
 
   python scripts/check_policy.py                 run all checks (exit 1 on any failure)
   python scripts/check_policy.py --lock DIR [NAME]  write DIR/NAME.lock from DIR/NAME/ (default NAME=test; ENG-9.2 step 6)
@@ -19,7 +19,6 @@ SKIP_DIRS = {".git", "handbook", "templates", "node_modules", ".venv", "__pycach
 CARD_HEADINGS = ["Purpose", "Inputs", "Outputs", "Knowledge", "Dependencies", "Contract",
                  "Permissions", "Tests", "Failure modes", "Budget", "Observability", "Changelog"]
 TYPES = {"Product", "Feature", "Component", "Research", "Incident", "Maintenance"}
-FLOWS = ("Product (Gremlin)", "Client engagement")
 LATEST = re.compile(r"\b(?:claude|gpt|gemini|llama|mistral|command|o\d)[\w.-]*-latest\b"
                     r"|model[\w-]*\s*[:=]\s*[\"']?latest\b", re.I)
 SECRETS = [
@@ -93,9 +92,6 @@ def check_work_orders() -> None:
         t = re.search(r"^Type:\s*(.+)$", text, re.M)
         if not t or t.group(1).strip() not in TYPES:
             fail(p, "Type line must name exactly one of " + ", ".join(sorted(TYPES)))
-        f = re.search(r"^Flow:\s*(.+)$", text, re.M)
-        if not f or "|" in f.group(1).split("·")[0] or not f.group(1).startswith(FLOWS):
-            fail(p, "Flow line must name exactly one flow: " + " or ".join(FLOWS))
         stage = re.search(r"Stage:\s*S(\d)", text)
         cp = re.search(r"Checkpoint:\s*(\d)", text)
         past_frame = (stage and int(stage.group(1)) > 2) or (cp and int(cp.group(1)) >= 2)

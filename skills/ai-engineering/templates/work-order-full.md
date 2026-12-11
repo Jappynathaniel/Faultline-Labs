@@ -1,6 +1,5 @@
 # WO-YYYY-NNN · <title>
 Type: Product | Feature | Component | Research | Incident | Maintenance
-Flow: Product (Gremlin) | Client engagement · Product line: P0–P5 | none
 Opened: YYYY-MM-DD · Frozen: YYYY-MM-DD (tag WO-YYYY-NNN-frozen) · Stage: S0–S7
 
 <!-- Full work order: SOP Part 0. Required for new Products and anything that scores or ranks people. Headings 1–9 are frozen. -->

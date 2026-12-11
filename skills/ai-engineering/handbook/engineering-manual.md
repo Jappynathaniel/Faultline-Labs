@@ -1,12 +1,12 @@
 # The AI Engineering Manual
 
-*The technical standard for every AI system the company builds*
+*The technical standard for every AI system I build*
 
-Dec 6, 2026 · @Nathaniel
+Dec 6, 2026 · Jasper Nathaniel
 
 ## What this manual governs
 
-This manual sets how every part of an AI system is built. Three documents work together. [AI-Native Firm — Standard Operating Procedures](sop.md) governs how work moves from idea to verdict. *Knowledge Engineering for Agents* governs where knowledge lives. This one governs the engineering of each component, so that any system the company ships is typed (its inputs and outputs have a checked shape), measured (scored on fixed test cases), observable (every call is recorded) and safe by construction. For the concrete defaults, numbers and step-by-step practice behind these standards (block by block, by hardware tier and project size), use the **[Builder's Manual](builders-manual/README.md)**. This manual is technical on purpose: it uses the correct engineering terms, and every one of them is explained in plain language in the glossary below.
+This manual sets how every part of an AI system is built. Three documents work together. [AI Engineering — Standard Operating Procedures](sop.md) governs how work moves from idea to verdict. *Knowledge Engineering for Agents* governs where knowledge lives. This one governs the engineering of each component, so that any system the company ships is typed (its inputs and outputs have a checked shape), measured (scored on fixed test cases), observable (every call is recorded) and safe by construction. For the concrete defaults, numbers and step-by-step practice behind these standards (block by block, by hardware tier and project size), use the **[Builder's Manual](builders-manual/README.md)**. This manual is technical on purpose: it uses the correct engineering terms, and every one of them is explained in plain language in the glossary below.
 
 **The stance:** an AI product is ordinary software with one unreliable part, the model. Good engineering shrinks that part to the smallest box that needs it, puts typed contracts on both sides of it (strict checks on exactly what goes in and what comes out), surrounds it with deterministic code (code that gives the same result every time) and measures it on every change.
 
@@ -21,11 +21,11 @@ This manual sets how every part of an AI system is built. Three documents work t
 7. **Least privilege.** A model can read only what its task needs and can write nothing unless a gate (a check by code or a person) approves it.
 8. **Budgets are requirements.** Cost and response-time limits are written before the build and enforced in code, not hoped for.
 9. **Add complexity only with evidence.** Start with one model call, then a *workflow* (fixed steps run by code), then one *agent* (a model that chooses its own next step), then several agents. Each step up needs an eval result that justifies it.
-10. **Provider-independent.** All model access goes through one *gateway*, a single module in our own code, so the firm can switch model providers without touching product code.
+10. **Provider-independent.** All model access goes through one *gateway*, a single module in our own code, so you can switch model providers without touching product code.
 
 ### Terms used in this manual
 
-Read this once before the standards. Each term is the one engineers use, so you can search for it and talk to other engineers; the middle column says what it means in plain words, and the last says why the firm cares.
+Read this once before the standards. Each term is the one engineers use, so you can search for it and talk to other engineers; the middle column says what it means in plain words, and the last says why it matters.
 
 | Term | What it means | Why it matters here |
 | --- | --- | --- |
@@ -43,11 +43,11 @@ Read this once before the standards. Each term is the one engineers use, so you 
 | **Tool** | A function the model may ask our code to run, such as searching a database | The model asks; our code checks and runs it |
 | **MCP** | Model Context Protocol: a standard way to expose tools so any model or agent can use them | Build a tool once, reuse it everywhere |
 | **Idempotent / idempotency key** | Safe to run twice: repeating the same request has no extra effect. The key is the unique id that makes this possible | A retried "send email" mustn't send two emails |
-| **Retrieval / RAG** | Finding relevant passages in our documents and giving them to the model with the question. RAG means retrieval-augmented generation | How a model answers from the firm's own knowledge |
+| **Retrieval / RAG** | Finding relevant passages in our documents and giving them to the model with the question. RAG means retrieval-augmented generation | How a model answers from your own knowledge |
 | **Corpus / chunk / index** | The set of documents; the small pieces they are cut into; the searchable structure built from those pieces | Bad chunking is the most common retrieval failure |
 | **BM25** | Classic keyword search: ranks passages by matching words | Precise on exact terms, misses synonyms |
 | **Embeddings** | Lists of numbers that represent meaning, so similar texts sit close together | Finds matches with different wording |
-| **Hybrid search** | BM25 and embeddings used together | The firm's default |
+| **Hybrid search** | BM25 and embeddings used together | The default |
 | **Reranker** | A second model that re-orders the top search results by relevance | Puts the right passage in the top few |
 | **recall@k** | Of the passages that should have been found, the share that appear in the top k results | Measures search separately from the answer |
 | **Prompt caching** | The provider stores a repeated start of a prompt so later calls reuse it cheaper and faster | Put stable content first |
@@ -80,11 +80,11 @@ Read this once before the standards. Each term is the one engineers use, so you 
 | **Allowlist / secrets vault** | A list of the only places allowed; a secure store for keys and passwords | Keys never sit in code or prompts |
 | **Lint / type check** | Automatic checks for style and for type errors before code runs | Step 1 of the CI pipeline |
 | **Staging / feature flag / shadow / canary / rollback** | A copy of production for testing; an on/off switch for a feature; running a new version silently beside the old; releasing to a few users first; undoing a release in one command | How every change reaches users safely |
-| **Stack tools** | uv (Python package manager), ruff (linter), pytest (test runner), FastAPI (web API framework), Postgres with pgvector (database that also stores embeddings) | The firm's defaults; deviations need a decision record |
+| **Stack tools** | uv (Python package manager), ruff (linter), pytest (test runner), FastAPI (web API framework), Postgres with pgvector (database that also stores embeddings) | The defaults; deviations need a decision record |
 
 ## Reference architecture
 
-Every AI product the company builds has the same five layers and the same assurance band. Products differ in what sits inside the boxes, never in the boxes themselves.
+Every AI product I build has the same five layers and the same assurance band. Products differ in what sits inside the boxes, never in the boxes themselves.
 
 ![Reference architecture: the model sits in one narrow box; code surrounds it on every side](img/reference-architecture.svg)
 
@@ -151,7 +151,7 @@ Each component type has a standard: the rules it is built to, the tests it must 
 
 ## Evaluation standard
 
-Evals are the company's instrument panel: if a quality can't be measured, it can't be claimed, shipped or improved. Every system has six levels of tests, from unit tests on every commit to sampled production traffic.
+Evals are the instrument panel: if a quality can't be measured, it can't be claimed, shipped or improved. Every system has six levels of tests, from unit tests on every commit to sampled production traffic.
 
 | Level | What it checks | Runs when | Pass rule |
 | --- | --- | --- | --- |
@@ -197,7 +197,7 @@ One module, `llm/gateway`, is the only code allowed to call a model provider. It
 - **Timeouts** on every call, and **retries** with exponential backoff and jitter, only for rate limits, server errors and timeouts. Never for validation failures.
 - **A circuit breaker** per provider, and a **fallback chain** of models that has been evaluated in advance.
 - **Prompt caching,** set up so stable prefixes are reused.
-- **Budgets:** a hard cost cap per request, per customer per day and for the company per month. A call that would break a cap is refused.
+- **Budgets:** a hard cost cap per request, per customer per day and for the whole account per month. A call that would break a cap is refused.
 - **Tracing and cost accounting** for every call (the trace schema is below).
 
 ### Degraded modes

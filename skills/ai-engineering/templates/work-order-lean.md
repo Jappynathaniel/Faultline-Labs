@@ -1,6 +1,5 @@
 # WO-YYYY-NNN · <title>
 Type: Feature | Component | Research | Maintenance
-Flow: Product (Gremlin) | Client engagement · Product line: P0–P5 | none
 Opened: YYYY-MM-DD · Frozen: YYYY-MM-DD (tag WO-YYYY-NNN-frozen) · Checkpoint: 1–4
 
 <!-- Lean work order: SOP "Start here". L1–L3 are frozen before anything is built. -->
