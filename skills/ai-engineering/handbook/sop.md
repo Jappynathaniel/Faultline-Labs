@@ -393,7 +393,7 @@ From here the work follows the SOPs in order: OPS-03, OPS-04, ENG-9.1 to ENG-9.3
 
 ## Part A · Operating SOPs
 
-Ten operating SOPs move every piece of work from a raw idea to a shipped, measured result. Whatever is being built, the work enters through OPS-02, is shaped by OPS-03 to OPS-06, is executed through OPS-07 and the engineering SOPs, and closes through OPS-08. OPS-09 and OPS-10 keep the system honest. (The client and commercial SOPs, OPS-11 to OPS-17, were moved to `unsorted/firm-operations-sop.md` at the repo root.)
+Ten operating SOPs move every piece of work from a raw idea to a shipped, measured result. Whatever is being built, the work enters through OPS-02, is shaped by OPS-03 to OPS-06, is executed through OPS-07 and the engineering SOPs, and closes through OPS-08. OPS-09 and OPS-10 keep the system honest. (The client and commercial SOPs, OPS-11 to OPS-17, have moved out of this repo.)
 
 | SOP | Name | Runs |
 | --- | --- | --- |
@@ -789,14 +789,15 @@ Build retrieval in a fixed order. First, **type the knowledge**, because not eve
 
 | # | Do | Verify before the next step | Evidence |
 | --- | --- | --- | --- |
-| 1 | Build the retrieval golden set first: at least 50 real questions, each with the passages that answer it | A second person confirms the passages answer the questions | `evals/retrieval/` |
+| 1 | Build the retrieval golden set first: 100 to 200 real questions, each with the passages that answer it. Include questions the corpus cannot answer, so refusals are tested too | A second person confirms the passages answer the questions, and that the unanswerable ones have no answer in the corpus | `evals/retrieval/` |
 | 2 | Check the long-context baseline: if the whole corpus fits the context budget and rarely changes, try sending it all with prompt caching | Its answer score is recorded as the baseline to beat | Eval run id |
 | 3 | Parse the documents into clean text that keeps structure (headings, tables, lists). Record the source, section, date and access rights for each | A sample of 10 parsed documents matches the originals | Parse report |
 | 4 | Chunk along the document's structure. Test two or three chunk sizes and add a short header to each chunk saying where it came from | Recall@k is measured for each setting, and the best is chosen by number | Chunking comparison |
-| 5 | Index with BM25 and dense embeddings, and fuse the results (reciprocal rank fusion). Version the index by corpus hash, chunker version and embedding model | Hybrid recall@k is at least as good as either one alone | Index manifest |
+| 5 | Index with BM25 and dense embeddings, and fuse the results (reciprocal rank fusion). Before locking the embedding model, compare the default against one stronger model on recall@k. Version the index by corpus hash, chunker version and embedding model | Hybrid recall@k is at least as good as either one alone, and the embedding model was chosen by recall on this golden set | Index manifest, embedding comparison |
 | 6 | Add a cross-encoder reranker over the top candidates | Recall@k and answer accuracy improve, or the reranker is removed | Before and after |
 | 7 | Add query rewriting (for example HyDE, or decomposing multi-hop questions) only if the failure analysis shows query mismatch | The failure class it targets shrinks | Eval run ids |
-| 8 | Generate answers with mandatory citations and an abstain rule when nothing supports the answer. Enforce access control as a filter in code | Answer accuracy, citation accuracy and the abstain rate are all reported; a restricted document never appears for the wrong user | Eval report and access test |
+| 8 | Generate answers with mandatory citations and an abstain rule when nothing supports the answer. Set the abstain threshold on the dev set, using its answerable and unanswerable questions, and recheck it after every re-index. Enforce access control as a filter in code | Answer accuracy, citation accuracy and the abstain rate on answerable and unanswerable questions are all reported; a restricted document never appears for the wrong user | Eval report, threshold record and access test |
+| 9 | Check in code that every cited quote appears in its source, and log latency and cost for every answer | No answer is shown with a quote that is not in its source; p95 latency and cost per answer are in the eval report | Quote-check tests, eval report |
 
 **Done when:** retrieval and answer scores both clear the frozen thresholds. **Lessons:** Phase 05, lessons 14 (information retrieval and search), 22 (embedding models) and 23 (chunking strategies); Phase 11, lessons 4, 6 and 7; Phase 19, RAG track.
 

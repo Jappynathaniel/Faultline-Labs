@@ -67,7 +67,7 @@
 - **Answers need more text than one chunk:** search small chunks, return the parent section.
 - **Semantic chunking:** set a minimum size, or you get 40-token scraps.
 
-**Measure:** recall@5 on 30–50 real questions. Compare 2–3 chunk sizes and keep the best. Differences under about 5 points are noise at this sample size.
+**Measure:** recall@5 on 100–200 real questions, including some the corpus cannot answer. Compare 2–3 chunk sizes and keep the best. With only 30–50 questions, differences under about 5 points are noise.
 
 **Traps:**
 - One vector per long document: it averages all its topics and matches nothing.
@@ -77,7 +77,7 @@
 **What it is:** turning chunks into vectors and storing them for fast search.
 
 **Default:**
-- `BAAI/bge-small-en-v1.5` (384 numbers, runs on CPU). Normalise the vectors.
+- `BAAI/bge-small-en-v1.5` (384 numbers, runs on CPU). Normalise the vectors. It is a cheap starting point, not a choice: before locking it, compare it with one stronger model on your own recall.
 - Exact search under about 100K chunks. HNSW above that.
 - Postgres + pgvector, or files (FAISS/NumPy) for small projects.
 
@@ -110,7 +110,7 @@
 - **Questions target one kind of document or section** (a policy, a price list, last year's reports): store that as metadata on each chunk and **filter on it** before searching.
 - **Compound questions** ("X and Y"): split the question and search each part.
 - **Knowledge base under about 200K tokens (about 500 pages):** try putting it all in the prompt before building RAG. *(Anthropic)*
-- **Search score below a threshold:** refuse. A bad passage is worse than none.
+- **Search score below a threshold:** refuse. A bad passage is worse than none. Set the threshold on the dev set, between the scores of answerable and unanswerable questions, and recheck it after every re-index.
 
 **Measure:** recall@5 first, then MRR. Slice by question type: averages hide the weak type.
 

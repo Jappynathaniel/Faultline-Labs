@@ -132,6 +132,10 @@ Each component type has a standard: the rules it is built to, the tests it must 
 - **The index is versioned** by corpus hash, chunker version and embedding model.
 - **Access control is a retrieval filter,** applied in code, never a request in the prompt.
 - **Measure retrieval and generation separately:** recall@k on the golden set, then answer quality. Citations are mandatory, and the answer abstains when nothing supports it.
+- **The golden set has 100 to 200 questions,** including questions the corpus cannot answer, so refusals are measured as well as answers.
+- **The embedding model is chosen by recall,** against at least one stronger alternative on our own questions, not by default or leaderboard rank.
+- **The abstain threshold is set on the dev set** and rechecked after every re-index, because a fixed score cut-off drifts when the data changes.
+- **Every cited quote is checked in code** against its source before the answer is shown. Latency and cost are logged for every answer and reported with quality.
 
 ### Context and memory
 
