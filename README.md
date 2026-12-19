@@ -22,4 +22,3 @@ One repo, one folder per skill. Every skill follows the same [build playbook](PL
 | `PLAYBOOK.md` | The shared path from idea to shipped, with gates and checks |
 | `skills/<skill>/` | Everything for one skill |
 | `skills/_template/` | Starting point for a new skill |
-| `unsorted/` | Material from the old Faultline Labs firm repo that isn't a skill yet; waiting on a keep-or-remove decision |

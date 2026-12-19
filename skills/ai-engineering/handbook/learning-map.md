@@ -4,7 +4,7 @@ Dec 6, 2026 · Jasper Nathaniel
 
 ## How to use this map
 
-> Note (Dec 11, 2026): this map was written for a two-track firm, so the tables still carry a **Gremlin** (product) column and a **Client work** column, and some rows point to the client SOPs now parked in `unsorted/firm-operations-sop.md`. For solo study, train to the higher of the two priorities, as the map already says.
+> Note (Dec 11, 2026): this map was written for a two-track firm, so the tables still carry a **Gremlin** (product) column and a **Client work** column, and some rows point to client SOPs that have since moved out of this repo. For solo study, train to the higher of the two priorities, as the map already says.
 
 *AI Engineering from Scratch* is an open course of 542 lessons in 20 phases (phase 00 to phase 19). This map is my training plan built on it. For every lesson it tells you why you are learning it: what it turns into at the firm, which standard in [The AI Engineering Manual](engineering-manual.md) it must meet, and which SOPs, stages and gates in [AI Engineering — Standard Operating Procedures](sop.md) you follow to build it. No lesson stays a tutorial: each one ends as something the firm keeps, whether tested code, a reusable component, a product feature, or a written decision not to build it.
 
